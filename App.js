@@ -1,5 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, ScrollView } from 'react-native';
+import { StyleSheet, Text, View, ScrollView, Pressable } from 'react-native';
 
 export default function App() {
   return (
@@ -10,43 +10,48 @@ export default function App() {
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>myPrompt</Text>
         <Text style={textStyles.textStyle}>An SLP, right in your pocket</Text>
-        <ScrollView style={viewStyles.scrollPanelStyle} contentContainerStyle={{flexGrow: 1}}>
-          <Text style={textStyles.textStyle}>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum.
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum.
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum.
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum.
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam, quis nostrud exercitation ullamco laboris nisi ut
-          aliquip ex ea commodo consequat. Duis aute irure dolor in
-          reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
-          pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
-          culpa qui officia deserunt mollit anim id est laborum.
-          </Text>
+        <ScrollView style={viewStyles.scrollPanelStyle}>
+          <View style={componentStyles.buttonContainer} contentContainerStyle={{flexGrow: 1}}>
+            <Pressable style={componentStyles.buttonStyle}>
+              <Text style={textStyles.textStyle}>Button 1</Text>
+            </Pressable>
+          </View>
+
+          <View style={componentStyles.buttonContainer}>
+            <Pressable style={componentStyles.buttonStyle}>
+              <Text style={textStyles.textStyle}>Button 1</Text>
+            </Pressable>
+          </View>
+
+          <View style={componentStyles.buttonContainer}>
+            <Pressable style={componentStyles.buttonStyle}>
+              <Text style={textStyles.textStyle}>Button 1</Text>
+            </Pressable>
+          </View>
+
+          <View style={componentStyles.buttonContainer}>
+            <Pressable style={componentStyles.buttonStyle}>
+              <Text style={textStyles.textStyle}>Button 1</Text>
+            </Pressable>
+          </View>
+
+          <View style={componentStyles.buttonContainer}>
+            <Pressable style={componentStyles.buttonStyle}>
+              <Text style={textStyles.textStyle}>Button 1</Text>
+            </Pressable>
+          </View>
+
+          <View style={componentStyles.buttonContainer}>
+            <Pressable style={componentStyles.buttonStyle}>
+              <Text style={textStyles.textStyle}>Button 1</Text>
+            </Pressable>
+          </View>
+
+          <View style={componentStyles.buttonContainer}>
+            <Pressable style={componentStyles.buttonStyle}>
+              <Text style={textStyles.textStyle}>Button 1</Text>
+            </Pressable>
+          </View>
         </ScrollView>
         <StatusBar style="auto" />
       </View>
@@ -71,12 +76,14 @@ const viewStyles = StyleSheet.create({
 
   content: {
     top: '7%',
+    width: '100%',
     justifyContent: 'top',
+    alignItems: 'center',
   },
 
   scrollPanelStyle: {
     backgroundColor: "#235880",
-    borderWidth: 1,
+    borderWidth: 10,
     borderRadius: 10,
     padding: 15,
     width: '90%',
@@ -97,6 +104,7 @@ const textStyles = StyleSheet.create({
   },
 
   textStyle: {
+
     fontSize: 20,
     position: 'relative',
     textAlign: 'center',
@@ -105,5 +113,22 @@ const textStyles = StyleSheet.create({
     paddingTop: 20,
     margin: '1.5%',
   }
+});
+
+const componentStyles = StyleSheet.create({
+  buttonContainer: {
+    marginBottom: 10,
+  },
+
+  buttonStyle: {
+    borderWidth: 2,
+    borderRadius: 10,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#0D1F2D',
+    width: '100%',
+    height: 100,
+    
+  },
 });
 
