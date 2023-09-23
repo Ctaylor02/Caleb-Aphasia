@@ -1,59 +1,41 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, ScrollView, Pressable } from 'react-native';
+import {StyleSheet, Text, View, Alert, TouchableOpacity, Image} from 'react-native';
+
+const Seperator = () => <View style={viewStyles.seperator}/>;
+const onPress = () => Alert.alert('Under Construction');
 
 export default function App() {
   return (
     <View style={viewStyles.container}>
       <View style={viewStyles.topBar}>
-
+   { /*    <Image source={require('.')} />*/}
       </View>
       <View style={viewStyles.content}>
-        <Text style={textStyles.title}>myPrompt</Text>
-        <Text style={textStyles.textStyle}>An SLP, right in your pocket</Text>
-        <ScrollView style={viewStyles.scrollPanelStyle}>
-          <View style={componentStyles.buttonContainer} contentContainerStyle={{flexGrow: 1}}>
-            <Pressable style={componentStyles.buttonStyle}>
-              <Text style={textStyles.textStyle}>Button 1</Text>
-            </Pressable>
-          </View>
-
-          <View style={componentStyles.buttonContainer}>
-            <Pressable style={componentStyles.buttonStyle}>
-              <Text style={textStyles.textStyle}>Button 1</Text>
-            </Pressable>
-          </View>
-
-          <View style={componentStyles.buttonContainer}>
-            <Pressable style={componentStyles.buttonStyle}>
-              <Text style={textStyles.textStyle}>Button 1</Text>
-            </Pressable>
-          </View>
-
-          <View style={componentStyles.buttonContainer}>
-            <Pressable style={componentStyles.buttonStyle}>
-              <Text style={textStyles.textStyle}>Button 1</Text>
-            </Pressable>
-          </View>
-
-          <View style={componentStyles.buttonContainer}>
-            <Pressable style={componentStyles.buttonStyle}>
-              <Text style={textStyles.textStyle}>Button 1</Text>
-            </Pressable>
-          </View>
-
-          <View style={componentStyles.buttonContainer}>
-            <Pressable style={componentStyles.buttonStyle}>
-              <Text style={textStyles.textStyle}>Button 1</Text>
-            </Pressable>
-          </View>
-
-          <View style={componentStyles.buttonContainer}>
-            <Pressable style={componentStyles.buttonStyle}>
-              <Text style={textStyles.textStyle}>Button 1</Text>
-            </Pressable>
-          </View>
-        </ScrollView>
+        <Text style={textStyles.title}>myAphasia</Text>
+        <Text style={textStyles.textStyle}>A personal SLP, right in your pocket</Text>
         <StatusBar style="auto" />
+      </View>
+      <View style={viewStyles.container2}>
+        <Text style={textStyles.heading2}>Get Started:</Text>
+        <View style={viewStyles.buttonContainer}>
+          <TouchableOpacity onPress={onPress} sytle={viewStyles.buttonContainer}>
+            <Text style={textStyles.buttonText}>Sign Up</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+      <View style={{flexDirection:'row', alignItems: 'center',bottom: 2, marginLeft: 20, marginRight: 20}}>
+        <View style ={{flex: 1, height: 2, backgroundColor: 'white'}}/>
+      </View>
+      <View style={{flexDirection:'row', alignItems: 'center', marginLeft: 20, marginRight: 20}}>
+        <View style ={{flex: 1, height: 2, backgroundColor: 'white'}}/>
+      </View>
+      <View style={viewStyles.container3}>
+        <Text style={textStyles.heading2}>Returning Users:</Text>
+        <View style={viewStyles.buttonContainer}>
+          <TouchableOpacity onPress={onPress} sytle={viewStyles.buttonContainer}>
+            <Text style={textStyles.buttonText}>Log In</Text>
+          </TouchableOpacity>
+        </View>
       </View>
     </View>
   );
@@ -62,7 +44,7 @@ export default function App() {
 const viewStyles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0D1F2D',
+    backgroundColor: '#235880',
     alignItems: 'center',
   },
 
@@ -71,24 +53,30 @@ const viewStyles = StyleSheet.create({
     height: '7%',
     position: 'absolute',
     width: '100%',
-    top: 0,
   },
 
   content: {
     top: '7%',
-    width: '100%',
     justifyContent: 'top',
-    alignItems: 'center',
   },
-
-  scrollPanelStyle: {
-    backgroundColor: "#235880",
-    borderWidth: 10,
-    borderRadius: 10,
-    padding: 15,
-    width: '90%',
-    maxHeight: '70%',
+  container2: {
+    flex: 1,
+    alignItems: 'center',
+    top: 125,
+  },
+  buttonContainer: {
     margin: 20,
+    width: 250,
+    height: 85,
+    backgroundColor: '#0d2130',
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  container3: {
+    flex: 1,
+    alignItems: 'center',
+    top: 75,
   }
 });
 
@@ -96,39 +84,28 @@ const textStyles = StyleSheet.create({
   title: {
     color: '#F4F1DE',
     fontSize: 60,
-    fontFamily: 'sans-serif',
-    textAlign: 'center',
+    fontFamily: 'Verdana',
     position: 'relative',
-    //left: '2%',
-    margin: '1%',
+    //top: '0%',
   },
 
   textStyle: {
-
-    fontSize: 20,
-    position: 'relative',
-    textAlign: 'center',
+    fontWeight: 'bold',
     color: '#F4F1DE',
-    //left: '2%',
-    paddingTop: 20,
-    margin: '1.5%',
-  }
-});
-
-const componentStyles = StyleSheet.create({
-  buttonContainer: {
-    marginBottom: 10,
+    position: 'relative',
   },
 
-  buttonStyle: {
-    borderWidth: 2,
-    borderRadius: 10,
+  heading2: {
+    color: '#F4F1DE',
+    fontSize: 40,
+    fontFamily: 'Verdana',
+    position: 'relative',
     justifyContent: 'center',
-    alignItems: 'center',
-    backgroundColor: '#0D1F2D',
-    width: '100%',
-    height: 100,
-    
   },
+  buttonText:{
+    fontSize: 50,
+    color: '#F4F1DE',
+    fontFamily: 'Verdana',
+  }
 });
 
