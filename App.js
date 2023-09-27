@@ -5,7 +5,7 @@ import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-nativ
 export default function App() {
   return (
     <View style={styles.container}>
-      <Text style={[styles.headerText, { marginTop: 40 }]}>Happy to see you again!</Text>
+      <Text style={[styles.headerText, { marginTop: 40 }]}>Welcome to myAphasia!</Text>
       <View style={styles.loginBox}>
         <Text style={styles.label}>Email:</Text>
         <TextInput
@@ -20,13 +20,38 @@ export default function App() {
           secureTextEntry={true}
           fontSize={24}
         />
+        <View style={styles.nameContainer}>
+          <View style={[styles.nameInput, { marginRight: 10 }]}>
+            <Text style={styles.label}>First Name:</Text>
+            <TextInput
+              style={[styles.inputField, { color: 'black' }]}
+              placeholder="Enter first name here"
+              fontSize={24}
+            />
+          </View>
+          <View style={[styles.nameInput, { marginLeft: 10 }]}>
+            <Text style={styles.label}>Last Name:</Text>
+            <TextInput
+              style={[styles.inputField, { color: 'black' }]}
+              placeholder="Enter last name here"
+              fontSize={24}
+            />
+          </View>
+        </View>
+        <Text style={styles.label}>Retype Password:</Text>
+        <TextInput
+          style={[styles.inputField, { color: 'black' }]}
+          placeholder="Retype password here"
+          secureTextEntry={true}
+          fontSize={24}
+        />
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]}>
+          <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: '80%' }]}>
             <Text style={styles.loginButtonText}>Welcome Back!</Text>
           </TouchableOpacity>
         </View>
-        <StatusBar style="auto" />
       </View>
+      <StatusBar style="auto" />
     </View>
   );
 }
@@ -53,10 +78,10 @@ const styles = StyleSheet.create({
     fontSize: 24,
     color: 'white',
     marginBottom: 10,
-    marginTop: 25,
+    // Remove marginTop and marginLeft
   },
   inputField: {
-    width: 350,
+    width: '100%',
     backgroundColor: '#f5f5f5',
     padding: 15,
     borderRadius: 5,
@@ -65,7 +90,7 @@ const styles = StyleSheet.create({
     color: 'black',
   },
   buttonContainer: {
-    alignItems: 'center', // Center the button horizontally
+    alignItems: 'center',
     marginTop: 100,
   },
   loginButton: {
@@ -79,5 +104,13 @@ const styles = StyleSheet.create({
     color: 'white',
     fontWeight: 'bold',
     fontSize: 24,
+  },
+  nameContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 20,
+  },
+  nameInput: {
+    flex: 1,
   },
 });
