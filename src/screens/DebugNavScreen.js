@@ -8,6 +8,7 @@ const DebugNavScreen = ({ navigation }) => {
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>Nav Screen</Text>
         <Button title="To Welcome" onPress={() => navigation.navigate("welcome_screen")} />
+        <Button title="To Login" onPress={() => navigation.navigate("login_screen")} />
         <StatusBar style="auto" />
       </View>
     </View>
