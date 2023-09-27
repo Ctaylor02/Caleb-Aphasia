@@ -1,10 +1,12 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, Button } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 
-export default function App() {
+const Welcome = ({ navigation }) => {
   return (
     <View style={viewStyles.container}>
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>Welcome</Text>
+        <Button title="Back" onPress={() => navigation.goBack()} />
         <StatusBar style="auto" />
       </View>
     </View>
@@ -33,3 +35,5 @@ const textStyles = StyleSheet.create({
     //top: '0%',
   }
 });
+
+export default Welcome;
