@@ -1,11 +1,21 @@
 import React from 'react';
 
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
-const Seperator = () => <View style={viewStyles.seperator}/>;
 const onPress = () => Alert.alert('Under Construction');
 
 const TitleScreen = () => {
+    const navigation = useNavigation();
+
+  const navigateToLoginScreen = () => {
+
+    navigation.navigate('LoginScreen');
+};
+  const navigateToSignupScreen = () => {
+    navigation.navigate('SignUpScreen');
+  }
+
     return (
         <View style={viewStyles.container}>
       <View style={viewStyles.topBar}>
@@ -14,12 +24,11 @@ const TitleScreen = () => {
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>myAphasia</Text>
         <Text style={textStyles.textStyle}>A personal SLP, right in your pocket</Text>
-        <StatusBar style="auto" />
       </View>
       <View style={viewStyles.container2}>
         <Text style={textStyles.heading2}>Get Started:</Text>
         <View style={viewStyles.buttonContainer}>
-          <TouchableOpacity onPress={onPress} sytle={viewStyles.buttonContainer}>
+          <TouchableOpacity onPress={navigateToSignupScreen} sytle={viewStyles.buttonContainer}>
             <Text style={textStyles.buttonText}>Sign Up</Text>
           </TouchableOpacity>
         </View>
@@ -33,7 +42,7 @@ const TitleScreen = () => {
       <View style={viewStyles.container3}>
         <Text style={textStyles.heading2}>Returning Users:</Text>
         <View style={viewStyles.buttonContainer}>
-          <TouchableOpacity onPress={onPress} sytle={viewStyles.buttonContainer}>
+          <TouchableOpacity onPress={navigateToLoginScreen} sytle={viewStyles.buttonContainer}>
             <Text style={textStyles.buttonText}>Log In</Text>
           </TouchableOpacity>
         </View>
@@ -41,6 +50,7 @@ const TitleScreen = () => {
     </View>
     )
 }
+
 
 const viewStyles = StyleSheet.create({
     container: {
