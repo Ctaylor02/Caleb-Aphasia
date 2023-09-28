@@ -1,0 +1,36 @@
+import React , { useState , useEffect , useContext } from 'react';
+import { Button, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from "@react-navigation/stack";
+
+import DebugNavScreen from "../screens/DebugNavScreen";
+import LocationPerm from "../screens/LocationPerm";
+import Login from "../screens/Login";
+import Opinions from "../screens/Opinions";
+import Prompts from "../screens/Prompts";
+import RecordAudio from "../screens/RecordAudio";
+import Signup from "../screens/Signup";
+import TakePhoto from "../screens/TakePhoto";
+import Topics from "../screens/Topics";
+import Welcome from "../screens/Welcome";
+
+const AppStack = createStackNavigator();
+
+function NavStack() {
+    return (
+        <AppStack.Navigator screenOptions={{ headerShown: false}}>
+            <AppStack.Screen name="debug_screen" component={DebugNavScreen} />
+            <AppStack.Screen name="welcome_screen" component={Welcome} />
+            <AppStack.Screen name="login_screen" component={Login} />
+        </AppStack.Navigator>
+    );
+}
+
+export default function Home() {
+    return(
+        <NavigationContainer>
+            <NavStack />
+        </NavigationContainer>
+    )
+}
+
