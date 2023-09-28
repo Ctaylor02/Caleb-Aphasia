@@ -22,6 +22,7 @@ function NavStack() {
             <AppStack.Screen name="debug_screen" component={DebugNavScreen} />
             <AppStack.Screen name="welcome_screen" component={Welcome} />
             <AppStack.Screen name="login_screen" component={Login} />
+            <AppStack.Screen name="signup_screen" component={Signup} />
         </AppStack.Navigator>
     );
 }

@@ -7,8 +7,9 @@ const DebugNavScreen = ({ navigation }) => {
     <View style={viewStyles.container}>
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>Nav Screen</Text>
-        <Button title="To Welcome" onPress={() => navigation.navigate("welcome_screen")} />
-        <Button title="To Login" onPress={() => navigation.navigate("login_screen")} />
+        <Button title="To Welcome" style={components.button} onPress={() => navigation.navigate("welcome_screen")} />
+        <Button title="To Login" style={components.button} onPress={() => navigation.navigate("login_screen")} />
+        <Button title="To Signup" style={components.button} onPress={() => navigation.navigate("signup_screen")} />
         <StatusBar style="auto" />
       </View>
     </View>
@@ -35,6 +36,12 @@ const textStyles = StyleSheet.create({
     fontFamily: 'sans-serif',
     position: 'relative',
     //top: '0%',
+  }
+});
+
+const components = StyleSheet.create({
+  button: {
+    margin: 10,
   }
 });
 
