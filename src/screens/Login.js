@@ -21,7 +21,7 @@ const Login = ({ navigation }) => {
           fontSize={24}
         />
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]}>
+          <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]} onPress={() => navigation.navigate("main_screen")}>
             <Text style={styles.loginButtonText}>Welcome Back!</Text>
           </TouchableOpacity>
         </View>

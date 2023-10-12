@@ -4,10 +4,10 @@ import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 const Welcome = ({ navigation }) => {
-    return (
-        <View style={viewStyles.container}>
+  return (
+    <View style={viewStyles.container}>
       <View style={viewStyles.topBar}>
-   { /*    <Image source={require('.')} />*/}
+        { /*    <Image source={require('.')} />*/}
       </View>
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>myAphasia</Text>
@@ -21,11 +21,11 @@ const Welcome = ({ navigation }) => {
           </TouchableOpacity>
         </View>
       </View>
-      <View style={{flexDirection:'row', alignItems: 'center',bottom: 2, marginLeft: 20, marginRight: 20}}>
-        <View style ={{flex: 1, height: 2, backgroundColor: 'white'}}/>
+      <View style={{ flexDirection: 'row', alignItems: 'center', bottom: 2, marginLeft: 20, marginRight: 20 }}>
+        <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
       </View>
-      <View style={{flexDirection:'row', alignItems: 'center', marginLeft: 20, marginRight: 20}}>
-        <View style ={{flex: 1, height: 2, backgroundColor: 'white'}}/>
+      <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginRight: 20 }}>
+        <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
       </View>
       <View style={viewStyles.container3}>
         <Text style={textStyles.heading2}>Returning Users:</Text>
@@ -36,76 +36,76 @@ const Welcome = ({ navigation }) => {
         </View>
       </View>
     </View>
-    )
+  )
 }
 
 
 const viewStyles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#235880',
-      alignItems: 'center',
-    },
-  
-    topBar: {
-      backgroundColor: '#091620',
-      height: '7%',
-      position: 'absolute',
-      width: '100%',
-    },
-  
-    content: {
-      top: '7%',
-      justifyContent: 'top',
-    },
-    container2: {
-      flex: 1,
-      alignItems: 'center',
-      top: 125,
-    },
-    buttonContainer: {
-      margin: 20,
-      width: 250,
-      height: 85,
-      backgroundColor: '#0d2130',
-      borderRadius: 20,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    container3: {
-      flex: 1,
-      alignItems: 'center',
-      top: 75,
-    }
-  });
-  
-  const textStyles = StyleSheet.create({
-    title: {
-      color: '#F4F1DE',
-      fontSize: 60,
-      fontFamily: 'Verdana',
-      position: 'relative',
-      //top: '0%',
-    },
-  
-    textStyle: {
-      fontWeight: 'bold',
-      color: '#F4F1DE',
-      position: 'relative',
-    },
-  
-    heading2: {
-      color: '#F4F1DE',
-      fontSize: 40,
-      fontFamily: 'Verdana',
-      position: 'relative',
-      justifyContent: 'center',
-    },
-    buttonText:{
-      fontSize: 50,
-      color: '#F4F1DE',
-      fontFamily: 'Verdana',
-    }
-  });
+  container: {
+    flex: 1,
+    backgroundColor: '#235880',
+    alignItems: 'center',
+  },
 
-  export default Welcome;
+  topBar: {
+    backgroundColor: '#091620',
+    height: '7%',
+    position: 'absolute',
+    width: '100%',
+  },
+
+  content: {
+    top: '7%',
+    justifyContent: 'top',
+  },
+  container2: {
+    flex: 1,
+    alignItems: 'center',
+    top: 125,
+  },
+  buttonContainer: {
+    margin: 20,
+    width: 250,
+    height: 85,
+    backgroundColor: '#0d2130',
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  container3: {
+    flex: 1,
+    alignItems: 'center',
+    top: 75,
+  }
+});
+
+const textStyles = StyleSheet.create({
+  title: {
+    color: '#F4F1DE',
+    fontSize: 60,
+    fontFamily: 'Verdana',
+    position: 'relative',
+    //top: '0%',
+  },
+
+  textStyle: {
+    fontWeight: 'bold',
+    color: '#F4F1DE',
+    position: 'relative',
+  },
+
+  heading2: {
+    color: '#F4F1DE',
+    fontSize: 40,
+    fontFamily: 'Verdana',
+    position: 'relative',
+    justifyContent: 'center',
+  },
+  buttonText: {
+    fontSize: 50,
+    color: '#F4F1DE',
+    fontFamily: 'Verdana',
+  }
+});
+
+export default Welcome;
