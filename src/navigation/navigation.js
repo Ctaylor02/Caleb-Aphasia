@@ -13,6 +13,7 @@ import Signup from "../screens/Signup";
 import TakePhoto from "../screens/TakePhoto";
 import Topics from "../screens/Topics";
 import Welcome from "../screens/Welcome";
+import Main from "../screens/Main";
 
 const AppStack = createStackNavigator();
 
@@ -24,6 +25,8 @@ function NavStack() {
             <AppStack.Screen name="login_screen" component={Login} />
             <AppStack.Screen name="signup_screen" component={Signup} />
             <AppStack.Screen name="topics_screen" component={Topics} />
+            <AppStack.Screen name="main_screen" component={Main} />
+
         </AppStack.Navigator>
     );
 }

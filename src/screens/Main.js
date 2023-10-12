@@ -1,0 +1,118 @@
+import React from 'react';
+
+import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+
+const Main = ({ navigation }) => {
+    return (
+        <View style={viewStyles.container}>
+            <View style={viewStyles.topBar}>
+                { /*    <Image source={require('.')} />*/}
+            </View>
+            <View style={viewStyles.headerContent}>
+                <Text style={textStyles.headerName}>Hello, name!</Text>
+                <Text style={textStyles.headerSubtitle}>How can I assist you today?</Text>
+            </View>
+            <View style={viewStyles.buttonContent}>
+            <TouchableHighlight onPress={() => navigation.navigate("login_screen")} style={viewStyles.button}>
+                    <View>
+                        <Text style={textStyles.buttonText}>Start Conversation</Text>
+                    </View>
+                </TouchableHighlight>
+                <View style={{ flexDirection: 'row', alignItems: 'center', bottom: 2, marginLeft: 20, marginRight: 20 }}>
+                    <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginRight: 20 }}>
+                    <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
+                </View>
+                <TouchableHighlight onPress={() => navigation.navigate("login_screen")} style={viewStyles.button}>
+                    <View>
+                        <Text style={textStyles.buttonText}>Join Conversation</Text>
+                    </View>
+                </TouchableHighlight>
+                <View style={{ flexDirection: 'row', alignItems: 'center', bottom: 2, marginLeft: 20, marginRight: 20 }}>
+                    <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
+                </View>
+                <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginRight: 20 }}>
+                    <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
+                </View>
+                <TouchableHighlight onPress={() => navigation.navigate("login_screen")} style={viewStyles.button}>
+                    <View>
+                        <Text style={textStyles.buttonText}>Location</Text>
+                        <Text style={textStyles.buttonText}>Permissions</Text>
+                    </View>
+                </TouchableHighlight>
+            </View>
+        </View>
+    )
+
+}
+
+const viewStyles = StyleSheet.create({
+    container: {
+        flex: 2,
+        backgroundColor: '#235880',
+        alignItems: 'center',
+    },
+
+    topBar: {
+        backgroundColor: '#091620',
+        height: '7%',
+        position: 'absolute',
+        width: '100%',
+    },
+
+    headerContent: {
+        flex: 2,
+        top: '12%',
+        justifyContent: 'top',
+    },
+
+    buttonContent: {
+        flex: 4,
+        width: "100%",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+
+    button: {
+        margin: 20,
+        width: "90%",
+        height: "20%",
+        backgroundColor: '#0d2130',
+        borderRadius: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+});
+
+const textStyles = StyleSheet.create({
+    headerName: {
+        color: '#F4F1DE',
+        fontSize: 40,
+        marginTop: "5%",
+        textAlign: "center",
+        // fontFamily: 'Verdana',
+        position: 'relative',
+        //top: '0%',
+    },
+
+    headerSubtitle: {
+        color: '#F4F1DE',
+        fontSize: 40,
+        //marginTop: "5%",
+        textAlign: "center",
+        // fontFamily: 'Verdana',
+        position: 'relative',
+        //top: '0%',
+    },
+
+    buttonText: {
+        fontSize: 32,
+        textAlign: "center",
+        color: '#F4F1DE',
+        // fontFamily: 'Verdana',
+    }
+});
+
+export default Main;
