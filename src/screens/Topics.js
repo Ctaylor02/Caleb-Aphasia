@@ -15,7 +15,7 @@ const Topics = ({ navigation }) => {
       justifyContent: 'center',
     },
     topText: {
-      marginTop: screenHeight * .13,
+      marginTop: screenHeight * .01,
       marginBottom: screenHeight * .1,
       alignItems: 'center',
       justifyContent: 'center',
@@ -76,10 +76,28 @@ const Topics = ({ navigation }) => {
       alignItems: 'center',
       justifyContent: 'center',
     },
+    buttonTop: {
+      fontSize: 12,
+      margin: '10%',
+      width: screenWidth * .25,
+      height: screenHeight * .06,
+      backgroundColor: '#0d2130',
+      borderRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    topButton: {
+      alignSelf: 'flex-start'
+    },
   });
 
   return (
     <View style={styles.container}>
+      <View style={styles.topButton}>
+      <TouchableOpacity style={styles.buttonTop}>
+              <Text style={textStyles.buttonText}>Back</Text>
+            </TouchableOpacity>
+      </View>
       <View style={styles.topText}>
         <Text style={textStyles.headerText}>It seems like you want to talk about</Text>
         <Text style={textStyles.headerText}>*this text will not be hardcoded*</Text>
