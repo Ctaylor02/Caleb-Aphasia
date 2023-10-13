@@ -11,6 +11,7 @@ const DebugNavScreen = ({ navigation }) => {
         <Button title="To Login" style={components.button} onPress={() => navigation.navigate("login_screen")} />
         <Button title="To Signup" style={components.button} onPress={() => navigation.navigate("signup_screen")} />
          <Button title="To topics" style={components.button} onPress={() => navigation.navigate("topics_screen")} />
+         <Button title="To opinions" style={components.button} onPress={() => navigation.navigate("opinions_screen")} />
         <StatusBar style="auto" />
       </View>
     </View>
