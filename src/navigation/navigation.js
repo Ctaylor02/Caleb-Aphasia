@@ -13,6 +13,7 @@ import Signup from "../screens/Signup";
 import Topics from "../screens/Topics";
 import Welcome from "../screens/Welcome";
 import Main from "../screens/Main";
+import Transcript from "../screens/Transcript"
 
 const AppStack = createStackNavigator();
 
@@ -29,6 +30,7 @@ function NavStack() {
             <AppStack.Screen name="locationperm_screen" component={LocationPerm} />
             <AppStack.Screen name="recordaudio_screen" component={RecordAudio} />
             <AppStack.Screen name="prompts_screen" component={Prompts} />
+            <AppStack.Screen name="transcript_screen" component={Transcript} />
         </AppStack.Navigator>
     );
 }
