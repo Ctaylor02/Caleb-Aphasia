@@ -36,7 +36,7 @@ const Main = ({ navigation }) => {
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginRight: 20 }}>
                     <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
                 </View>
-                <TouchableHighlight onPress={() => navigation.navigate("login_screen")} style={viewStyles.button}>
+                <TouchableHighlight onPress={() => navigation.navigate("locationperm_screen")} style={viewStyles.button}>
                     <View>
                         <Text style={textStyles.buttonText}>Location</Text>
                         <Text style={textStyles.buttonText}>Permissions</Text>
