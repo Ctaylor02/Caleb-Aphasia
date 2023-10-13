@@ -27,7 +27,7 @@ const RecordAudio = ({ navigation }) => {
             <Text style={textStyles.buttonText}>Continue</Text>
           </View>
         </TouchableHighlight>
-        <TouchableHighlight /*onPress={() => navigation.navigate("login_screen")}*/ style={viewStyles.button}>
+        <TouchableHighlight onPress={() => navigation.navigate("transcript_screen")} style={viewStyles.button}>
           <View>
             <Text style={textStyles.buttonText}>Transcript</Text>
           </View>
