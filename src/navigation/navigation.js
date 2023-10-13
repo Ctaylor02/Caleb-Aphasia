@@ -10,7 +10,6 @@ import Opinions from "../screens/Opinions";
 import Prompts from "../screens/Prompts";
 import RecordAudio from "../screens/RecordAudio";
 import Signup from "../screens/Signup";
-import TakePhoto from "../screens/TakePhoto";
 import Topics from "../screens/Topics";
 import Welcome from "../screens/Welcome";
 import Main from "../screens/Main";
@@ -27,7 +26,8 @@ function NavStack() {
             <AppStack.Screen name="topics_screen" component={Topics} />
             <AppStack.Screen name="opinions_screen" component={Opinions} />
             <AppStack.Screen name="main_screen" component={Main} />
-
+            <AppStack.Screen name="locationperm_screen" component={LocationPerm} />
+            <AppStack.Screen name="recordaudio_screen" component={RecordAudio} />
         </AppStack.Navigator>
     );
 }

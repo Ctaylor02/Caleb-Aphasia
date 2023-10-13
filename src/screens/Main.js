@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image} from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 const Main = ({ navigation }) => {
@@ -9,12 +9,13 @@ const Main = ({ navigation }) => {
             <View style={viewStyles.topBar}>
                 { /*    <Image source={require('.')} />*/}
             </View>
+            <Image style={cornerLogo.cornerLogo} source={require('../../assets/myAphasia.png')} />
             <View style={viewStyles.headerContent}>
                 <Text style={textStyles.headerName}>Hello, name!</Text>
                 <Text style={textStyles.headerSubtitle}>How can I assist you today?</Text>
             </View>
             <View style={viewStyles.buttonContent}>
-            <TouchableHighlight onPress={() => navigation.navigate("login_screen")} style={viewStyles.button}>
+            <TouchableHighlight onPress={() => navigation.navigate("recordaudio_screen")} style={viewStyles.button}>
                     <View>
                         <Text style={textStyles.buttonText}>Start Conversation</Text>
                     </View>
@@ -25,7 +26,7 @@ const Main = ({ navigation }) => {
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginRight: 20 }}>
                     <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
                 </View>
-                <TouchableHighlight onPress={() => navigation.navigate("login_screen")} style={viewStyles.button}>
+                <TouchableHighlight onPress={() => navigation.navigate("recordaudio_screen")} style={viewStyles.button}>
                     <View>
                         <Text style={textStyles.buttonText}>Join Conversation</Text>
                     </View>
@@ -36,7 +37,7 @@ const Main = ({ navigation }) => {
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginRight: 20 }}>
                     <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
                 </View>
-                <TouchableHighlight onPress={() => navigation.navigate("login_screen")} style={viewStyles.button}>
+                <TouchableHighlight onPress={() => navigation.navigate("locationperm_screen")} style={viewStyles.button}>
                     <View>
                         <Text style={textStyles.buttonText}>Location</Text>
                         <Text style={textStyles.buttonText}>Permissions</Text>
@@ -114,5 +115,15 @@ const textStyles = StyleSheet.create({
         // fontFamily: 'Verdana',
     }
 });
+
+const cornerLogo = StyleSheet.create({
+    cornerLogo: {
+      position: 'absolute',
+      width: "30%",
+      height: "10%",
+      top: "4%",
+      right: "0%",
+    }
+  });
 
 export default Main;
