@@ -1,36 +1,132 @@
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
 import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, Text, View, Button, TouchableOpacity, Dimensions } from 'react-native';
 
-export default function App() {
+const Opinions = ({ navigation }) => {
+
+  const screenWidth = Dimensions.get('window').width;
+  const screenHeight = Dimensions.get('window').height;
+
+  const styles = StyleSheet.create({
+    container: {
+      flex: 1,
+      backgroundColor: '#235880',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    topText: {
+      marginTop: screenHeight * .01,
+      marginBottom: screenHeight * .1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginLeft: '5%',
+      marginRight: '5%',
+    },
+  
+    content: {
+      flex: 1,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: '10%'
+    },
+    buttonsContainer: {
+      alignItems: 'center',
+      justifyContent: 'space-between', // Use 'space-between' to evenly distribute elements
+    },
+    button: {
+      fontSize: 12,
+      margin: '5%',
+      width: screenWidth * .95,
+      height: screenHeight * .1,
+      backgroundColor: '#0d2130',
+      borderRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    button2: {
+      fontSize: 12,
+      margin: '10%',
+      width: screenWidth * .95,
+      height: screenHeight * .06,
+      backgroundColor: '#0d2130',
+      borderRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    buttonTop: {
+      fontSize: 12,
+      margin: '10%',
+      width: screenWidth * .25,
+      height: screenHeight * .06,
+      backgroundColor: '#0d2130',
+      borderRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    topButton: {
+      alignSelf: 'flex-start'
+    },
+  });
+
   return (
-    <View style={viewStyles.container}>
-      <View style={viewStyles.content}>
-        <Text style={textStyles.title}>Opinions</Text>
+    <View style={styles.container}>
+      <View style={styles.topButton}>
+      <TouchableOpacity style={styles.buttonTop}>
+              <Text style={textStyles.buttonText}>Back</Text>
+            </TouchableOpacity>
+      </View>
+      <View style={styles.topText}>
+        <Text style={textStyles.headerText}>What are your thoughts about</Text>
+        <Text style={textStyles.mainText}>*this text will not be hardcoded*</Text>
+      </View>
+      <View style={styles.content}>
+        <View style={styles.buttonsContainer}>
+            <TouchableOpacity style={styles.button}>
+              <Text style={textStyles.buttonText}>Option 1</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.button}>
+              <Text style={textStyles.buttonText}>Option 2</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={styles.button}>
+              <Text style={textStyles.buttonText}>Option 3</Text>
+            </TouchableOpacity>
+        </View>
+        <TouchableOpacity style={styles.button2}>
+              <Text style={textStyles.buttonText}>Refresh Options</Text>
+            </TouchableOpacity>
         <StatusBar style="auto" />
       </View>
     </View>
   );
 }
 
-const viewStyles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#0D1F2D',
-    alignItems: 'center',
-  },
 
-  content: {
-    top: '7%',
-    justifyContent: 'top',
-  }
-});
 
 const textStyles = StyleSheet.create({
-  title: {
+  headerText: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontFamily: 'Verdana',
+    textAlign: 'center',
+  },
+  mainText: {
+    fontSize: 24,
+    color: '#FFFFFF',
+    fontFamily: 'Verdana',
+    textAlign: 'center',
+    textDecorationLine: 'underline',
+  },
+  buttonText: {
+    fontSize: 16,
     color: '#F4F1DE',
-    fontSize: 60,
-    fontFamily: 'sans-serif',
-    position: 'relative',
-    //top: '0%',
-  }
+    fontFamily: 'Verdana',
+  },
+  topBar: {
+    backgroundColor: '#091620',
+    height: '7%',
+    position: 'absolute',
+    width: '100%',
+  },
 });
+
+export default Opinions;

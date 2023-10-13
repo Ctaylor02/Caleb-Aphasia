@@ -24,6 +24,7 @@ function NavStack() {
             <AppStack.Screen name="login_screen" component={Login} />
             <AppStack.Screen name="signup_screen" component={Signup} />
             <AppStack.Screen name="topics_screen" component={Topics} />
+            <AppStack.Screen name="opinions_screen" component={Opinions} />
             <AppStack.Screen name="main_screen" component={Main} />
             <AppStack.Screen name="locationperm_screen" component={LocationPerm} />
             <AppStack.Screen name="recordaudio_screen" component={RecordAudio} />
