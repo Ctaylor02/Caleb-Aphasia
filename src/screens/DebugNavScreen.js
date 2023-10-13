@@ -27,7 +27,7 @@ const DebugNavScreen = ({ navigation }) => {
         </View>
         <View style={components.buffer}>
           <Button title="To Record Audio" style={components.button} onPress={() => navigation.navigate("recordaudio_screen")} />
-        </View
+        </View>
         <View style={components.buffer}>
           <Button title="To Prompts" style={components.button} onPress={() => navigation.navigate("prompts_screen")} />
         </View>
