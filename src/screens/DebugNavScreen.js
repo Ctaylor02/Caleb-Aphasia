@@ -7,7 +7,6 @@ const DebugNavScreen = ({ navigation }) => {
     <View style={viewStyles.container}>
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>Nav Screen</Text>
-
         <View style={components.buffer}>
           <Button title="To Welcome" style={components.button} onPress={() => navigation.navigate("welcome_screen")} />
         </View>
@@ -28,6 +27,9 @@ const DebugNavScreen = ({ navigation }) => {
         </View>
         <View style={components.buffer}>
           <Button title="To Record Audio" style={components.button} onPress={() => navigation.navigate("recordaudio_screen")} />
+        </View
+        <View style={components.buffer}>
+          <Button title="To Prompts" style={components.button} onPress={() => navigation.navigate("prompts_screen")} />
         </View>
         <View style={components.buffer}>
           <Button title="To Transcript" style={components.button} onPress={() => navigation.navigate("transcript_screen")} />
@@ -37,7 +39,7 @@ const DebugNavScreen = ({ navigation }) => {
         </View>
         <StatusBar style="auto" />
       </View>
-    </View>
+      </View>
   );
 }
 
