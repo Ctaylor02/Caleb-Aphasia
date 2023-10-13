@@ -1,6 +1,7 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const Signup = ({ navigation }) => {
   return (
@@ -47,7 +48,7 @@ const Signup = ({ navigation }) => {
         />
         <View style={styles.buttonContainer}>
           <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: '80%' }]}>
-            <Text style={styles.loginButtonText}>Welcome Back!</Text>
+            <Text style={styles.loginButtonText}onPress={() => navigation.navigate("main_screen")}>Welcome Back!</Text>
           </TouchableOpacity>
         </View>
       </View>

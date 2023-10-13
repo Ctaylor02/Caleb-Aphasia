@@ -1,6 +1,7 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, TouchableOpacity, Dimensions } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const Topics = ({ navigation }) => {
 
@@ -94,7 +95,7 @@ const Topics = ({ navigation }) => {
   return (
     <View style={styles.container}>
       <View style={styles.topButton}>
-      <TouchableOpacity style={styles.buttonTop}>
+      <TouchableOpacity style={styles.buttonTop} onPress={() => navigation.goBack()}>
               <Text style={textStyles.buttonText}>Back</Text>
             </TouchableOpacity>
       </View>
@@ -106,26 +107,26 @@ const Topics = ({ navigation }) => {
         <View style={styles.rowContainer}>
           <View style={styles.row1}>
             <Text style={textStyles.mainText}>Topic 1</Text>
-            <TouchableOpacity style={styles.button}>
+            <TouchableOpacity style={styles.button}onPress={() => navigation.navigate("opinions_screen")} >
               <Text style={textStyles.buttonText}>Option 1</Text>
             </TouchableOpacity>
             <Text style={textStyles.mainText}>Topic 2</Text>
-            <TouchableOpacity style={styles.button}>
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("opinions_screen")}>
               <Text style={textStyles.buttonText}>Option 2</Text>
             </TouchableOpacity>
             <Text style={textStyles.mainText}>Topic 3</Text>
-            <TouchableOpacity style={styles.button}>
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("opinions_screen")}>
               <Text style={textStyles.buttonText}>Option 3</Text>
             </TouchableOpacity>
           </View>
           <View style={styles.row2}>
-            <TouchableOpacity style={styles.button2}>
-              <Text style={textStyles.buttonText}>Option 4</Text>
+            <TouchableOpacity style={styles.button2} onPress={() => navigation.navigate("opinions_screen")}>
+              <Text style={textStyles.buttonText }>Option 4</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.button2}>
+            <TouchableOpacity style={styles.button2} onPress={() => navigation.navigate("opinions_screen")}>
               <Text style={textStyles.buttonText}>Option 5</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.button2}>
+            <TouchableOpacity style={styles.button2}onPress={() => navigation.navigate("opinions_screen")}>
               <Text style={textStyles.buttonText}>Option 6</Text>
             </TouchableOpacity>
           </View>

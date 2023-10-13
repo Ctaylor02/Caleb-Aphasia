@@ -1,6 +1,7 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, TouchableOpacity, Dimensions } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const Opinions = ({ navigation }) => {
 
@@ -72,7 +73,7 @@ const Opinions = ({ navigation }) => {
     <View style={styles.container}>
       <View style={styles.topButton}>
       <TouchableOpacity style={styles.buttonTop}>
-              <Text style={textStyles.buttonText}>Back</Text>
+              <Text style={textStyles.buttonText} onPress={() => navigation.goBack()}>Back</Text>
             </TouchableOpacity>
       </View>
       <View style={styles.topText}>
@@ -81,13 +82,13 @@ const Opinions = ({ navigation }) => {
       </View>
       <View style={styles.content}>
         <View style={styles.buttonsContainer}>
-            <TouchableOpacity style={styles.button}>
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("prompts_screen")}>
               <Text style={textStyles.buttonText}>Option 1</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.button}>
+            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("prompts_screen")}>
               <Text style={textStyles.buttonText}>Option 2</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={styles.button}>
+            <TouchableOpacity style={styles.button}onPress={() => navigation.navigate("prompts_screen")}>
               <Text style={textStyles.buttonText}>Option 3</Text>
             </TouchableOpacity>
         </View>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, TouchableOpacity, Dimensions } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const Prompts = ({ navigation }) => {
 
@@ -76,7 +77,7 @@ const Prompts = ({ navigation }) => {
     <View style={styles.container}>
       <View style={styles.topButton}>
       <TouchableOpacity style={styles.buttonTop}>
-              <Text style={textStyles.buttonText}>Back</Text>
+              <Text style={textStyles.buttonText} onPress={() => navigation.goBack()}>Back</Text>
             </TouchableOpacity>
       </View>
       <View style={styles.topText}>
