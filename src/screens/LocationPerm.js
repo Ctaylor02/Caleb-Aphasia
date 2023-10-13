@@ -1,36 +1,114 @@
-import { StyleSheet, Text, View } from 'react-native';
-import { StatusBar } from 'expo-status-bar';
+import React from 'react';
 
-export default function App() {
-  return (
-    <View style={viewStyles.container}>
-      <View style={viewStyles.content}>
-        <Text style={textStyles.title}>Location Permissions</Text>
-        <StatusBar style="auto" />
-      </View>
-    </View>
-  );
+import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+
+const LocationPerm = ({ navigation }) => {
+    return (
+        <View style={viewStyles.container}>
+            <View style={viewStyles.topBar}>
+                { /*    <Image source={require('.')} />*/}
+            </View>
+            <View style={viewStyles.headerContent}>
+                <Text style={textStyles.headerName}>Would you like to turn your location services on so I can assist you more accurately?</Text>
+            </View>
+            <View style={viewStyles.buttonContent}>
+                <TouchableHighlight /*onPress={() => navigation.navigate("login_screen")}*/ style={viewStyles.button}>
+                    <View>
+                        <Text style={textStyles.buttonText}>Yes!</Text>
+                    </View>
+                </TouchableHighlight>
+                <TouchableHighlight /*onPress={() => navigation.navigate("login_screen")}*/ style={viewStyles.button}>
+                    <View>
+                        <Text style={textStyles.buttonText}>No, thank you!</Text>
+                    </View>
+                </TouchableHighlight>
+            </View>
+            <View style={viewStyles.backButtonContent}>
+                <TouchableHighlight onPress={() => navigation.goBack()} style={viewStyles.backButton}>
+                    <View>
+                        <Text style={textStyles.buttonText}>Back</Text>
+                    </View>
+                </TouchableHighlight>
+            </View>
+
+        </View>
+    )
 }
 
 const viewStyles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#0D1F2D',
-    alignItems: 'center',
-  },
+    container: {
+        flex: 2,
+        backgroundColor: '#235880',
+        alignItems: 'center',
+    },
 
-  content: {
-    top: '7%',
-    justifyContent: 'top',
-  }
+    topBar: {
+        backgroundColor: '#091620',
+        height: '7%',
+        position: 'absolute',
+        width: '100%',
+    },
+
+    headerContent: {
+        flex: 4,
+        top: '12%',
+        justifyContent: 'top',
+    },
+
+    backButtonContent: {
+        flex: 2,
+        width: "90%",
+        alignItems: "center",
+    },
+
+    buttonContent: {
+        flex: 4,
+        flexDirection: "row",
+        width: "90%",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+
+    button: {
+        margin: 10,
+        width: "48%",
+        height: "70%",
+        backgroundColor: '#0d2130',
+        borderRadius: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+
+    backButton: {
+        margin: 10,
+        width: "70%",
+        height: "40%",
+        backgroundColor: '#0d2130',
+        borderRadius: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
 });
 
 const textStyles = StyleSheet.create({
-  title: {
-    color: '#F4F1DE',
-    fontSize: 60,
-    fontFamily: 'sans-serif',
-    position: 'relative',
-    //top: '0%',
-  }
+    headerName: {
+        margin: 5,
+        color: '#F4F1DE',
+        fontSize: 32,
+        marginTop: "5%",
+        textAlign: "center",
+        // fontFamily: 'Verdana',
+        position: 'relative',
+        //top: '0%',
+    },
+
+    buttonText: {
+        fontSize: 40,
+        textAlign: "center",
+        color: '#F4F1DE',
+        // fontFamily: 'Verdana',
+    }
 });
+
+export default LocationPerm;
