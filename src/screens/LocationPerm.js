@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 const LocationPerm = ({ navigation }) => {
@@ -9,6 +9,7 @@ const LocationPerm = ({ navigation }) => {
             <View style={viewStyles.topBar}>
                 { /*    <Image source={require('.')} />*/}
             </View>
+            <Image style={cornerLogo.cornerLogo} source={require('../../assets/myAphasia.png')} />
             <View style={viewStyles.headerContent}>
                 <Text style={textStyles.headerName}>Would you like to turn your location services on so I can assist you more accurately?</Text>
             </View>
@@ -110,5 +111,15 @@ const textStyles = StyleSheet.create({
         // fontFamily: 'Verdana',
     }
 });
+
+const cornerLogo = StyleSheet.create({
+    cornerLogo: {
+      position: 'absolute',
+      width: "30%",
+      height: "10%",
+      top: "4%",
+      right: "0%",
+    }
+  });
 
 export default LocationPerm;
