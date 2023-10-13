@@ -29,13 +29,15 @@ const DebugNavScreen = ({ navigation }) => {
         <View style={components.buffer}>
           <Button title="To Record Audio" style={components.button} onPress={() => navigation.navigate("recordaudio_screen")} />
         </View>
+        <View style={components.buffer}>
+          <Button title="To Opinions" style={components.button} onPress={() => navigation.navigate("opinions_screen")} />
         </View>
         <View style={components.buffer}>
-          <Button title="To opinions" style={components.button} onPress={() => navigation.navigate("opinions_screen")} />
+          <Button title="To Prompts" style={components.button} onPress={() => navigation.navigate("prompts_screen")} />
         </View>
         <StatusBar style="auto" />
       </View>
-    </View>
+      </View>
   );
 }
 

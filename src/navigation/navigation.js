@@ -28,6 +28,7 @@ function NavStack() {
             <AppStack.Screen name="main_screen" component={Main} />
             <AppStack.Screen name="locationperm_screen" component={LocationPerm} />
             <AppStack.Screen name="recordaudio_screen" component={RecordAudio} />
+            <AppStack.Screen name="prompts_screen" component={Prompts} />
         </AppStack.Navigator>
     );
 }
