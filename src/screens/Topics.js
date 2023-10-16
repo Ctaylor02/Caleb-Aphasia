@@ -1,17 +1,48 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Button, TouchableOpacity, Dimensions } from 'react-native';
+import { StyleSheet, Text, View, Button, TouchableOpacity,TouchableHighlight, Dimensions,Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 
 const Topics = ({ navigation }) => {
 
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
+  const cornerLogo = StyleSheet.create({
+    cornerLogo: {
+      position: 'absolute',
+      width: "30%",
+      height: "10%",
+      top: "4%",
+      right: "0%",
+    }
+  });
 
   const styles = StyleSheet.create({
     container: {
       flex: 1,
       backgroundColor: '#235880',
+      //alignItems: 'center',
+      //justifyContent: 'center',
+    },
+    topBar: {
+      backgroundColor: '#091620',
+      height: '7%',
+      position: 'absolute',
+      width: '100%',
+    },
+    backBar: {
+      //backgroundColor: '#ffffff',
+      marginTop: "16%",
+      flex: .2,
+      width: "100%",
+      justifyContent: "center",
+    },
+    backButton: {
+      margin: 10,
+      width: "30%",
+      height: "45%",
+      backgroundColor: '#0d2130',
+      borderRadius: 20,
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -94,10 +125,12 @@ const Topics = ({ navigation }) => {
 
   return (
     <View style={styles.container}>
-      <View style={styles.topButton}>
-      <TouchableOpacity style={styles.buttonTop} onPress={() => navigation.goBack()}>
-              <Text style={textStyles.buttonText}>Back</Text>
-            </TouchableOpacity>
+      <View style={styles.topBar}></View>
+      <Image style={cornerLogo.cornerLogo} source={require('../../assets/myAphasia.png')} />
+      <View style={styles.backBar}>
+        <TouchableHighlight onPress={() => navigation.goBack()} style={styles.backButton}>
+            <Text style={textStyles.backText}>Back</Text>
+        </TouchableHighlight>
       </View>
       <View style={styles.topText}>
         <Text style={textStyles.headerText}>It seems like you want to talk about</Text>
@@ -162,12 +195,11 @@ const textStyles = StyleSheet.create({
     color: '#F4F1DE',
     fontFamily: 'Verdana',
   },
-  topBar: {
-    backgroundColor: '#091620',
-    height: '7%',
-    position: 'absolute',
-    width: '100%',
-  },
+  backText: {
+    textAlign: "center",
+    color: '#F4F1DE',
+    fontSize: 24,
+  }
 });
 
 export default Topics;
