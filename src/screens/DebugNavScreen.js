@@ -7,12 +7,39 @@ const DebugNavScreen = ({ navigation }) => {
     <View style={viewStyles.container}>
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>Nav Screen</Text>
-        <Button title="To Welcome" style={components.button} onPress={() => navigation.navigate("welcome_screen")} />
-        <Button title="To Login" style={components.button} onPress={() => navigation.navigate("login_screen")} />
-        <Button title="To Signup" style={components.button} onPress={() => navigation.navigate("signup_screen")} />
+        <View style={components.buffer}>
+          <Button title="To Welcome" style={components.button} onPress={() => navigation.navigate("welcome_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Login" style={components.button} onPress={() => navigation.navigate("login_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Signup" style={components.button} onPress={() => navigation.navigate("signup_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Main" style={components.button} onPress={() => navigation.navigate("main_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Location Permission" style={components.button} onPress={() => navigation.navigate("locationperm_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Topics" style={components.button} onPress={() => navigation.navigate("topics_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Record Audio" style={components.button} onPress={() => navigation.navigate("recordaudio_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Prompts" style={components.button} onPress={() => navigation.navigate("prompts_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Transcript" style={components.button} onPress={() => navigation.navigate("transcript_screen")} />
+        </View>
+        <View style={components.buffer}>
+          <Button title="To Opinions" style={components.button} onPress={() => navigation.navigate("opinions_screen")} />
+        </View>
         <StatusBar style="auto" />
       </View>
-    </View>
+      </View>
   );
 }
 
@@ -41,8 +68,11 @@ const textStyles = StyleSheet.create({
 
 const components = StyleSheet.create({
   button: {
+    margin: 50,
+  },
+  buffer: {
     margin: 10,
-  }
+  },
 });
 
 export default DebugNavScreen;

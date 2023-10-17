@@ -1,23 +1,17 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
 
 const Signup = ({ navigation }) => {
   return (
     <View style={styles.container}>
-      <Text style={[styles.headerText, { marginTop: 40 }]}>Welcome to myAphasia!</Text>
-      <View style={styles.loginBox}>
+      <Text style={[styles.headerText]}>Welcome to myAphasia!</Text>
+      <View style={styles.textBoxArea}>
         <Text style={styles.label}>Email:</Text>
         <TextInput
           style={[styles.inputField, { color: 'black' }]}
           placeholder="Enter email here"
-          fontSize={24}
-        />
-        <Text style={styles.label}>Password:</Text>
-        <TextInput
-          style={[styles.inputField, { color: 'black' }]}
-          placeholder="Enter password here"
-          secureTextEntry={true}
           fontSize={24}
         />
         <View style={styles.nameContainer}>
@@ -38,6 +32,13 @@ const Signup = ({ navigation }) => {
             />
           </View>
         </View>
+        <Text style={styles.label}>Password:</Text>
+        <TextInput
+          style={[styles.inputField, { color: 'black' }]}
+          placeholder="Enter password here"
+          secureTextEntry={true}
+          fontSize={24}
+        />
         <Text style={styles.label}>Retype Password:</Text>
         <TextInput
           style={[styles.inputField, { color: 'black' }]}
@@ -47,7 +48,7 @@ const Signup = ({ navigation }) => {
         />
         <View style={styles.buttonContainer}>
           <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: '80%' }]}>
-            <Text style={styles.loginButtonText}>Welcome Back!</Text>
+            <Text style={styles.loginButtonText}onPress={() => navigation.navigate("main_screen")}>Welcome Back!</Text>
           </TouchableOpacity>
         </View>
       </View>
@@ -60,42 +61,41 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#235880',
-    alignItems: 'center',
+    //alignItems: 'center',
     justifyContent: 'center',
-    paddingTop: 0,
   },
-  loginBox: {
-    padding: 20,
-    marginTop: 20,
+  textBoxArea: {
+    padding: '5%',
+    marginTop: '15%',
   },
   headerText: {
     fontSize: 24,
+    textAlign: 'center',
     fontWeight: 'bold',
-    marginBottom: 20,
+    marginTop: '15%',
     color: 'white',
   },
   label: {
     fontSize: 24,
     color: 'white',
-    marginBottom: 10,
-    // Remove marginTop and marginLeft
   },
   inputField: {
     width: '100%',
     backgroundColor: '#f5f5f5',
+    //cant be percentage with current set up
     padding: 15,
     borderRadius: 5,
     fontSize: 24,
-    marginBottom: 20,
+    marginBottom: '10%',
+    //marginTop: '1%',
     color: 'black',
   },
   buttonContainer: {
     alignItems: 'center',
-    marginTop: 100,
+    marginTop: '15%',
   },
   loginButton: {
     backgroundColor: '#0d2130',
-    padding: 15,
     borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',
@@ -108,7 +108,6 @@ const styles = StyleSheet.create({
   nameContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    marginBottom: 20,
   },
   nameInput: {
     flex: 1,

@@ -10,9 +10,10 @@ import Opinions from "../screens/Opinions";
 import Prompts from "../screens/Prompts";
 import RecordAudio from "../screens/RecordAudio";
 import Signup from "../screens/Signup";
-import TakePhoto from "../screens/TakePhoto";
 import Topics from "../screens/Topics";
 import Welcome from "../screens/Welcome";
+import Main from "../screens/Main";
+import Transcript from "../screens/Transcript"
 
 const AppStack = createStackNavigator();
 
@@ -23,6 +24,13 @@ function NavStack() {
             <AppStack.Screen name="welcome_screen" component={Welcome} />
             <AppStack.Screen name="login_screen" component={Login} />
             <AppStack.Screen name="signup_screen" component={Signup} />
+            <AppStack.Screen name="topics_screen" component={Topics} />
+            <AppStack.Screen name="opinions_screen" component={Opinions} />
+            <AppStack.Screen name="main_screen" component={Main} />
+            <AppStack.Screen name="locationperm_screen" component={LocationPerm} />
+            <AppStack.Screen name="recordaudio_screen" component={RecordAudio} />
+            <AppStack.Screen name="prompts_screen" component={Prompts} />
+            <AppStack.Screen name="transcript_screen" component={Transcript} />
         </AppStack.Navigator>
     );
 }
