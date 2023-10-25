@@ -2,8 +2,13 @@ import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useFonts } from 'expo-font';
 
 const Login = ({ navigation }) => {
+  const [loaded] = useFonts({
+    'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
+    'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
+  });
   return (
     <View style={styles.container}>
       <Text style={[styles.headerText, { marginTop: 40 }]}>Happy to see you again!</Text>
@@ -44,11 +49,13 @@ const styles = StyleSheet.create({
     //marginTop: 20,
   },
   headerText: {
-    fontSize: 24,
-    fontWeight: 'bold',
+    fontFamily: 'LeagueSpartan-Medium',
+    fontSize: 36,
+    textAlign: 'center',
     color: 'white',
   },
   label: {
+    fontFamily: 'LeagueSpartan-Medium',
     fontSize: 24,
     color: 'white',
     marginBottom: '3%',
@@ -59,6 +66,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#f5f5f5',
     padding: '5%',
     borderRadius: 5,
+    fontFamily: 'LeagueSpartan-Medium',
     fontSize: 24,
     marginBottom: '5%',
     color: 'black',
@@ -74,8 +82,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   loginButtonText: {
+    fontFamily: 'LeagueSpartan-Medium',
     color: 'white',
-    fontWeight: 'bold',
     fontSize: 24,
   },
 });

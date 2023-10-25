@@ -2,8 +2,13 @@ import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, TouchableOpacity, TouchableHighlight, Dimensions,Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useFonts } from 'expo-font';
 
 const Opinions = ({ navigation }) => {
+  const [loaded] = useFonts({
+    'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
+    'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
+  });
 
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
@@ -66,6 +71,7 @@ const Opinions = ({ navigation }) => {
       justifyContent: 'space-between', // Use 'space-between' to evenly distribute elements
     },
     button: {
+      fontFamily: 'LeagueSpartan-Medium',
       fontSize: 12,
       margin: '5%',
       width: screenWidth * .95,
@@ -76,6 +82,8 @@ const Opinions = ({ navigation }) => {
       justifyContent: 'center',
     },
     button2: {
+
+      fontFamily: 'LeagueSpartan-Medium',
       fontSize: 12,
       margin: '10%',
       width: screenWidth * .95,
@@ -86,6 +94,7 @@ const Opinions = ({ navigation }) => {
       justifyContent: 'center',
     },
     buttonTop: {
+      fontFamily: 'LeagueSpartan-Medium',
       fontSize: 12,
       margin: '10%',
       width: screenWidth * .25,
@@ -140,20 +149,20 @@ const textStyles = StyleSheet.create({
   headerText: {
     fontSize: 24,
     color: '#FFFFFF',
-    fontFamily: 'Verdana',
+    fontFamily: 'LeagueSpartan-Medium',
     textAlign: 'center',
   },
   mainText: {
     fontSize: 24,
     color: '#FFFFFF',
-    fontFamily: 'Verdana',
+    fontFamily: 'LeagueSpartan-Medium',
     textAlign: 'center',
     textDecorationLine: 'underline',
   },
   buttonText: {
     fontSize: 16,
     color: '#F4F1DE',
-    fontFamily: 'Verdana',
+    fontFamily: 'LeagueSpartan-Medium',
   },
   topBar: {
     backgroundColor: '#091620',
@@ -162,6 +171,7 @@ const textStyles = StyleSheet.create({
     width: '100%',
   },
   backText: {
+    fontFamily: 'LeagueSpartan-Medium',
     textAlign: "center",
     color: '#F4F1DE',
     fontSize: 24,

@@ -2,8 +2,20 @@ import React from 'react';
 
 import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useFonts } from 'expo-font';
+
+
 
 const Welcome = ({ navigation }) => {
+  const [loaded] = useFonts({
+    'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
+    'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
+  });
+
+  if(!loaded) {
+    return null;
+  }
+
   return (
     <View style={viewStyles.container}>
       <View style={viewStyles.topBar}>
@@ -83,28 +95,31 @@ const textStyles = StyleSheet.create({
   title: {
     color: '#F4F1DE',
     fontSize: 60,
-    fontFamily: 'Verdana',
+    fontFamily: 'LeagueSpartan-Medium',
+    fontWeight: '500',
     position: 'relative',
+    textAlign: "center",
     //top: '0%',
   },
 
   textStyle: {
-    fontWeight: 'bold',
     color: '#F4F1DE',
     position: 'relative',
+    fontSize: 20,
+    fontFamily: 'LeagueSpartan-Medium',
   },
 
   heading2: {
     color: '#F4F1DE',
     fontSize: 40,
-    fontFamily: 'Verdana',
+    fontFamily: 'LeagueSpartan-Medium',
     position: 'relative',
     justifyContent: 'center',
   },
   buttonText: {
     fontSize: 50,
     color: '#F4F1DE',
-    fontFamily: 'Verdana',
+    fontFamily: 'LeagueSpartan-Medium',
   }
 });
 
