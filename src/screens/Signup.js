@@ -2,8 +2,13 @@ import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useFonts } from 'expo-font';
 
 const Signup = ({ navigation }) => {
+  const [loaded] = useFonts({
+    'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
+    'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
+  });
   return (
     <View style={styles.container}>
       <Text style={[styles.headerText]}>Welcome to myAphasia!</Text>
@@ -69,17 +74,19 @@ const styles = StyleSheet.create({
     marginTop: '15%',
   },
   headerText: {
-    fontSize: 24,
+    fontFamily: 'LeagueSpartan-Medium',
+    fontSize: 36,
     textAlign: 'center',
-    fontWeight: 'bold',
     marginTop: '15%',
     color: 'white',
   },
   label: {
+    fontFamily: 'LeagueSpartan-Medium',
     fontSize: 24,
     color: 'white',
   },
   inputField: {
+    fontFamily: 'LeagueSpartan-Medium',
     width: '100%',
     backgroundColor: '#f5f5f5',
     //cant be percentage with current set up
@@ -101,8 +108,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   loginButtonText: {
+    fontFamily: 'LeagueSpartan-Medium',
     color: 'white',
-    fontWeight: 'bold',
     fontSize: 24,
   },
   nameContainer: {

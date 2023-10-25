@@ -2,8 +2,13 @@ import React from 'react';
 
 import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { useFonts } from 'expo-font';
 
 const LocationPerm = ({ navigation }) => {
+    const [loaded] = useFonts({
+        'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
+        'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
+      });
     return (
         <View style={viewStyles.container}>
             <View style={viewStyles.topBar}>
@@ -99,7 +104,7 @@ const textStyles = StyleSheet.create({
         fontSize: 32,
         marginTop: "5%",
         textAlign: "center",
-        // fontFamily: 'Verdana',
+        fontFamily: 'LeagueSpartan-Medium',
         position: 'relative',
         //top: '0%',
     },
@@ -108,7 +113,7 @@ const textStyles = StyleSheet.create({
         fontSize: 40,
         textAlign: "center",
         color: '#F4F1DE',
-        // fontFamily: 'Verdana',
+        fontFamily: 'LeagueSpartan-Medium',
     }
 });
 
