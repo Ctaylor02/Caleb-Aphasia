@@ -18,7 +18,7 @@ const Main = ({ navigation }) => {
                 { /*    <Image source={require('.')} />*/}
             </View>
             <View style={viewStyles.backBar}>
-                <TouchableHighlight onPress={() => navigation.goBack()} style={viewStyles.backButton}>
+                <TouchableHighlight onPress={() => navigation.navigate("usersett_screen")} style={viewStyles.backButton}>
                     <View>
                         <Image style={viewStyles.cogwheel} source={require('../../assets/cogwheel.png')} />
                     </View>
