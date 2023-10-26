@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 
@@ -8,11 +8,21 @@ const Main = ({ navigation }) => {
     const [loaded] = useFonts({
         'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
         'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
-      });
+    });
+    if (!loaded) {
+        return null;
+    }
     return (
         <View style={viewStyles.container}>
             <View style={viewStyles.topBar}>
                 { /*    <Image source={require('.')} />*/}
+            </View>
+            <View style={viewStyles.backBar}>
+                <TouchableHighlight onPress={() => navigation.goBack()} style={viewStyles.backButton}>
+                    <View>
+                        <Image style={viewStyles.cogwheel} source={require('../../assets/cogwheel.png')} />
+                    </View>
+                </TouchableHighlight>
             </View>
             <Image style={cornerLogo.cornerLogo} source={require('../../assets/myAphasia.png')} />
             <View style={viewStyles.headerContent}>
@@ -20,7 +30,7 @@ const Main = ({ navigation }) => {
                 <Text style={textStyles.headerSubtitle}>How can I assist you today?</Text>
             </View>
             <View style={viewStyles.buttonContent}>
-            <TouchableHighlight onPress={() => navigation.navigate("recordaudio_screen")} style={viewStyles.button}>
+                <TouchableHighlight onPress={() => navigation.navigate("recordaudio_screen")} style={viewStyles.button}>
                     <View>
                         <Text style={textStyles.buttonText}>Start Conversation</Text>
                     </View>
@@ -70,7 +80,7 @@ const viewStyles = StyleSheet.create({
 
     headerContent: {
         flex: 2,
-        top: '12%',
+        top: '14%',
         justifyContent: 'top',
     },
 
@@ -90,6 +100,28 @@ const viewStyles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    backButton: {
+        margin: 10,
+        width: 60,
+        height: 60,
+        backgroundColor: '#0d2130',
+        borderRadius: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
+      backBar: {
+        //backgroundColor: '#ffffff',
+        position: 'absolute',
+        marginTop: "14%",
+        left: 0,
+        width: "65%",
+        height: "20%",
+      },
+
+      cogwheel: {
+        width: 50,
+        height: 50,
+    }
 });
 
 const textStyles = StyleSheet.create({
@@ -119,17 +151,23 @@ const textStyles = StyleSheet.create({
         textAlign: "center",
         color: '#F4F1DE',
         // fontFamily: 'Verdana',
-    }
+    },
+    backText: {
+        fontFamily: 'LeagueSpartan-Medium',
+        textAlign: "center",
+        color: '#F4F1DE',
+        fontSize: 30,
+      }
 });
 
 const cornerLogo = StyleSheet.create({
     cornerLogo: {
-      position: 'absolute',
-      width: "30%",
-      height: "10%",
-      top: "4%",
-      right: "0%",
+        position: 'absolute',
+        width: "30%",
+        height: "10%",
+        top: "4%",
+        right: "0%",
     }
-  });
+});
 
 export default Main;
