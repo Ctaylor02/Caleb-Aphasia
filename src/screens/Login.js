@@ -1,6 +1,6 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, Dimensions, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 
@@ -13,60 +13,98 @@ const Login = ({ navigation }) => {
     return null;
   }
   return (
-    <View style={styles.container}>
-      <Text style={[styles.headerText, { marginTop: 40 }]}>Happy to see you again!</Text>
-      <View style={styles.loginBox}>
-        <Text style={styles.label}>Email:</Text>
-        <TextInput
-          style={[styles.inputField, { color: 'black' }]}
-          placeholder="Enter email here"
-          fontSize={24}
-        />
-        <Text style={styles.label}>Password:</Text>
-        <TextInput
-          style={[styles.inputField, { color: 'black' }]}
-          placeholder="Enter password here"
-          secureTextEntry={true}
-          fontSize={24}
-        />
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]} onPress={() => navigation.navigate("main_screen")}>
-            <Text style={styles.loginButtonText}>Welcome Back!</Text>
-          </TouchableOpacity>
+    <KeyboardAvoidingView style={containers.kbl} behavior={'padding'} keyboardVerticalOffset={-300}>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={containers.container}>
+          <View style={styles.topBar}>
+            { /*    <Image source={require('.')} />*/}
+          </View>
+          <View style={containers.headerContent}>
+            <Text style={[textStyles.headerText, { marginTop: 40 }]}>Happy to see you again!</Text>
+          </View>
+          <View style={containers.loginContainer}>
+            <View style={containers.textboxContainer}>
+              <Text style={textStyles.label}>Email:</Text>
+              <TextInput
+                style={[styles.inputField, { color: 'black' }]}
+                placeholder="username@example.com"
+                fontSize={18}
+              />
+            </View>
+            <View style={containers.textboxContainer}>
+              <Text style={textStyles.label}>Password:</Text>
+              <TextInput
+                style={[styles.inputField, { color: 'black' }]}
+                placeholder="Password must be 8+ characters"
+                secureTextEntry={true}
+                fontSize={18}
+              />
+            </View>
+            <Text></Text>
+          </View>
+
+          <View style={containers.buttonContainer}>
+            <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]} onPress={() => navigation.navigate("main_screen")}>
+              <Text style={textStyles.loginButtonText}>Welcome Back!</Text>
+            </TouchableOpacity>
+          </View>
         </View>
-        <StatusBar style="auto" />
-      </View>
-    </View>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 }
 
-const styles = StyleSheet.create({
+const containers = StyleSheet.create({
+  kbl: {
+    flex: 1,
+    backgroundColor: '#555555',
+  },
   container: {
+    minHeight: Dimensions.get('screen').height / 1.2,
     flex: 1,
     backgroundColor: '#235880',
     alignItems: 'center',
-    justifyContent: 'center',
   },
-  loginBox: {
-    padding: '15%',
+  headerContent: {
+    flex: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+  },
+  loginContainer: {
+    flex: 3,
+    backgroundColor: '#0D2130',
+    justifyContent: 'center',
+    alignContent: 'center',
+    width: "90%",
+    borderRadius: 10,
+    alignSelf: 'center',
     //marginTop: 20,
   },
-  headerText: {
-    fontFamily: 'LeagueSpartan-Medium',
-    fontSize: 36,
-    textAlign: 'center',
-    color: 'white',
+  buttonContainer: {
+    flex: 2,
+    alignItems: 'center', // Center the button horizontally
+    justifyContent: 'center',
+    alignSelf: 'center',
   },
-  label: {
-    fontFamily: 'LeagueSpartan-Medium',
-    fontSize: 24,
-    color: 'white',
-    marginBottom: '3%',
-    marginTop: '10%',
+  textboxContainer: {
+    justifyContent: 'center',
+    alignItems: 'center',
   },
+});
+
+const styles = StyleSheet.create({
+
+  topBar: {
+    backgroundColor: '#091620',
+    height: '7%',
+    position: 'absolute',
+    width: '100%',
+  },
+
   inputField: {
-    width: 350,
-    backgroundColor: '#f5f5f5',
+    width: "90%",
+    backgroundColor: '#F4F1DE',
     padding: '5%',
     borderRadius: 5,
     fontFamily: 'LeagueSpartan-Medium',
@@ -74,21 +112,45 @@ const styles = StyleSheet.create({
     marginBottom: '5%',
     color: 'black',
   },
-  buttonContainer: {
-    alignItems: 'center', // Center the button horizontally
-    marginTop: '35%',
-  },
+
   loginButton: {
     backgroundColor: '#0d2130',
     borderRadius: 5,
     alignItems: 'center',
     justifyContent: 'center',
   },
+
+});
+
+const textStyles = StyleSheet.create({
   loginButtonText: {
     fontFamily: 'LeagueSpartan-Medium',
-    color: 'white',
+    color: '#F4F1DE',
     fontSize: 24,
   },
+  headerText: {
+    fontFamily: 'LeagueSpartan-Medium',
+    fontSize: 36,
+    textAlign: 'center',
+    color: '#F4F1DE',
+  },
+  label: {
+    fontFamily: 'LeagueSpartan-Medium',
+    fontSize: 24,
+    color: '#F4F1DE',
+    marginBottom: '3%',
+    marginTop: '10%',
+  },
+});
+
+const cornerLogo = StyleSheet.create({
+  cornerLogo: {
+    position: 'absolute',
+    width: "30%",
+    height: "10%",
+    top: "4%",
+    right: "0%",
+  }
 });
 
 export default Login;
