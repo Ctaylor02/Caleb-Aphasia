@@ -45,6 +45,9 @@ const DebugNavScreen = ({ navigation }) => {
         <View style={components.buffer}>
           <Button title="To Opinions" style={components.button} onPress={() => navigation.navigate("opinions_screen")} />
         </View>
+        <View style={components.buffer}>
+          <Button title="To User Settings" style={components.button} onPress={() => navigation.navigate("usersett_screen")} />
+        </View>
         <StatusBar style="auto" />
       </View>
       </View>
