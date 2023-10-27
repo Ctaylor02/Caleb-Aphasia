@@ -1,16 +1,40 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, AsyncStorage } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
+import { getAuth, createUserWithEmailAndPassword, initializeAuth, getReactNativePersistence } from "firebase/auth";
+import {app} from '../../config/firebase';
 
 const Signup = ({ navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
+  const auth = getAuth()
 
-  if(!loaded) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+
+  const handleSignUp = () => {
+    console.log("test")
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((userCredential) => {
+        // Signed up 
+        const user = userCredential.user;
+        console.log(email)
+        // Handle success
+        navigation.navigate('main_screen');
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        // Handle error
+      });
+      console.log("end")
+  };
+
+  if (!loaded) {
     return null;
   }
 
@@ -23,6 +47,8 @@ const Signup = ({ navigation }) => {
           style={[styles.inputField, { color: 'black' }]}
           placeholder="Enter email here"
           fontSize={24}
+          value={email}
+          onChangeText={text => setEmail(text)}
         />
         <View style={styles.nameContainer}>
           <View style={[styles.nameInput, { marginRight: 10 }]}>
@@ -48,6 +74,8 @@ const Signup = ({ navigation }) => {
           placeholder="Enter password here"
           secureTextEntry={true}
           fontSize={24}
+          value={password}
+          onChangeText={text => setPassword(text)}
         />
         <Text style={styles.label}>Retype Password:</Text>
         <TextInput
@@ -58,7 +86,8 @@ const Signup = ({ navigation }) => {
         />
         <View style={styles.buttonContainer}>
           <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: '80%' }]}>
-            <Text style={styles.loginButtonText}onPress={() => navigation.navigate("main_screen")}>Welcome Back!</Text>
+            {/* <Text style={styles.loginButtonText}onPress={() => navigation.navigate("main_screen")}>Welcome Back!</Text> */}
+            <Text style={styles.loginButtonText}onPress={handleSignUp}>Welcome Back!</Text>
           </TouchableOpacity>
         </View>
       </View>
