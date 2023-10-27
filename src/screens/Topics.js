@@ -10,6 +10,10 @@ const Topics = ({ navigation }) => {
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
 
+  if(!loaded) {
+    return null;
+  }
+
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
   const cornerLogo = StyleSheet.create({

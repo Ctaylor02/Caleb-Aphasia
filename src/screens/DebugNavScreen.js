@@ -1,8 +1,16 @@
 import { StyleSheet, Text, View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { Button } from 'react-native';
+import { useFonts } from 'expo-font';
 
 const DebugNavScreen = ({ navigation }) => {
+  const [loaded] = useFonts({
+    'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
+    'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
+  });
+  if(!loaded) {
+    return null;
+  }
   return (
     <View style={viewStyles.container}>
       <View style={viewStyles.content}>
@@ -63,7 +71,7 @@ const textStyles = StyleSheet.create({
   title: {
     color: '#F4F1DE',
     fontSize: 60,
-    fontFamily: 'sans-serif',
+    fontFamily: 'LeagueSpartan-Medium',
     position: 'relative',
     //top: '0%',
   }

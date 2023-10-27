@@ -8,10 +8,12 @@ const Main = ({ navigation }) => {
     const [loaded] = useFonts({
         'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
         'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
+
     });
     if (!loaded) {
         return null;
     }
+
     return (
         <View style={viewStyles.container}>
             <View style={viewStyles.topBar}>
