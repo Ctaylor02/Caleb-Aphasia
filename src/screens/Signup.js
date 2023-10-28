@@ -31,7 +31,7 @@ const Signup = ({ navigation }) => {
         const errorMessage = error.message;
         // Handle error
       });
-      console.log("end")
+
   };
 
   if (!loaded) {

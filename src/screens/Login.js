@@ -1,7 +1,8 @@
-import React from 'react';
+import React, {useState} from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { useFonts } from 'expo-font';
 
 const Login = ({ navigation }) => {
@@ -9,6 +10,26 @@ const Login = ({ navigation }) => {
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
+
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const auth = getAuth();
+
+  const handleSignIn = () => {
+    signInWithEmailAndPassword(auth, email, password)
+    .then((userCredential) => {
+    // Signed in 
+      const user = userCredential.user;
+      console.log(email)
+    // ...
+    navigation.navigate('main_screen');
+  })
+  .catch((error) => {
+    const errorCode = error.code;
+    const errorMessage = error.message;
+  });
+
+  };
   if(!loaded) {
     return null;
   }
@@ -21,6 +42,8 @@ const Login = ({ navigation }) => {
           style={[styles.inputField, { color: 'black' }]}
           placeholder="Enter email here"
           fontSize={24}
+          value={email}
+          onChangeText={text => setEmail(text)}
         />
         <Text style={styles.label}>Password:</Text>
         <TextInput
@@ -28,9 +51,11 @@ const Login = ({ navigation }) => {
           placeholder="Enter password here"
           secureTextEntry={true}
           fontSize={24}
+          value={password}
+          onChangeText={text => setPassword(text)}
         />
         <View style={styles.buttonContainer}>
-          <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]} onPress={() => navigation.navigate("main_screen")}>
+          <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]} onPress={handleSignIn}>
             <Text style={styles.loginButtonText}>Welcome Back!</Text>
           </TouchableOpacity>
         </View>
