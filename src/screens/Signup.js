@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, TextInput, TouchableOpacity, AsyncStorage } from 'react-native';
+import { StyleSheet, Text, View, TextInput, TouchableOpacity, Dimensions, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, AsyncStorage } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { getAuth, createUserWithEmailAndPassword, initializeAuth, getReactNativePersistence } from "firebase/auth";
@@ -39,101 +39,137 @@ const Signup = ({ navigation }) => {
   }
 
   return (
-    <View style={styles.container}>
-      <Text style={[styles.headerText]}>Welcome to myAphasia!</Text>
-      <View style={styles.textBoxArea}>
-        <Text style={styles.label}>Email:</Text>
-        <TextInput
-          style={[styles.inputField, { color: 'black' }]}
-          placeholder="Enter email here"
-          fontSize={24}
-          value={email}
-          onChangeText={text => setEmail(text)}
-        />
-        <View style={styles.nameContainer}>
-          <View style={[styles.nameInput, { marginRight: 10 }]}>
-            <Text style={styles.label}>First Name:</Text>
+    <KeyboardAvoidingView style={containers.kbl} behavior={'padding'} keyboardVerticalOffset={-300}>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View style={styles.container}>
+        <View style={styles.topBar}>
+            { /*    <Image source={require('.')} />*/}
+          </View>
+          <View style={containers.headerContent}>
+            <Text style={[styles.headerText]}>Welcome to myAphasia!</Text>
+          </View>
+          <View style={styles.textBoxArea}>
+            <Text style={styles.label}>Email:</Text>
+
             <TextInput
               style={[styles.inputField, { color: 'black' }]}
-              placeholder="Enter first name here"
-              fontSize={24}
+              placeholder="username@example.com"
+              fontSize={18}
+              value={email}
+              onChangeText={text => setEmail(text)}
             />
-          </View>
-          <View style={[styles.nameInput, { marginLeft: 10 }]}>
-            <Text style={styles.label}>Last Name:</Text>
+            <View style={styles.nameContainer}>
+              <View style={[styles.nameInput, { marginRight: 10 }]}>
+                <Text style={styles.label}>First Name:</Text>
+                <TextInput
+                  style={[styles.inputField, { color: 'black' }]}
+                  placeholder="John"
+                  fontSize={18}
+                />
+              </View>
+              <View style={[styles.nameInput, { marginLeft: 10 }]}>
+                <Text style={styles.label}>Last Name:</Text>
+                <TextInput
+                  style={[styles.inputField, { color: 'black' }]}
+                  placeholder="Doe"
+                  fontSize={18}
+                />
+              </View>
+            </View>
+            <Text style={styles.label}>Password:</Text>
             <TextInput
               style={[styles.inputField, { color: 'black' }]}
-              placeholder="Enter last name here"
-              fontSize={24}
+              placeholder="Enter password here"
+              secureTextEntry={true}
+              fontSize={18}
+              value={password}
+              onChangeText={text => setPassword(text)}
+            />
+            <Text style={styles.label}>Retype Password:</Text>
+            <TextInput
+              style={[styles.inputField, { color: 'black' }]}
+              placeholder="Retype password here"
+              secureTextEntry={true}
+              fontSize={18}
             />
           </View>
+          <View style={styles.buttonContainer}>
+            <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: '80%' }]}>
+              <Text style={styles.loginButtonText}onPress={handleSignUp}>Welcome Back!</Text>
+            </TouchableOpacity>
+          </View>
+
+          <StatusBar style="auto" />
         </View>
-        <Text style={styles.label}>Password:</Text>
-        <TextInput
-          style={[styles.inputField, { color: 'black' }]}
-          placeholder="Enter password here"
-          secureTextEntry={true}
-          fontSize={24}
-          value={password}
-          onChangeText={text => setPassword(text)}
-        />
-        <Text style={styles.label}>Retype Password:</Text>
-        <TextInput
-          style={[styles.inputField, { color: 'black' }]}
-          placeholder="Retype password here"
-          secureTextEntry={true}
-          fontSize={24}
-        />
-        <View style={styles.buttonContainer}>
-          <TouchableOpacity style={[styles.loginButton, { backgroundColor: '#0d2130', height: 75, width: '80%' }]}>
-            {/* <Text style={styles.loginButtonText}onPress={() => navigation.navigate("main_screen")}>Welcome Back!</Text> */}
-            <Text style={styles.loginButtonText}onPress={handleSignUp}>Welcome Back!</Text>
-          </TouchableOpacity>
-        </View>
-      </View>
-      <StatusBar style="auto" />
-    </View>
+      </TouchableWithoutFeedback>
+    </KeyboardAvoidingView>
   );
 }
-
+const containers = StyleSheet.create({
+  kbl: {
+    flex: 1,
+    backgroundColor: '#235880',
+  },
+  headerContent: {
+    marginTop: '15%',
+    flex: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    alignSelf: 'center',
+  },
+});
 const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#235880',
     //alignItems: 'center',
-    justifyContent: 'center',
+    //justifyContent: 'center',
   },
+  topBar: {
+    backgroundColor: '#091620',
+    height: '7%',
+    position: 'absolute',
+    width: '100%',
+  },
+
   textBoxArea: {
+    flex: 6,
+    backgroundColor: '#0D2130',
+    justifyContent: 'center',
+    alignContent: 'center',
+    width: "90%",
+    borderRadius: 10,
+    alignSelf: 'center',
     padding: '5%',
-    marginTop: '15%',
   },
   headerText: {
     fontFamily: 'LeagueSpartan-Medium',
     fontSize: 36,
     textAlign: 'center',
-    marginTop: '15%',
-    color: 'white',
+    //marginTop: '15%',
+    color: '#F4F1DE',
   },
   label: {
     fontFamily: 'LeagueSpartan-Medium',
     fontSize: 24,
-    color: 'white',
+    color: '#F4F1DE',
   },
   inputField: {
     fontFamily: 'LeagueSpartan-Medium',
     width: '100%',
-    backgroundColor: '#f5f5f5',
+    backgroundColor: '#F4F1DE',
     //cant be percentage with current set up
     padding: 15,
     borderRadius: 5,
     fontSize: 24,
-    marginBottom: '10%',
+    marginBottom: '4%',
     //marginTop: '1%',
     color: 'black',
   },
   buttonContainer: {
     alignItems: 'center',
     marginTop: '15%',
+    flex: 2,
   },
   loginButton: {
     backgroundColor: '#0d2130',
@@ -143,7 +179,7 @@ const styles = StyleSheet.create({
   },
   loginButtonText: {
     fontFamily: 'LeagueSpartan-Medium',
-    color: 'white',
+    color: '#F4F1DE',
     fontSize: 24,
   },
   nameContainer: {

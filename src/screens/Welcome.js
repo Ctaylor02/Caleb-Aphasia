@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { View, Text, StyleSheet, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 
@@ -21,6 +21,7 @@ const Welcome = ({ navigation }) => {
       <View style={viewStyles.topBar}>
         { /*    <Image source={require('.')} />*/}
       </View>
+      <Image style={cornerLogo.cornerLogo} source={require('../../assets/myAphasia.png')} />
       <View style={viewStyles.content}>
         <Text style={textStyles.title}>myAphasia</Text>
         <Text style={textStyles.textStyle}>A personal SLP, right in your pocket</Text>
@@ -39,7 +40,7 @@ const Welcome = ({ navigation }) => {
       <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginRight: 20 }}>
         <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
       </View>
-      <View style={viewStyles.container3}>
+      <View style={viewStyles.container2}>
         <Text style={textStyles.heading2}>Returning Users:</Text>
         <View style={viewStyles.buttonContainer}>
           <TouchableOpacity onPress={() => navigation.navigate("login_screen")} sytle={viewStyles.buttonContainer}>
@@ -67,13 +68,14 @@ const viewStyles = StyleSheet.create({
   },
 
   content: {
+    flex: 2,
     top: '7%',
-    justifyContent: 'top',
+    justifyContent: 'center',
   },
   container2: {
-    flex: 1,
+    flex: 3,
     alignItems: 'center',
-    top: 125,
+    justifyContent: 'center',
   },
   buttonContainer: {
     margin: 20,
@@ -84,11 +86,6 @@ const viewStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  container3: {
-    flex: 1,
-    alignItems: 'center',
-    top: 75,
-  }
 });
 
 const textStyles = StyleSheet.create({
@@ -120,6 +117,16 @@ const textStyles = StyleSheet.create({
     fontSize: 50,
     color: '#F4F1DE',
     fontFamily: 'LeagueSpartan-Medium',
+  }
+});
+
+const cornerLogo = StyleSheet.create({
+  cornerLogo: {
+      position: 'absolute',
+      width: "30%",
+      height: "10%",
+      top: "4%",
+      right: "0%",
   }
 });
 
