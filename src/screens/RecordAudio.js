@@ -1,18 +1,108 @@
-import React from 'react';
-
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image } from 'react-native';
+import { Audio } from 'expo-av';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
+import * as FileSystem from 'expo-file-system';
+
+const recordingOptions = {
+  // android not currently in use. Not getting results from speech to text with .m4a
+  // but parameters are required
+  android: {
+      extension: '.m4a',
+      outputFormat: Audio.RECORDING_OPTION_ANDROID_OUTPUT_FORMAT_MPEG_4,
+      audioEncoder: Audio.RECORDING_OPTION_ANDROID_AUDIO_ENCODER_AAC,
+      sampleRate: 44100,
+      numberOfChannels: 2,
+      bitRate: 128000,
+  },
+  ios: {
+      extension: '.wav',
+      audioQuality: Audio.RECORDING_OPTION_IOS_AUDIO_QUALITY_HIGH,
+      sampleRate: 44100,
+      numberOfChannels: 1,
+      bitRate: 128000,
+      linearPCMBitDepth: 16,
+      linearPCMIsBigEndian: false,
+      linearPCMIsFloat: false,
+  },
+};
 
 const RecordAudio = ({ navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
+
+  const [recording, setRecording] = useState(null);
+    //const [isFetching, setIsFetching] = useState(false);
+    //recordingStatus
+    const [isRecording, setIsRecording] = useState(false);
+    const [audioPermission, setAudioPermission] = useState(null);
+    //const [query, setQuery] = useState('');
+
+    useEffect(() => {
+      async function getPermission() {
+        await Audio.requestPermissionsAsync().then((permission) => {
+          console.log('Permission Granted: ' + permission.granted);
+          setAudioPermission(permission.granted)
+        }).catch(error => {
+          console.log(error);
+        });
+      }
+  
+      // Call function to get permission
+      getPermission()
+      // Cleanup upon first render
+      return () => {
+        //what is recording?
+        if (recording) {
+          stopRecording();
+        }
+      };
+    }, []);
+
+    async function startRecording() {
+      try {
+        // needed for IoS
+        if (audioPermission) {
+          await Audio.setAudioModeAsync({
+            allowsRecordingIOS: true,
+            interruptionModeIOS: Audio.INTERRUPTION_MODE_IOS_DO_NOT_MIX,
+            playsInSilentModeIOS: true,
+            shouldDuckAndroid: true,
+            interruptionModeAndroid: Audio.INTERRUPTION_MODE_ANDROID_DO_NOT_MIX,
+            playThroughEarpieceAndroid: true,
+          })
+        }
+        const recording = new Audio.Recording();
+        console.log('Starting Recording')
+        await recording.prepareToRecordAsync(recordingOptions);
+        await recording.startAsync();
+        setRecording(recording);
+        setIsRecording(true);
+      } catch (error) {
+          console.log(error);
+          stopRecording();
+      }
+
+  }
+
+//fix
+  const stopRecording = async () => {
+      setIsRecording(false);
+      try {
+          await recording.stopAndUnloadAsync();
+      } catch (error) {
+          // Do nothing -- we are already unloaded.
+      }
+      navigation.navigate('topics_ screen');
+  }
   
   if(!loaded) {
     return null;
   }
+  startRecording();
 
   return (
     <View style={viewStyles.container}>
