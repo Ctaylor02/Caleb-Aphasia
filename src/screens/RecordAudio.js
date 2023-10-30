@@ -87,16 +87,38 @@ const RecordAudio = ({ navigation }) => {
       }
 
   }
+  
 
 //fix
-  const stopRecording = async () => {
-      setIsRecording(false);
-      try {
-          await recording.stopAndUnloadAsync();
-      } catch (error) {
-          // Do nothing -- we are already unloaded.
+  async function stopRecording() {
+    try {
+      if (isRecording == true){
+        console.log("stopped recording")
+        await recording.stopAndUnloadAsync();
+        const recordingUri = recording.getURI();
+
+        //this is for playing back the audio, maybe use for testing purposes 
+        // // Create a file name for the recording
+        // const fileName = `recording-${Date.now()}.caf`;
+
+        // // Move the recording to the new directory with the new file name
+        // await FileSystem.makeDirectoryAsync(FileSystem.documentDirectory + 'recordings/', { intermediates: true });
+        // await FileSystem.moveAsync({
+        //   from: recordingUri,
+        //   to: FileSystem.documentDirectory + 'recordings/' + `${fileName}`
+        // });
+
+        // // This is for simply playing the sound back
+        // const playbackObject = new Audio.Sound();
+        // await playbackObject.loadAsync({ uri: FileSystem.documentDirectory + 'recordings/' + `${fileName}` });
+        // await playbackObject.playAsync();
+        setRecording(null);
+        setIsRecording(false);
       }
-      navigation.navigate('topics_ screen');
+    } catch (error) {
+        console.error('Failed to stop recording', error);
+    }
+      navigation.navigate('topics_screen');
   }
   
   if(!loaded) {
