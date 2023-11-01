@@ -68,11 +68,13 @@ const RecordAudio = ({ navigation }) => {
         if (audioPermission) {
           await Audio.setAudioModeAsync({
             allowsRecordingIOS: true,
-            interruptionModeIOS: Audio.INTERRUPTION_MODE_IOS_DO_NOT_MIX,
             playsInSilentModeIOS: true,
-            shouldDuckAndroid: true,
-            interruptionModeAndroid: Audio.INTERRUPTION_MODE_ANDROID_DO_NOT_MIX,
-            playThroughEarpieceAndroid: true,
+            // allowsRecordingIOS: true,
+            // interruptionModeIOS: Audio.INTERRUPTION_MODE_IOS_DO_NOT_MIX,
+            // playsInSilentModeIOS: true,
+            // shouldDuckAndroid: true,
+            // interruptionModeAndroid: Audio.INTERRUPTION_MODE_ANDROID_DO_NOT_MIX,
+            // playThroughEarpieceAndroid: true,
           })
         }
         const recording = new Audio.Recording();
@@ -97,34 +99,43 @@ const RecordAudio = ({ navigation }) => {
         await recording.stopAndUnloadAsync();
         const recordingUri = recording.getURI();
 
-        //this is for playing back the audio, maybe use for testing purposes 
-        // // Create a file name for the recording
-        // const fileName = `recording-${Date.now()}.caf`;
+        // this is for playing back the audio, maybe use for testing purposes 
+        // Create a file name for the recording
+        const fileName = `recording-${Date.now()}.caf`;
 
-        // // Move the recording to the new directory with the new file name
-        // await FileSystem.makeDirectoryAsync(FileSystem.documentDirectory + 'recordings/', { intermediates: true });
-        // await FileSystem.moveAsync({
-        //   from: recordingUri,
-        //   to: FileSystem.documentDirectory + 'recordings/' + `${fileName}`
-        // });
+        // Move the recording to the new directory with the new file name
+        await FileSystem.makeDirectoryAsync(FileSystem.documentDirectory + 'recordings/', { intermediates: true });
+        await FileSystem.moveAsync({
+          from: recordingUri,
+          to: FileSystem.documentDirectory + 'recordings/' + `${fileName}`
+        });
 
-        // // This is for simply playing the sound back
-        // const playbackObject = new Audio.Sound();
-        // await playbackObject.loadAsync({ uri: FileSystem.documentDirectory + 'recordings/' + `${fileName}` });
-        // await playbackObject.playAsync();
+        // This is for simply playing the sound back
+        const playbackObject = new Audio.Sound();
+        await playbackObject.loadAsync({ uri: FileSystem.documentDirectory + 'recordings/' + `${fileName}` });
+        await playbackObject.playAsync();
         setRecording(null);
         setIsRecording(false);
       }
     } catch (error) {
         console.error('Failed to stop recording', error);
     }
-      navigation.navigate('topics_screen');
   }
-  
+
+  async function handleRecordButtonPress() {
+    if (recording) {
+      const audioUri = await stopRecording(recording);
+      if (audioUri) {
+        console.log('Saved audio file to', savedUri);
+      }
+    } else {
+      await startRecording();
+    }
+  }
+
   if(!loaded) {
     return null;
   }
-  startRecording();
 
   return (
     <View style={viewStyles.container}>
@@ -144,12 +155,19 @@ const RecordAudio = ({ navigation }) => {
         <Image style={viewStyles.image} source={require('../../assets/myAphasia.png')} />
       </View>
       <View style={viewStyles.buttonContent}>
+        <View style={viewStyles.flexButton}>
         <TouchableHighlight onPress={() => navigation.navigate("topics_screen")} style={viewStyles.button}>
           <View>
             <Text style={textStyles.buttonText}>Continue</Text>
           </View>
         </TouchableHighlight>
-        <TouchableHighlight onPress={() => navigation.navigate("transcript_screen")} style={viewStyles.button}>
+        <TouchableHighlight onPress={handleRecordButtonPress} style={viewStyles.button}>
+          <View>
+            <Text style={textStyles.buttonText}>Record</Text>
+          </View>
+        </TouchableHighlight>
+        </View>
+        <TouchableHighlight onPress={() => navigation.navigate("transcript_screen")} style={viewStyles.transcriptButton}>
           <View>
             <Text style={textStyles.buttonText}>Transcript</Text>
           </View>
@@ -203,10 +221,19 @@ const viewStyles = StyleSheet.create({
     justifyContent: "center",
   },
 
-  button: {
+  transcriptButton: {
     margin: 10,
     width: "90%",
     height: "30%",
+    backgroundColor: '#0d2130',
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  button: {
+    margin: 10,
+    width: "40%",
+    height: "60%",
     backgroundColor: '#0d2130',
     borderRadius: 20,
     alignItems: 'center',
@@ -236,6 +263,10 @@ const viewStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  flexButton:{
+    display: 'flex',
+    flexDirection: 'row',
+  },
 });
 
 const textStyles = StyleSheet.create({
@@ -262,7 +293,8 @@ const textStyles = StyleSheet.create({
     textAlign: "center",
     color: '#F4F1DE',
     fontSize: 24,
-  }
+  },
+
 });
 
 const cornerLogo = StyleSheet.create({
