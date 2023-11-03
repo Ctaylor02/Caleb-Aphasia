@@ -4,6 +4,23 @@ import { Audio } from 'expo-av';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import * as FileSystem from 'expo-file-system';
+import axios from "axios"
+
+//How to work this borken page:
+//Press the record button to record and press it again to stop
+//once you hear yourself, press the "transcribe" button to create the transcription url
+//press continue to attempt to get the transcript 
+//i was too lazy to create new buttons, sorry
+
+
+const assembly = axios.create({
+  baseURL: "https://api.assemblyai.com/v2",
+  headers: {
+    authorization: "79852280301a4f02bc77f875335fd573",
+    "content-type": "application/json",
+    "transfer-encoding": "chunked",
+  },
+})
 
 const recordingOptions = {
   // android not currently in use. Not getting results from speech to text with .m4a
@@ -40,6 +57,11 @@ const RecordAudio = ({ navigation }) => {
     const [isRecording, setIsRecording] = useState(false);
     const [audioPermission, setAudioPermission] = useState(null);
     //const [query, setQuery] = useState('');
+    const [transcriptID, setTranscriptID] = useState("")
+    const [transcriptData, setTranscriptData] = useState("")
+    const [transcript, setTranscript] = useState("")
+    const [formData, setFormData] = useState(null);
+    const [uploadURL, setUploadURL] = useState("")
 
     useEffect(() => {
       async function getPermission() {
@@ -116,10 +138,20 @@ const RecordAudio = ({ navigation }) => {
         await playbackObject.playAsync();
         setRecording(null);
         setIsRecording(false);
+
+        const newFormData = new FormData();
+        newFormData.append('file', {
+          recordingUri,
+          type:'audio/x-wav',
+          name: 'speech2text',
+        });
+
+        setFormData(newFormData);
       }
     } catch (error) {
         console.error('Failed to stop recording', error);
     }
+    
   }
 
   async function handleRecordButtonPress() {
@@ -132,6 +164,41 @@ const RecordAudio = ({ navigation }) => {
       await startRecording();
     }
   }
+
+useEffect(() => {
+    if (formData) {
+      assembly
+        .post("/upload", formData)
+        .then((res) => setUploadURL(res.data.upload_url))
+        .catch((err) => console.error(err));
+    }
+  }, [formData]);
+  //console.log(uploadURL)
+  
+  const submitTranscriptionHandler = () => {
+    assembly
+      .post("/transcript", {
+        audio_url: uploadURL,
+      })
+      .then((res) => {
+        setTranscriptID(res.data.id)
+      })
+      .catch((err) => console.error(err))
+  }
+  const checkStatusHandler = async () => {
+    try {
+      await assembly.get(`/transcript/${transcriptID}`).then((res) => {
+        setTranscriptData(res.data)
+		setTranscript(transcriptData.text)
+      })
+    } catch (err) {
+      console.error(err)
+    }
+  }
+
+  console.log(transcriptData)
+
+	console.log(transcriptID)
 
   if(!loaded) {
     return null;
@@ -156,7 +223,7 @@ const RecordAudio = ({ navigation }) => {
       </View>
       <View style={viewStyles.buttonContent}>
         <View style={viewStyles.flexButton}>
-        <TouchableHighlight onPress={() => navigation.navigate("topics_screen")} style={viewStyles.button}>
+        <TouchableHighlight onPress={checkStatusHandler} style={viewStyles.button}>
           <View>
             <Text style={textStyles.buttonText}>Continue</Text>
           </View>
@@ -167,7 +234,7 @@ const RecordAudio = ({ navigation }) => {
           </View>
         </TouchableHighlight>
         </View>
-        <TouchableHighlight onPress={() => navigation.navigate("transcript_screen")} style={viewStyles.transcriptButton}>
+        <TouchableHighlight onPress={submitTranscriptionHandler} style={viewStyles.transcriptButton}>
           <View>
             <Text style={textStyles.buttonText}>Transcript</Text>
           </View>
