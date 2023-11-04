@@ -123,7 +123,7 @@ const RecordAudio = ({ navigation }) => {
 
         // this is for playing back the audio, maybe use for testing purposes 
         // Create a file name for the recording
-        const fileName = `recording-${Date.now()}.caf`;
+        const fileName = `recording-${Date.now()}.wav`;
 
         // Move the recording to the new directory with the new file name
         await FileSystem.makeDirectoryAsync(FileSystem.documentDirectory + 'recordings/', { intermediates: true });
@@ -142,9 +142,10 @@ const RecordAudio = ({ navigation }) => {
         const newFormData = new FormData();
         newFormData.append('file', {
           recordingUri,
-          type:'audio/x-wav',
-          name: 'speech2text',
-        });
+          // as different audio types are used for android and ios - we should handle it
+          type: Platform.OS === 'ios' ? 'audio/x-wav' : 'audio/m4a',
+          name: Platform.OS === 'ios' ? `${Date.now()}.wav` :`${Date.now()}.m4a`,
+    })
 
         setFormData(newFormData);
       }
@@ -165,10 +166,19 @@ const RecordAudio = ({ navigation }) => {
     }
   }
 
-useEffect(() => {
+  useEffect(() => {
     if (formData) {
       assembly
-        .post("/upload", formData)
+        .post("/upload", formData, {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+          transformRequest: (data) => {
+            // !!! override data to return formData
+            // since axios converts that to string
+            return data;
+        },
+        })
         .then((res) => setUploadURL(res.data.upload_url))
         .catch((err) => console.error(err));
     }
