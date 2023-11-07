@@ -1,23 +1,59 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 import { View, Text, StyleSheet, TouchableOpacity, Alert, Image, KeyboardAvoidingView, Keyboard, TouchableWithoutFeedback, TextInput } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 
-
+const personalityQuestions = require('../../assets/personality-questions.json');
 
 const QuestionsScreen = ({ navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
+   
+  const [questionText, setQuestionText] = useState('hello');
+  const [numRem, setNumRem] = useState(1);
+  const [remainingText, setRemainingText] = useState(numRem + '/3 Questions Complete')
 
-  if (!loaded) {
-    return null;
+  const getQuestion = () => {
+    rand = Math.floor(Math.random() * 21 + 1)
+    setQuestionText(personalityQuestions["personality-questions"][rand.toString()]);
   }
 
-  return (
+  const skipQuestion = () => {
+    setNumRem(numRem + 1);
+    if(numRem < 3) {
+      
+    }
+    else {
+      navigation.replace("main_screen")
+    }
+  }
 
+  const submitQuestion = () => {
+    //post answer to firebase
+    setNumRem(numRem + 1);
+    if(numRem < 3) {
+      
+    }
+    else {
+      navigation.replace("main_screen")
+    }
+  }
+
+  useEffect(() => {
+    getQuestion();
+  }, []);
+
+  useEffect(() => {
+    if (numRem < 4) {
+      setRemainingText(`${numRem}/3 Questions Complete`);
+      getQuestion()
+    }
+  }, [numRem]);
+
+  return (
     <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
       <View style={containers.mainContainer}>
         <View style={components.topBar}>
@@ -28,24 +64,24 @@ const QuestionsScreen = ({ navigation }) => {
           <Text style={textStyles.title}>Personality Questions</Text>
         </View>
         <View style={containers.questionContainer}>
-          <Text style={textStyles.heading2}>Question Filler</Text>
+          <Text style={textStyles.heading2}>{questionText}</Text>
           <TextInput
             style={[components.inputField, { color: 'black' }]}
             placeholder="Enter Answer"
             fontSize={18}
             multiline={true}
           />
-          <Text style={textStyles.heading3}>1/3 Questions Complete</Text>
+          <Text style={textStyles.heading3}>{remainingText}</Text>
         </View>
         <View style={containers.buttonContainer}>
           <View style={containers.singleButtonContainer}>
             <TouchableOpacity style={[components.button, { backgroundColor: '#0d2130', height: 75, width: '80%' }]}>
-              <Text style={textStyles.buttonText} onPress={null}>Skip</Text>
+              <Text style={textStyles.buttonText} onPress={skipQuestion}>Skip</Text>
             </TouchableOpacity>
           </View>
           <View style={containers.singleButtonContainer}>
             <TouchableOpacity style={[components.button, { backgroundColor: '#0d2130', height: 75, width: '80%' }]}>
-              <Text style={textStyles.buttonText} onPress={null}>Submit</Text>
+              <Text style={textStyles.buttonText} onPress={submitQuestion}>Submit</Text>
             </TouchableOpacity>
           </View>
         </View>
