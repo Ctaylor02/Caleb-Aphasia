@@ -15,6 +15,7 @@ import Welcome from "../screens/Welcome";
 import Main from "../screens/Main";
 import Transcript from "../screens/Transcript"
 import UserSettings from '../screens/UserSettings';
+import QuestionsScreen from '../screens/QuestionsScreen'
 
 const AppStack = createStackNavigator();
 
@@ -33,6 +34,7 @@ function NavStack() {
             <AppStack.Screen name="prompts_screen" component={Prompts} />
             <AppStack.Screen name="transcript_screen" component={Transcript} />
             <AppStack.Screen name="usersett_screen" component={UserSettings} />
+            <AppStack.Screen name="questions_screen" component={QuestionsScreen} />
         </AppStack.Navigator>
     );
 }
