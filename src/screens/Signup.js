@@ -4,7 +4,8 @@ import { StyleSheet, Text, View, TextInput, TouchableOpacity, Dimensions, Keyboa
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { getAuth, createUserWithEmailAndPassword, initializeAuth, getReactNativePersistence } from "firebase/auth";
-import {app} from '../../config/firebase';
+import {app, db} from '../../config/firebase';
+import {Database, ref, set} from 'firebase/database';
 
 const Signup = ({ navigation }) => {
   const [loaded] = useFonts({
@@ -15,6 +16,9 @@ const Signup = ({ navigation }) => {
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fName, setfName] = useState('');
+  const [lName, setlName] = useState('');
+
 
   const handleSignUp = () => {
     console.log("test")
@@ -31,6 +35,18 @@ const Signup = ({ navigation }) => {
         const errorMessage = error.message;
         // Handle error
       });
+
+      set(ref(db, 'users/' + fName + lName), {
+        email: email,
+        password: password,
+        fName: fName,
+        lName: lName
+      }).then(() => {
+        console.log("Data Submitted")
+      })
+      .catch((error) => {
+        console.log(error);
+      })
 
   };
 
@@ -65,6 +81,8 @@ const Signup = ({ navigation }) => {
                   style={[styles.inputField, { color: 'black' }]}
                   placeholder="John"
                   fontSize={18}
+                  value={fName}
+                  onChangeText={text => setfName(text)}
                 />
               </View>
               <View style={[styles.nameInput, { marginLeft: 10 }]}>
@@ -73,6 +91,8 @@ const Signup = ({ navigation }) => {
                   style={[styles.inputField, { color: 'black' }]}
                   placeholder="Doe"
                   fontSize={18}
+                  value={lName}
+                  onChangeText={text => setlName(text)}
                 />
               </View>
             </View>
