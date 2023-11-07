@@ -19,6 +19,7 @@ const Signup = ({ navigation }) => {
   const [fName, setfName] = useState('');
   const [lName, setlName] = useState('');
 
+
   const handleSignUp = () => {
     console.log("test")
     createUserWithEmailAndPassword(auth, email, password)
@@ -35,7 +36,6 @@ const Signup = ({ navigation }) => {
         // Handle error
       });
 
-
       set(ref(db, 'users/' + fName + lName), {
         email: email,
         password: password,
@@ -47,6 +47,7 @@ const Signup = ({ navigation }) => {
       .catch((error) => {
         console.log(error);
       })
+
   };
 
   if (!loaded) {

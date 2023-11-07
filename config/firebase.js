@@ -3,6 +3,7 @@ import { getAuth, initializeAuth, getReactNativePersistence} from "firebase/auth
 import ReactNativeAsyncStorage from '@react-native-async-storage/async-storage';
 import { getDatabase } from 'firebase/database';
 
+
 // Initialize Firebase
 const firebaseConfig = {
     apiKey: "AIzaSyCN8oRN1hMW5ExFLXzelYJLHllkjBGOK5w",
@@ -23,3 +24,4 @@ const auth = initializeAuth(app, {
   });
 
 export {app, db};
+
