@@ -183,7 +183,11 @@ const RecordAudio = ({ navigation }) => {
         .catch((err) => console.error(err));
     }
   }, [formData]);
+  if(formData){
+    console.log(formData.getParts())
+}
   //console.log(uploadURL)
+
   
   const submitTranscriptionHandler = () => {
     assembly
