@@ -5,6 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import * as FileSystem from 'expo-file-system';
 import axios from "axios"
+const wav_file = '../../assets/blah.wav'
 
 //How to work this borken page:
 //Press the record button to record and press it again to stop
@@ -13,37 +14,35 @@ import axios from "axios"
 //i was too lazy to create new buttons, sorry
 
 
-const assembly = axios.create({
-  baseURL: "https://api.assemblyai.com/v2",
-  headers: {
-    authorization: "79852280301a4f02bc77f875335fd573",
-    "content-type": "application/json",
-    "transfer-encoding": "chunked",
-  },
-})
+// const assembly = axios.create({
+//   baseURL: "https://api.assemblyai.com/v2",
+//   headers: {
+//     authorization: "79852280301a4f02bc77f875335fd573",
+//     "content-type": "application/json",
+//     "transfer-encoding": "chunked",
+//   },
+// })
 
 const recordingOptions = {
-  // android not currently in use. Not getting results from speech to text with .m4a
-  // but parameters are required
   android: {
-      extension: '.m4a',
-      outputFormat: Audio.RECORDING_OPTION_ANDROID_OUTPUT_FORMAT_MPEG_4,
-      audioEncoder: Audio.RECORDING_OPTION_ANDROID_AUDIO_ENCODER_AAC,
-      sampleRate: 44100,
-      numberOfChannels: 2,
-      bitRate: 128000,
+    extension: '.m4a',
+    outputFormat: Audio.RECORDING_OPTION_ANDROID_OUTPUT_FORMAT_MPEG_4,
+    audioEncoder: Audio.RECORDING_OPTION_ANDROID_AUDIO_ENCODER_AAC,
+    sampleRate: 44100,
+    numberOfChannels: 1,
+    bitRate: 128000,
   },
   ios: {
-      extension: '.wav',
-      audioQuality: Audio.RECORDING_OPTION_IOS_AUDIO_QUALITY_HIGH,
-      sampleRate: 44100,
-      numberOfChannels: 1,
-      bitRate: 128000,
-      linearPCMBitDepth: 16,
-      linearPCMIsBigEndian: false,
-      linearPCMIsFloat: false,
+    extension: '.wav',
+    audioQuality: Audio.RECORDING_OPTION_IOS_AUDIO_QUALITY_HIGH,
+    sampleRate: 44100,
+    numberOfChannels: 1,
+    bitRate: 128000,
+    linearPCMBitDepth: 16,
+    linearPCMIsBigEndian: false,
+    linearPCMIsFloat: false,
   },
-};
+}
 
 const RecordAudio = ({ navigation }) => {
   const [loaded] = useFonts({
@@ -126,33 +125,47 @@ const RecordAudio = ({ navigation }) => {
         const fileName = `recording-${Date.now()}.wav`;
 
         // Move the recording to the new directory with the new file name
-        await FileSystem.makeDirectoryAsync(FileSystem.documentDirectory + 'recordings/', { intermediates: true });
-        await FileSystem.moveAsync({
-          from: recordingUri,
-          to: FileSystem.documentDirectory + 'recordings/' + `${fileName}`
-        });
+        // await FileSystem.makeDirectoryAsync(FileSystem.documentDirectory + 'recordings/', { intermediates: true });
+        // await FileSystem.moveAsync({
+        //   from: recordingUri,
+        //   to: FileSystem.documentDirectory + 'recordings/' + `${fileName}`
+        // });
 
-        // This is for simply playing the sound back
-        const playbackObject = new Audio.Sound();
-        await playbackObject.loadAsync({ uri: FileSystem.documentDirectory + 'recordings/' + `${fileName}` });
-        await playbackObject.playAsync();
-        setRecording(null);
-        setIsRecording(false);
+        // // This is for simply playing the sound back
+        // const playbackObject = new Audio.Sound();
+        // await playbackObject.loadAsync({ uri: FileSystem.documentDirectory + 'recordings/' + `${fileName}` });
+        // await playbackObject.playAsync();
+        // setRecording(null);
+        // setIsRecording(false);
+        // const stringData = 'Hello, server!';
+        // const response = await axios.post('http://35.40.101.108:3005/upload', { text: stringData });
+        // console.log('Server response:', response.data);
 
+        const { uri } = await FileSystem.getInfoAsync(recording.getURI())
         const newFormData = new FormData();
         newFormData.append('file', {
-          recordingUri,
+          uri,
           // as different audio types are used for android and ios - we should handle it
           type: Platform.OS === 'ios' ? 'audio/x-wav' : 'audio/m4a',
           name: Platform.OS === 'ios' ? `${Date.now()}.wav` :`${Date.now()}.m4a`,
-    })
-
-        setFormData(newFormData);
+        })
+        const { data } = await axios.post('http://35.40.101.108:3005/upload', newFormData, {
+          headers: {
+            'Content-Type': 'multipart/form-data',
+          },
+        })
+        .then(response => {
+          console.log('Success:', response.data);
+      })
+      .catch(error => {
+          console.error('Error:', error);
+      });
+        //this.setState({ transcript: data.transcript })
       }
-    } catch (error) {
-        console.error('Failed to stop recording', error);
     }
-    
+    catch (error) {
+      console.log('There was an error reading file', error)
+    }
   }
 
   async function handleRecordButtonPress() {
@@ -166,49 +179,49 @@ const RecordAudio = ({ navigation }) => {
     }
   }
 
-  useEffect(() => {
-    if (formData) {
-      assembly
-        .post("/upload", formData, {
-          headers: {
-            "Content-Type": "multipart/form-data",
-          },
-          transformRequest: (data) => {
-            // !!! override data to return formData
-            // since axios converts that to string
-            return data;
-        },
-        })
-        .then((res) => setUploadURL(res.data.upload_url))
-        .catch((err) => console.error(err));
-    }
-  }, [formData]);
-  if(formData){
-    console.log(formData.getParts())
-}
+//   useEffect(() => {
+//     if (formData) {
+//       assembly
+//         .post("/upload", formData, {
+//           headers: {
+//             "Content-Type": "multipart/form-data",
+//           },
+//           transformRequest: (data) => {
+//             // !!! override data to return formData
+//             // since axios converts that to string
+//             return data;
+//         },
+//         })
+//         .then((res) => setUploadURL(res.data.upload_url))
+//         .catch((err) => console.error(err));
+//     }
+//   }, [formData]);
+//   if(formData){
+//     console.log(formData.getParts())
+// }
   //console.log(uploadURL)
 
   
-  const submitTranscriptionHandler = () => {
-    assembly
-      .post("/transcript", {
-        audio_url: uploadURL,
-      })
-      .then((res) => {
-        setTranscriptID(res.data.id)
-      })
-      .catch((err) => console.error(err))
-  }
-  const checkStatusHandler = async () => {
-    try {
-      await assembly.get(`/transcript/${transcriptID}`).then((res) => {
-        setTranscriptData(res.data)
-		setTranscript(transcriptData.text)
-      })
-    } catch (err) {
-      console.error(err)
-    }
-  }
+  // const submitTranscriptionHandler = () => {
+  //   assembly
+  //     .post("/transcript", {
+  //       audio_url: uploadURL,
+  //     })
+  //     .then((res) => {
+  //       setTranscriptID(res.data.id)
+  //     })
+  //     .catch((err) => console.error(err))
+  // }
+  // const checkStatusHandler = async () => {
+  //   try {
+  //     await assembly.get(`/transcript/${transcriptID}`).then((res) => {
+  //       setTranscriptData(res.data)
+	// 	setTranscript(transcriptData.text)
+  //     })
+  //   } catch (err) {
+  //     console.error(err)
+  //   }
+  // }
 
   console.log(transcriptData)
 
@@ -237,7 +250,7 @@ const RecordAudio = ({ navigation }) => {
       </View>
       <View style={viewStyles.buttonContent}>
         <View style={viewStyles.flexButton}>
-        <TouchableHighlight onPress={checkStatusHandler} style={viewStyles.button}>
+        <TouchableHighlight onPress={() => navigation.navigate("topics_screen")} style={viewStyles.button}>
           <View>
             <Text style={textStyles.buttonText}>Continue</Text>
           </View>
@@ -248,7 +261,7 @@ const RecordAudio = ({ navigation }) => {
           </View>
         </TouchableHighlight>
         </View>
-        <TouchableHighlight onPress={submitTranscriptionHandler} style={viewStyles.transcriptButton}>
+        <TouchableHighlight oonPress={() => navigation.navigate("transcript_screen")} style={viewStyles.transcriptButton}>
           <View>
             <Text style={textStyles.buttonText}>Transcript</Text>
           </View>
