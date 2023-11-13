@@ -1,6 +1,6 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View, Button, TouchableOpacity,TouchableHighlight, Dimensions,Image } from 'react-native';
+import { StyleSheet, Text, View, Button, TouchableOpacity, TouchableHighlight, Dimensions, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 
@@ -10,187 +10,162 @@ const Topics = ({ navigation }) => {
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
 
-  if(!loaded) {
+  if (!loaded) {
     return null;
   }
 
-  const screenWidth = Dimensions.get('window').width;
-  const screenHeight = Dimensions.get('window').height;
-  const cornerLogo = StyleSheet.create({
-    cornerLogo: {
-      position: 'absolute',
-      width: "30%",
-      height: "10%",
-      top: "4%",
-      right: "0%",
-    }
-  });
+  var topicNum = 10;
 
-  const styles = StyleSheet.create({
-    container: {
-      flex: 1,
-      backgroundColor: '#235880',
-      //alignItems: 'center',
-      //justifyContent: 'center',
-    },
-    topBar: {
-      backgroundColor: '#091620',
-      height: '7%',
-      position: 'absolute',
-      width: '100%',
-    },
-    backBar: {
-      //backgroundColor: '#ffffff',
-      marginTop: "16%",
-      flex: .2,
-      width: "100%",
-      justifyContent: "center",
-    },
-    backButton: {
-      margin: 10,
-      width: "30%",
-      height: "45%",
-      backgroundColor: '#0d2130',
-      borderRadius: 20,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    topText: {
-      marginTop: screenHeight * .01,
-      marginBottom: screenHeight * .1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginLeft: '5%',
-      marginRight: '5%',
-    },
-  
-    content: {
-      flex: 1,
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginBottom: '10%'
-    },
-    rowContainer: {
-      flexDirection: 'row', // Display rows next to each other
-      alignItems: 'center',
-      justifyContent: 'space-between', // Use 'space-between' to evenly distribute elements
-      paddingHorizontal: '5%', // Add horizontal padding for spacing
-    },
-    row1: {
-      flex: 1, // Occupy half of the row
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    row2: {
-      flex: 1, // Occupy half of the row
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    button: {
-      fontFamily: 'LeagueSpartan-Medium',
-      fontSize: 12,
-      margin: '10%',
-      width: screenWidth * .35,
-      height: screenHeight * .06,
-      backgroundColor: '#0d2130',
-      borderRadius: 20,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    button2: {
-      fontFamily: 'LeagueSpartan-Medium',
-      fontSize: 12,
-      margin: '10%',
-      width: screenWidth * .35,
-      height: screenHeight * .06,
-      backgroundColor: '#0d2130',
-      borderRadius: 20,
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginTop: '40%'
-    },
-    button3: {
-      fontFamily: 'LeagueSpartan-Medium',
-      fontSize: 12,
-      margin: '10%',
-      width: screenWidth * .95,
-      height: screenHeight * .06,
-      backgroundColor: '#0d2130',
-      borderRadius: 20,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    buttonTop: {
-      fontFamily: 'LeagueSpartan-Medium',
-      fontSize: 12,
-      margin: '10%',
-      width: screenWidth * .25,
-      height: screenHeight * .06,
-      backgroundColor: '#0d2130',
-      borderRadius: 20,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-    topButton: {
-      alignSelf: 'flex-start'
-    },
-  });
+  function RenderTopicButton(props) {
+    if(props.topicNum >= props.count) {
+      return (
+        <TouchableOpacity style={components.topicButton}onPress={() => navigation.navigate("opinions_screen")} >
+          <Text style={textStyles.buttonText}>Option {props.count}</Text>
+        </TouchableOpacity>
+      );
+    }
+  }
+
+  var topicNum = 6;
 
   return (
-    <View style={styles.container}>
-      <View style={styles.topBar}></View>
+    <View style={containers.container}>
+      <View style={components.topBar}></View>
       <Image style={cornerLogo.cornerLogo} source={require('../../assets/myAphasia.png')} />
-      <View style={styles.backBar}>
-        <TouchableHighlight onPress={() => navigation.goBack()} style={styles.backButton}>
-            <Text style={textStyles.backText}>Back</Text>
+      <View style={containers.backBar}>
+        <TouchableHighlight onPress={() => navigation.goBack()} style={components.backButton}>
+          <Text style={textStyles.backText}>Back</Text>
         </TouchableHighlight>
       </View>
-      <View style={styles.topText}>
-        <Text style={textStyles.headerText}>It seems like you want to talk about</Text>
-        <Text style={textStyles.headerText}>*this text will not be hardcoded*</Text>
+      <View style={containers.header}>
+        <Text style={textStyles.headerText}>Hey! It sounds like the conversation was about:</Text>
+        <Text style={textStyles.headerText}>*Insert conversation topic*</Text>
       </View>
-      <View style={styles.content}>
-        <View style={styles.rowContainer}>
-          <View style={styles.row1}>
-            <Text style={textStyles.mainText}>Topic 1</Text>
-            <TouchableOpacity style={styles.button}onPress={() => navigation.navigate("opinions_screen")} >
-              <Text style={textStyles.buttonText}>Option 1</Text>
-            </TouchableOpacity>
-            <Text style={textStyles.mainText}>Topic 2</Text>
-            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("opinions_screen")}>
-              <Text style={textStyles.buttonText}>Option 2</Text>
-            </TouchableOpacity>
-            <Text style={textStyles.mainText}>Topic 3</Text>
-            <TouchableOpacity style={styles.button} onPress={() => navigation.navigate("opinions_screen")}>
-              <Text style={textStyles.buttonText}>Option 3</Text>
-            </TouchableOpacity>
+      <View style={containers.content}>
+        <View style={containers.gridRow}>
+          <View style={containers.gridColumn}>
+            <RenderTopicButton topicNum={topicNum} count={1}/>
           </View>
-          <View style={styles.row2}>
-            <TouchableOpacity style={styles.button2} onPress={() => navigation.navigate("opinions_screen")}>
-              <Text style={textStyles.buttonText }>Option 4</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.button2} onPress={() => navigation.navigate("opinions_screen")}>
-              <Text style={textStyles.buttonText}>Option 5</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.button2}onPress={() => navigation.navigate("opinions_screen")}>
-              <Text style={textStyles.buttonText}>Option 6</Text>
-            </TouchableOpacity>
+          <View style={containers.gridColumn}>
+            <RenderTopicButton topicNum={topicNum} count={2}/>
           </View>
         </View>
-        <TouchableOpacity style={styles.button3}>
-              <Text style={textStyles.buttonText}>Refresh Options</Text>
-            </TouchableOpacity>
-        <StatusBar style="auto" />
+        <View style={containers.gridRow}>
+          <View style={containers.gridColumn}>
+            <RenderTopicButton topicNum={topicNum} count={3}/>
+          </View>
+          <View style={containers.gridColumn}>
+            <RenderTopicButton topicNum={topicNum} count={4}/>
+          </View>
+        </View>
+        <View style={containers.gridRow}>
+          <View style={containers.gridColumn}>
+            <RenderTopicButton topicNum={topicNum} count={5}/>
+          </View>
+          <View style={containers.gridColumn}>
+            <RenderTopicButton topicNum={topicNum} count={6}/>
+          </View>
+        </View>
+      </View>
+      <View style={containers.finalButton}>
+        <TouchableOpacity style={components.refreshButton}>
+          <Text style={textStyles.buttonText}>Refresh Options</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
 }
 
+const cornerLogo = StyleSheet.create({
+  cornerLogo: {
+    position: 'absolute',
+    width: "30%",
+    height: "10%",
+    top: "4%",
+    right: "0%",
+  }
+});
 
+const containers = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#235880',
+    alignItems: 'center',
+  },
+  backBar: {
+    //backgroundColor: '#ffffff',
+    marginTop: "16%",
+    flex: 1,
+    width: "100%",
+    justifyContent: "center",
+  },
+  header: {
+    flex: 2,
+    width: '90%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  content: {
+    flex: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  gridRow: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  gridColumn: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  finalButton: {
+    flex: 2,
+    width: '100%',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
+
+const components = StyleSheet.create({
+  topBar: {
+    backgroundColor: '#091620',
+    height: '7%',
+    position: 'absolute',
+    width: '100%',
+  },
+  backButton: {
+    margin: 10,
+    width: "30%",
+    height: "45%",
+    backgroundColor: '#0d2130',
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  topicButton: {
+    width: '90%',
+    height: '70%',
+    backgroundColor: '#0d2130',
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  refreshButton: {
+    width: '95%',
+    height: '40%',
+    backgroundColor: '#0d2130',
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+});
 
 const textStyles = StyleSheet.create({
   headerText: {
-    fontSize: 24,
+    fontSize: 30,
     color: '#FFFFFF',
     fontFamily: 'LeagueSpartan-Medium',
     textAlign: 'center',
@@ -204,7 +179,7 @@ const textStyles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 30,
     color: '#F4F1DE',
     fontFamily: 'LeagueSpartan-Medium',
   },
