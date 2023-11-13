@@ -5,23 +5,15 @@ import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import * as FileSystem from 'expo-file-system';
 import axios from "axios"
-const wav_file = '../../assets/blah.wav'
 
-//How to work this borken page:
-//Press the record button to record and press it again to stop
-//once you hear yourself, press the "transcribe" button to create the transcription url
-//press continue to attempt to get the transcript 
-//i was too lazy to create new buttons, sorry
-
-
-// const assembly = axios.create({
-//   baseURL: "https://api.assemblyai.com/v2",
-//   headers: {
-//     authorization: "79852280301a4f02bc77f875335fd573",
-//     "content-type": "application/json",
-//     "transfer-encoding": "chunked",
-//   },
-// })
+const assembly = axios.create({
+  baseURL: "https://api.assemblyai.com/v2",
+  headers: {
+    authorization: "79852280301a4f02bc77f875335fd573",
+    "content-type": "application/json",
+    "transfer-encoding": "chunked",
+  },
+})
 
 const recordingOptions = {
   android: {
@@ -45,24 +37,21 @@ const recordingOptions = {
 }
 
 const RecordAudio = ({ navigation }) => {
+
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
 
   const [recording, setRecording] = useState(null);
-    //const [isFetching, setIsFetching] = useState(false);
-    //recordingStatus
-    const [isRecording, setIsRecording] = useState(false);
-    const [audioPermission, setAudioPermission] = useState(null);
-    //const [query, setQuery] = useState('');
-    const [transcriptID, setTranscriptID] = useState("")
-    const [transcriptData, setTranscriptData] = useState("")
-    const [transcript, setTranscript] = useState("")
-    const [formData, setFormData] = useState(null);
-    const [uploadURL, setUploadURL] = useState("")
-
-    useEffect(() => {
+  const [isRecording, setIsRecording] = useState(false);
+  const [audioPermission, setAudioPermission] = useState(null);
+  const [transcriptID, setTranscriptID] = useState("")
+  const [transcriptData, setTranscriptData] = useState("")
+  const [transcript, setTranscript] = useState("")
+  const [uri, setURI] = useState("")
+  
+  useEffect(() => {
       async function getPermission() {
         await Audio.requestPermissionsAsync().then((permission) => {
           console.log('Permission Granted: ' + permission.granted);
@@ -71,13 +60,11 @@ const RecordAudio = ({ navigation }) => {
           console.log(error);
         });
       }
-  
       // Call function to get permission
       getPermission()
       // Cleanup upon first render
       return () => {
-        //what is recording?
-        if (recording) {
+        if (isRecording) {
           stopRecording();
         }
       };
@@ -113,119 +100,67 @@ const RecordAudio = ({ navigation }) => {
   
 
 //fix
-  async function stopRecording() {
-    try {
-      if (isRecording == true){
-        console.log("stopped recording")
-        await recording.stopAndUnloadAsync();
-        const recordingUri = recording.getURI();
+async function stopRecording() {
+  try {
+    if (isRecording) {
+      console.log("stopped recording");
 
-        // this is for playing back the audio, maybe use for testing purposes 
-        // Create a file name for the recording
-        const fileName = `recording-${Date.now()}.wav`;
+      // Stop and unload recording
+      await recording.stopAndUnloadAsync();
+      setURI(recording.getURI());
+      setRecording(null);
+      setIsRecording(false);
 
-        // Move the recording to the new directory with the new file name
-        // await FileSystem.makeDirectoryAsync(FileSystem.documentDirectory + 'recordings/', { intermediates: true });
-        // await FileSystem.moveAsync({
-        //   from: recordingUri,
-        //   to: FileSystem.documentDirectory + 'recordings/' + `${fileName}`
-        // });
-
-        // // This is for simply playing the sound back
-        // const playbackObject = new Audio.Sound();
-        // await playbackObject.loadAsync({ uri: FileSystem.documentDirectory + 'recordings/' + `${fileName}` });
-        // await playbackObject.playAsync();
-        // setRecording(null);
-        // setIsRecording(false);
-        // const stringData = 'Hello, server!';
-        // const response = await axios.post('http://35.40.101.108:3005/upload', { text: stringData });
-        // console.log('Server response:', response.data);
-
-        const { uri } = await FileSystem.getInfoAsync(recording.getURI())
-        const newFormData = new FormData();
-        newFormData.append('file', {
-          uri,
-          // as different audio types are used for android and ios - we should handle it
-          type: Platform.OS === 'ios' ? 'audio/x-wav' : 'audio/m4a',
-          name: Platform.OS === 'ios' ? `${Date.now()}.wav` :`${Date.now()}.m4a`,
-        })
-        const { data } = await axios.post('http://35.40.101.108:3005/upload', newFormData, {
-          headers: {
-            'Content-Type': 'multipart/form-data',
-          },
-        })
-        .then(response => {
-          console.log('Success:', response.data);
-      })
-      .catch(error => {
-          console.error('Error:', error);
+      // Prepare FormData for upload
+      const newFormData = new FormData();
+      newFormData.append('file', {
+        uri,
+        type: Platform.OS === 'ios' ? 'audio/x-wav' : 'audio/m4a',
+        name: Platform.OS === 'ios' ? `${Date.now()}.wav` : `${Date.now()}.m4a`,
       });
-        //this.setState({ transcript: data.transcript })
-      }
+
+      // Upload the recording
+      // const response = await axios.post('http://35.40.101.108:3005/upload', newFormData, {
+      //   headers: {
+      //     'Content-Type': 'multipart/form-data',
+      //   },
+      // });
+      const response = await fetch('http://35.40.101.108:3005/upload', {
+        method: 'POST',
+        body: newFormData
+      });
+
+      // // Handle the response
+      // console.log('Success:', response.data);
+      // setTranscriptID(response.data.id);
     }
-    catch (error) {
-      console.log('There was an error reading file', error)
-    }
+  } catch (error) {
+    console.error('Error during recording or upload:', error);
   }
+}
 
   async function handleRecordButtonPress() {
     if (recording) {
       const audioUri = await stopRecording(recording);
       if (audioUri) {
-        console.log('Saved audio file to', savedUri);
       }
     } else {
       await startRecording();
     }
   }
 
-//   useEffect(() => {
-//     if (formData) {
-//       assembly
-//         .post("/upload", formData, {
-//           headers: {
-//             "Content-Type": "multipart/form-data",
-//           },
-//           transformRequest: (data) => {
-//             // !!! override data to return formData
-//             // since axios converts that to string
-//             return data;
-//         },
-//         })
-//         .then((res) => setUploadURL(res.data.upload_url))
-//         .catch((err) => console.error(err));
-//     }
-//   }, [formData]);
-//   if(formData){
-//     console.log(formData.getParts())
-// }
-  //console.log(uploadURL)
-
-  
-  // const submitTranscriptionHandler = () => {
-  //   assembly
-  //     .post("/transcript", {
-  //       audio_url: uploadURL,
-  //     })
-  //     .then((res) => {
-  //       setTranscriptID(res.data.id)
-  //     })
-  //     .catch((err) => console.error(err))
-  // }
-  // const checkStatusHandler = async () => {
-  //   try {
-  //     await assembly.get(`/transcript/${transcriptID}`).then((res) => {
-  //       setTranscriptData(res.data)
-	// 	setTranscript(transcriptData.text)
-  //     })
-  //   } catch (err) {
-  //     console.error(err)
-  //   }
-  // }
-
-  console.log(transcriptData)
-
-	console.log(transcriptID)
+  const checkStatusHandler = async () => {
+    console.log("getting transcript")
+    console.log(transcriptID)
+    try {
+      await assembly.get(`/transcript/6vb8p7zdsf-b454-4f81-b8bf-9c22f9f4b2de`).then((res) => {
+        setTranscriptData(res.data)
+		setTranscript(transcriptData.text)
+      })
+    } catch (err) {
+      console.error(err)
+    }
+  }
 
   if(!loaded) {
     return null;
@@ -261,7 +196,7 @@ const RecordAudio = ({ navigation }) => {
           </View>
         </TouchableHighlight>
         </View>
-        <TouchableHighlight oonPress={() => navigation.navigate("transcript_screen")} style={viewStyles.transcriptButton}>
+        <TouchableHighlight onPress={checkStatusHandler} style={viewStyles.transcriptButton}>
           <View>
             <Text style={textStyles.buttonText}>Transcript</Text>
           </View>
