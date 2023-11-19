@@ -5,42 +5,13 @@ import { useNavigation } from '@react-navigation/native';
 import axios from "axios"
 import { useFonts } from 'expo-font';
 
-const assembly = axios.create({
-  baseURL: "https://api.assemblyai.com/v2",
-  headers: {
-    authorization: "79852280301a4f02bc77f875335fd573",
-    "content-type": "application/json",
-    "transfer-encoding": "chunked",
-  },
-})
 
 const Transcript = ({ route, navigation }) => {
-  const [transcriptText, setTranscriptText] = useState("Waiting for transcript");
+  //const [transcriptText, setTranscriptText] = useState("Waiting for transcript");
   const incomingInfo = route.params;
-  //const transcriptID = incomingInfo.transcriptID
-  const transcriptID = '6fgv9mrkzu-be10-405e-bf19-886b7b4a74b9'
-
-  // const checkStatusHandler = async () => {
-  //   console.log("getting transcript");
-  //   console.log(transcriptID);
-  //   const url = `/transcript/${transcriptID}`;
-  //   console.log(url)
-  //   try {
-  //     const res = await assembly.get(url);
-  //     const transcriptionData = res.data;
-  //     setTranscriptText(transcriptionData.text);
-  //     console.log(transcriptionData.text)
-  //   } catch (err) {
-  //     console.error(err);
-  //   }
-  // };
-
-  useEffect(() => {
-    if (transcriptID !== "") {
-      checkStatusHandler(transcriptID);
-    }
-  }, [transcriptID]); // Add transcriptID as a dependency for useEffect
-
+  const transcriptText = incomingInfo.transcriptText
+  console.log("text:", transcriptText)
+  
   
   // if(!loaded) {
   //   return null;

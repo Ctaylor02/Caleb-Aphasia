@@ -26,6 +26,14 @@ const recordingOptions = {
     linearPCMIsFloat: false,
   },
 }
+const assembly = axios.create({
+    baseURL: "https://api.assemblyai.com/v2",
+    headers: {
+      authorization: "79852280301a4f02bc77f875335fd573",
+      "content-type": "application/json",
+      "transfer-encoding": "chunked",
+    },
+  })
 
 const RecordAudio = ({ navigation }) => {
 
@@ -41,6 +49,7 @@ const RecordAudio = ({ navigation }) => {
   const [transcriptData, setTranscriptData] = useState("")
   const [transcript, setTranscript] = useState("")
   const [uri, setURI] = useState("")
+  const [transcriptText, setTranscriptText] = useState("");
   
   useEffect(() => {
       async function getPermission() {
@@ -60,6 +69,12 @@ const RecordAudio = ({ navigation }) => {
         }
       };
     }, []);
+
+    useEffect(() => {
+    if (transcriptID !== "") {
+      getTranscription(transcriptID);
+    }
+  }, [transcriptID]); // Add transcriptID as a dependency for useEffect
 
     async function startRecording() {
       try {
@@ -88,6 +103,21 @@ const RecordAudio = ({ navigation }) => {
       }
 
   }
+  const getTranscription = async () => {
+    console.log("getting transcript");
+    console.log(transcriptID);
+    const url = `/transcript/${transcriptID}`;
+    console.log(url)
+    try {
+      const res = await assembly.get(url);
+      console.log("respone", res)
+      const transcriptionData = res.data;
+      setTranscriptText(transcriptionData.text);
+      console.log(transcriptionData.text)
+    } catch (err) {
+      console.error(err);
+    }
+  };
   
 
 //fix
@@ -116,7 +146,7 @@ async function stopRecording() {
       //console.log("this is the uri: " + newURI)
       // Upload the recording
       console.log("uploading")
-      const response = await axios.post('http://35.40.101.47:3005/upload', newFormData, {
+      const response = await axios.post('http://35.40.255.8:3005/upload', newFormData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -139,14 +169,23 @@ async function stopRecording() {
       await startRecording();
     }
   }
-  
 
   const navigateToTranscriptScreen = () => {
-    if (transcriptID) {
-      navigation.navigate("transcript_screen", { transcriptID });
+    if (transcriptText) {
+      navigation.navigate("transcript_screen", { transcriptText });
     } else {
       // Handle the case when transcriptID is not available yet
-      console.warn("Transcript ID is not available yet.");
+      console.warn("Transcript text is not available yet.");
+      getTranscription()
+    }
+  }
+  const navigateToTopicsScreen = () => {
+    if (transcriptText) {
+      navigation.navigate("topics_screen", { transcriptText });
+    } else {
+      // Handle the case when transcriptID is not available yet
+      console.warn("Transcript text is not available yet.");
+      getTranscription()
     }
   }
 
@@ -173,7 +212,7 @@ async function stopRecording() {
       </View>
       <View style={viewStyles.buttonContent}>
         <View style={viewStyles.flexButton}>
-        <TouchableHighlight onPress={() => navigation.navigate("topics_screen")} style={viewStyles.button}>
+        <TouchableHighlight onPress={navigateToTopicsScreen} style={viewStyles.button}>
           <View>
             <Text style={textStyles.buttonText}>Continue</Text>
           </View>
