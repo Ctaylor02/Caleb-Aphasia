@@ -29,7 +29,7 @@ const recordingOptions = {
 const assembly = axios.create({
     baseURL: "https://api.assemblyai.com/v2",
     headers: {
-      authorization: "79852280301a4f02bc77f875335fd573",
+      authorization: "",
       "content-type": "application/json",
       "transfer-encoding": "chunked",
     },
@@ -46,10 +46,9 @@ const RecordAudio = ({ navigation }) => {
   const [isRecording, setIsRecording] = useState(false);
   const [audioPermission, setAudioPermission] = useState(null);
   const [transcriptID, setTranscriptID] = useState("")
-  const [transcriptData, setTranscriptData] = useState("")
-  const [transcript, setTranscript] = useState("")
   const [uri, setURI] = useState("")
   const [transcriptText, setTranscriptText] = useState("");
+  const apiKey = process.env.ASSEMBLYAI_API_KEY
   
   useEffect(() => {
       async function getPermission() {
@@ -130,9 +129,9 @@ async function stopRecording() {
       await recording.stopAndUnloadAsync();
       const newURI = recording.getURI()
       setURI(newURI);
-      // const playbackObject = new Audio.Sound();
-      // await playbackObject.loadAsync({uri: newURI});
-      // await playbackObject.playAsync();
+      const playbackObject = new Audio.Sound();
+      await playbackObject.loadAsync({uri: newURI});
+      await playbackObject.playAsync();
       
       setIsRecording(false);
 
@@ -146,7 +145,8 @@ async function stopRecording() {
       //console.log("this is the uri: " + newURI)
       // Upload the recording
       console.log("uploading")
-      const response = await axios.post('http://35.40.255.8:3005/upload', newFormData, {
+      console.log(apiKey)
+      const response = await axios.post('http://:3005/upload', newFormData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
