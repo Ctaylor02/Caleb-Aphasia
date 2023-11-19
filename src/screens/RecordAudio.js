@@ -6,15 +6,6 @@ import { useFonts } from 'expo-font';
 import * as FileSystem from 'expo-file-system';
 import axios from "axios"
 
-const assembly = axios.create({
-  baseURL: "https://api.assemblyai.com/v2",
-  headers: {
-    authorization: "79852280301a4f02bc77f875335fd573",
-    "content-type": "application/json",
-    "transfer-encoding": "chunked",
-  },
-})
-
 const recordingOptions = {
   android: {
     extension: '.m4a',
@@ -107,36 +98,36 @@ async function stopRecording() {
 
       // Stop and unload recording
       await recording.stopAndUnloadAsync();
-      setURI(recording.getURI());
-      setRecording(null);
+      const newURI = recording.getURI()
+      setURI(newURI);
+      // const playbackObject = new Audio.Sound();
+      // await playbackObject.loadAsync({uri: newURI});
+      // await playbackObject.playAsync();
+      
       setIsRecording(false);
 
       // Prepare FormData for upload
       const newFormData = new FormData();
       newFormData.append('file', {
-        uri,
+        uri: newURI,
         type: Platform.OS === 'ios' ? 'audio/x-wav' : 'audio/m4a',
         name: Platform.OS === 'ios' ? `${Date.now()}.wav` : `${Date.now()}.m4a`,
       });
-
+      //console.log("this is the uri: " + newURI)
       // Upload the recording
-      // const response = await axios.post('http://35.40.101.108:3005/upload', newFormData, {
-      //   headers: {
-      //     'Content-Type': 'multipart/form-data',
-      //   },
-      // });
-      const response = await fetch('http://35.40.101.108:3005/upload', {
-        method: 'POST',
-        body: newFormData
+      console.log("uploading")
+      const response = await axios.post('http://35.40.101.47:3005/upload', newFormData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
       });
-
-      // // Handle the response
-      // console.log('Success:', response.data);
-      // setTranscriptID(response.data.id);
-    }
+      console.log('Success:', response.data);
+      setTranscriptID(response.data.id);
+     }
   } catch (error) {
     console.error('Error during recording or upload:', error);
   }
+  setRecording(null);
 }
 
   async function handleRecordButtonPress() {
@@ -148,17 +139,14 @@ async function stopRecording() {
       await startRecording();
     }
   }
+  
 
-  const checkStatusHandler = async () => {
-    console.log("getting transcript")
-    console.log(transcriptID)
-    try {
-      await assembly.get(`/transcript/6vb8p7zdsf-b454-4f81-b8bf-9c22f9f4b2de`).then((res) => {
-        setTranscriptData(res.data)
-		setTranscript(transcriptData.text)
-      })
-    } catch (err) {
-      console.error(err)
+  const navigateToTranscriptScreen = () => {
+    if (transcriptID) {
+      navigation.navigate("transcript_screen", { transcriptID });
+    } else {
+      // Handle the case when transcriptID is not available yet
+      console.warn("Transcript ID is not available yet.");
     }
   }
 
@@ -196,7 +184,7 @@ async function stopRecording() {
           </View>
         </TouchableHighlight>
         </View>
-        <TouchableHighlight onPress={checkStatusHandler} style={viewStyles.transcriptButton}>
+        <TouchableHighlight onPress={navigateToTranscriptScreen} style={viewStyles.transcriptButton}>
           <View>
             <Text style={textStyles.buttonText}>Transcript</Text>
           </View>
