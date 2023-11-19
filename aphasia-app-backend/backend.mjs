@@ -12,6 +12,7 @@ const __dirname = dirname(__filename);
 const url = 'https://api.assemblyai.com/v2/upload';
 const url2 = 'https://api.assemblyai.com/v2/transcript';
 const url3 = 'https://api.assemblyai.com/v2/transcript'
+let transcript;
 let id;
 
 
@@ -50,33 +51,72 @@ const createAssemblyURL = (ePath) => {
 }
 
 const getTranscriptionID = (uploadURL) => {
-    return new Promise((resolve, reject) => {
-        const data = {
-            "audio_url": uploadURL
-        };
+    return new Promise(async(resolve, reject) => {
+        try{
+            const data = {
+                "audio_url": uploadURL
+            };
 
-        const params2 = {
-            headers: {
-                "authorization": process.env.ASSEMBLYAI_API_KEY,
-                "content-type": "application/json",
-            },
-            body: JSON.stringify(data),
-            method: "POST"
-        };
+            const params2 = {
+                headers: {
+                    "authorization": process.env.ASSEMBLYAI_API_KEY,
+                    "content-type": "application/json",
+                },
+                body: JSON.stringify(data),
+                method: "POST"
+            };
+            const response = await fetch(url2,params2)
+            const responseData = await response.json();
+            console.log("Got the transcription id")
+            const transID = responseData['id']
 
-        fetch(url2, params2)
-            .then(response => response.json())
-            .then(data => {
-                console.log('Success:', data);
-                console.log('ID:', data['id']);
-                resolve(data['id']);
-            })
-            .catch((error) => {
-                console.error('Error:', error);
+            try{
+                transcript = await getTranscription(transID)
+                resolve(transcript)
+            } catch (error) {
                 reject(error);
-            });
+            }
+        } catch (error) {
+            console.error('Error:', error);
+            reject(error);
+        }
     });
 }
+
+
+const getTranscription = async (transcriptID) => {
+    let transcript;
+    
+    const url3 = url2 + "/" + transcriptID;
+    const params3 = {
+      headers: {
+        "authorization": process.env.ASSEMBLYAI_API_KEY,
+        "content-type": "application/json",
+      },
+      method: 'GET'
+    };
+  
+    while (!transcript) {
+      try {
+        const response = await fetch(url3, params3);
+        const data = await response.json();
+  
+        if (data['text']) {
+          transcript = data['text'];
+          console.log("This is the transcript:", transcript);
+        } else {
+          console.log("Transcript not ready, retrying...");
+          // Add a delay before the next fetch attempt (e.g., 1 second)
+          await new Promise(resolve => setTimeout(resolve, 1000));
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        throw error; // Rethrow the error if fetch fails
+      }
+    }
+  
+    return transcript;
+  };
 
 const init = async () => {
     const server = Hapi.server({
@@ -127,7 +167,7 @@ const init = async () => {
 
                                 fs.unlinkSync(path)
                                 //fs.unlinkSync(encodedPath)
-                                resolve({ message: 'Ready to transcribe', id });
+                                resolve({ message: 'Ready to transcribe', transcript });
                                 })
 
                         })

@@ -26,14 +26,14 @@ const recordingOptions = {
     linearPCMIsFloat: false,
   },
 }
-const assembly = axios.create({
-    baseURL: "https://api.assemblyai.com/v2",
-    headers: {
-      authorization: "",
-      "content-type": "application/json",
-      "transfer-encoding": "chunked",
-    },
-  })
+// const assembly = axios.create({
+//     baseURL: "https://api.assemblyai.com/v2",
+//     headers: {
+//       authorization: "",
+//       "content-type": "application/json",
+//       "transfer-encoding": "chunked",
+//     },
+//   })
 
 const RecordAudio = ({ navigation }) => {
 
@@ -45,10 +45,8 @@ const RecordAudio = ({ navigation }) => {
   const [recording, setRecording] = useState(null);
   const [isRecording, setIsRecording] = useState(false);
   const [audioPermission, setAudioPermission] = useState(null);
-  const [transcriptID, setTranscriptID] = useState("")
   const [uri, setURI] = useState("")
   const [transcriptText, setTranscriptText] = useState("");
-  //const apiKey = process.env.ASSEMBLYAI_API_KEY
   
   useEffect(() => {
       async function getPermission() {
@@ -68,12 +66,6 @@ const RecordAudio = ({ navigation }) => {
         }
       };
     }, []);
-
-    useEffect(() => {
-    if (transcriptID !== "") {
-      getTranscription(transcriptID);
-    }
-  }, [transcriptID]); // Add transcriptID as a dependency for useEffect
 
     async function startRecording() {
       try {
@@ -102,22 +94,6 @@ const RecordAudio = ({ navigation }) => {
       }
 
   }
-  const getTranscription = async () => {
-    console.log("getting transcript");
-    console.log(transcriptID);
-    const url = `/transcript/${transcriptID}`;
-    console.log(url)
-    try {
-      const res = await assembly.get(url);
-      console.log("respone", res)
-      const transcriptionData = res.data;
-      setTranscriptText(transcriptionData.text);
-      console.log(transcriptionData.text)
-    } catch (err) {
-      console.error(err);
-    }
-  };
-  
 
 //fix
 async function stopRecording() {
@@ -145,14 +121,14 @@ async function stopRecording() {
       //console.log("this is the uri: " + newURI)
       // Upload the recording
       console.log("uploading")
-      console.log(apiKey)
-      const response = await axios.post('http://:3005/upload', newFormData, {
+      const response = await axios.post('http://35.40.255.8:3005/upload', newFormData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
       });
       console.log('Success:', response.data);
-      setTranscriptID(response.data.id);
+      setTranscriptText(response.data.transcript);
+
      }
   } catch (error) {
     console.error('Error during recording or upload:', error);
@@ -173,19 +149,19 @@ async function stopRecording() {
   const navigateToTranscriptScreen = () => {
     if (transcriptText) {
       navigation.navigate("transcript_screen", { transcriptText });
+      setTranscriptText("")
     } else {
       // Handle the case when transcriptID is not available yet
       console.warn("Transcript text is not available yet.");
-      getTranscription()
     }
   }
   const navigateToTopicsScreen = () => {
     if (transcriptText) {
       navigation.navigate("topics_screen", { transcriptText });
+      setTranscriptText("")
     } else {
       // Handle the case when transcriptID is not available yet
       console.warn("Transcript text is not available yet.");
-      getTranscription()
     }
   }
 
