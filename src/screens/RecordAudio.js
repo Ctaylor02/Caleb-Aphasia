@@ -48,7 +48,7 @@ const RecordAudio = ({ navigation }) => {
   const [transcriptID, setTranscriptID] = useState("")
   const [uri, setURI] = useState("")
   const [transcriptText, setTranscriptText] = useState("");
-  const apiKey = process.env.ASSEMBLYAI_API_KEY
+  //const apiKey = process.env.ASSEMBLYAI_API_KEY
   
   useEffect(() => {
       async function getPermission() {
