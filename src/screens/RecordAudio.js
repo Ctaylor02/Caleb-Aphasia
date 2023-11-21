@@ -1,15 +1,170 @@
-import React from 'react';
-
+import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image } from 'react-native';
+import { Audio } from 'expo-av';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
+import * as FileSystem from 'expo-file-system';
+import axios from "axios"
+
+const recordingOptions = {
+  android: {
+    extension: '.m4a',
+    outputFormat: Audio.RECORDING_OPTION_ANDROID_OUTPUT_FORMAT_MPEG_4,
+    audioEncoder: Audio.RECORDING_OPTION_ANDROID_AUDIO_ENCODER_AAC,
+    sampleRate: 44100,
+    numberOfChannels: 1,
+    bitRate: 128000,
+  },
+  ios: {
+    extension: '.wav',
+    audioQuality: Audio.RECORDING_OPTION_IOS_AUDIO_QUALITY_HIGH,
+    sampleRate: 44100,
+    numberOfChannels: 1,
+    bitRate: 128000,
+    linearPCMBitDepth: 16,
+    linearPCMIsBigEndian: false,
+    linearPCMIsFloat: false,
+  },
+}
+// const assembly = axios.create({
+//     baseURL: "https://api.assemblyai.com/v2",
+//     headers: {
+//       authorization: "",
+//       "content-type": "application/json",
+//       "transfer-encoding": "chunked",
+//     },
+//   })
 
 const RecordAudio = ({ navigation }) => {
+
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
+
+  const [recording, setRecording] = useState(null);
+  const [isRecording, setIsRecording] = useState(false);
+  const [audioPermission, setAudioPermission] = useState(null);
+  const [uri, setURI] = useState("")
+  const [transcriptText, setTranscriptText] = useState("");
   
+  useEffect(() => {
+      async function getPermission() {
+        await Audio.requestPermissionsAsync().then((permission) => {
+          console.log('Permission Granted: ' + permission.granted);
+          setAudioPermission(permission.granted)
+        }).catch(error => {
+          console.log(error);
+        });
+      }
+      // Call function to get permission
+      getPermission()
+      // Cleanup upon first render
+      return () => {
+        if (isRecording) {
+          stopRecording();
+        }
+      };
+    }, []);
+
+    async function startRecording() {
+      try {
+        // needed for IoS
+        if (audioPermission) {
+          await Audio.setAudioModeAsync({
+            allowsRecordingIOS: true,
+            playsInSilentModeIOS: true,
+            // allowsRecordingIOS: true,
+            // interruptionModeIOS: Audio.INTERRUPTION_MODE_IOS_DO_NOT_MIX,
+            // playsInSilentModeIOS: true,
+            // shouldDuckAndroid: true,
+            // interruptionModeAndroid: Audio.INTERRUPTION_MODE_ANDROID_DO_NOT_MIX,
+            // playThroughEarpieceAndroid: true,
+          })
+        }
+        const recording = new Audio.Recording();
+        console.log('Starting Recording')
+        await recording.prepareToRecordAsync(recordingOptions);
+        await recording.startAsync();
+        setRecording(recording);
+        setIsRecording(true);
+      } catch (error) {
+          console.log(error);
+          stopRecording();
+      }
+
+  }
+
+//fix
+async function stopRecording() {
+  try {
+    if (isRecording) {
+      console.log("stopped recording");
+
+      // Stop and unload recording
+      await recording.stopAndUnloadAsync();
+      const newURI = recording.getURI()
+      setURI(newURI);
+      const playbackObject = new Audio.Sound();
+      await playbackObject.loadAsync({uri: newURI});
+      await playbackObject.playAsync();
+      
+      setIsRecording(false);
+
+      // Prepare FormData for upload
+      const newFormData = new FormData();
+      newFormData.append('file', {
+        uri: newURI,
+        type: Platform.OS === 'ios' ? 'audio/x-wav' : 'audio/m4a',
+        name: Platform.OS === 'ios' ? `${Date.now()}.wav` : `${Date.now()}.m4a`,
+      });
+      //console.log("this is the uri: " + newURI)
+      // Upload the recording
+      console.log("uploading")
+      const response = await axios.post('http://35.40.255.8:3005/upload', newFormData, {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      });
+      console.log('Success:', response.data);
+      setTranscriptText(response.data.transcript);
+
+     }
+  } catch (error) {
+    console.error('Error during recording or upload:', error);
+  }
+  setRecording(null);
+}
+
+  async function handleRecordButtonPress() {
+    if (recording) {
+      const audioUri = await stopRecording(recording);
+      if (audioUri) {
+      }
+    } else {
+      await startRecording();
+    }
+  }
+
+  const navigateToTranscriptScreen = () => {
+    if (transcriptText) {
+      navigation.navigate("transcript_screen", { transcriptText });
+      setTranscriptText("")
+    } else {
+      // Handle the case when transcriptID is not available yet
+      console.warn("Transcript text is not available yet.");
+    }
+  }
+  const navigateToTopicsScreen = () => {
+    if (transcriptText) {
+      navigation.navigate("topics_screen", { transcriptText });
+      setTranscriptText("")
+    } else {
+      // Handle the case when transcriptID is not available yet
+      console.warn("Transcript text is not available yet.");
+    }
+  }
+
   if(!loaded) {
     return null;
   }
@@ -32,12 +187,19 @@ const RecordAudio = ({ navigation }) => {
         <Image style={viewStyles.image} source={require('../../assets/recording-animation.gif')} />
       </View>
       <View style={viewStyles.buttonContent}>
-        <TouchableHighlight onPress={() => navigation.navigate("topics_screen")} style={viewStyles.button}>
+        <View style={viewStyles.flexButton}>
+        <TouchableHighlight onPress={navigateToTopicsScreen} style={viewStyles.button}>
           <View>
             <Text style={textStyles.buttonText}>Continue</Text>
           </View>
         </TouchableHighlight>
-        <TouchableHighlight onPress={() => navigation.navigate("transcript_screen")} style={viewStyles.button}>
+        <TouchableHighlight onPress={handleRecordButtonPress} style={viewStyles.button}>
+          <View>
+            <Text style={textStyles.buttonText}>Record</Text>
+          </View>
+        </TouchableHighlight>
+        </View>
+        <TouchableHighlight onPress={navigateToTranscriptScreen} style={viewStyles.transcriptButton}>
           <View>
             <Text style={textStyles.buttonText}>Transcript</Text>
           </View>
@@ -91,10 +253,19 @@ const viewStyles = StyleSheet.create({
     justifyContent: "center",
   },
 
-  button: {
+  transcriptButton: {
     margin: 10,
     width: "90%",
     height: "30%",
+    backgroundColor: '#0d2130',
+    borderRadius: 20,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  button: {
+    margin: 10,
+    width: "40%",
+    height: "60%",
     backgroundColor: '#0d2130',
     borderRadius: 20,
     alignItems: 'center',
@@ -124,6 +295,10 @@ const viewStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  flexButton:{
+    display: 'flex',
+    flexDirection: 'row',
+  },
 });
 
 const textStyles = StyleSheet.create({
@@ -150,7 +325,8 @@ const textStyles = StyleSheet.create({
     textAlign: "center",
     color: '#F4F1DE',
     fontSize: 24,
-  }
+  },
+
 });
 
 const cornerLogo = StyleSheet.create({

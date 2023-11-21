@@ -1,18 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 
 import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import axios from "axios"
 import { useFonts } from 'expo-font';
 
-const Transcript = ({ navigation }) => {
-  const [loaded] = useFonts({
-    'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
-    'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
-  });
+
+const Transcript = ({ route, navigation }) => {
+  //const [transcriptText, setTranscriptText] = useState("Waiting for transcript");
+  const incomingInfo = route.params;
+  const transcriptText = incomingInfo.transcriptText
+  console.log("text:", transcriptText)
   
-  if(!loaded) {
-    return null;
-  }
+  
+  // if(!loaded) {
+  //   return null;
+  // }
+
 
   return (
     <View style={viewStyles.container}>
@@ -29,7 +33,7 @@ const Transcript = ({ navigation }) => {
         <Text style={textStyles.headerName}>Conversation Transcript:</Text>
       </View>
       <View style={viewStyles.mainContent}>
-        <Text style={textStyles.mainText}>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Mauris sollicitudin tortor nec consectetur tincidunt. Sed imperdiet lorem consectetur, dictum mi in, ultricies eros. Proin in leo luctus, ornare massa ut, fermentum erat. Nunc nisi justo, facilisis vitae feugiat sed, porta eu eros. Vivamus dignissim euismod nisl, eu dapibus ligula gravida nec. Donec ultricies arcu ac sapien convallis, non vestibulum arcu dignissim. Praesent mollis lorem a vestibulum pharetra. </Text>
+        <Text style={textStyles.mainText}>{transcriptText} </Text>
       </View>
     </View>
   )
