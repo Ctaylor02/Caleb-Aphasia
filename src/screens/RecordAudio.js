@@ -184,7 +184,7 @@ async function stopRecording() {
         <Text style={textStyles.headerName}>Hang tight, I'm listening in!</Text>
       </View>
       <View style={viewStyles.mainContent}>
-        <Image style={viewStyles.image} source={require('../../assets/myAphasia.png')} />
+        <Image style={viewStyles.image} source={require('../../assets/recording-animation.gif')} />
       </View>
       <View style={viewStyles.buttonContent}>
         <View style={viewStyles.flexButton}>
