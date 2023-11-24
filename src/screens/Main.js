@@ -1,8 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image, BackHandler } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
+import { getAuth, onAuthStateChanged } from 'firebase/auth';
+import { ref, get } from 'firebase/database';
+import { db } from '../../config/firebase';
 
 const Main = ({ navigation }) => {
     const [loaded] = useFonts({
@@ -10,6 +13,43 @@ const Main = ({ navigation }) => {
         'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
 
     });
+
+    const auth = getAuth();
+    const [user, setUser] = useState(null);
+
+    useEffect(() =>{
+        const unsubscribe = onAuthStateChanged(auth, (user) => {
+            console.log('Auth State Changed. New User:', user);
+            if (user){
+                fetchUserData(user.uid);
+            }
+            else{
+                setUser(null)
+                console.log('Not Working')
+            }
+        });
+
+        return () => {
+            unsubscribe();
+        };
+    }, []);
+
+    const fetchUserData = async (uid)=> {
+        const userRef = ref(db, `users/${uid}`);
+        const snapshot =  await get(userRef);
+        const userData = snapshot.val();
+
+        console.log('Fetched User Data:', userData);
+
+        if(userData && 'fName' in userData && 'lName' in userData){
+            setUser(userData);
+        } else{
+            setUser(null);
+            console.log('not user');
+        }
+    }
+    console.log('Current User State:', user);
+
     if (!loaded) {
         return null;
     }
@@ -28,7 +68,7 @@ const Main = ({ navigation }) => {
             </View>
             <Image style={cornerLogo.cornerLogo} source={require('../../assets/myAphasia.png')} />
             <View style={viewStyles.headerContent}>
-                <Text style={textStyles.headerName}>Hello, name!</Text>
+                <Text style={textStyles.headerName}>{`Hello, ${user?.fName}!`}</Text>
                 <Text style={textStyles.headerSubtitle}>How can I assist you today?</Text>
             </View>
             <View style={viewStyles.buttonContent}>
