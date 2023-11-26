@@ -3,30 +3,56 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, TouchableOpacity, TouchableHighlight, Dimensions, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
+import axios from "axios";
 
-const Topics = ({ navigation }) => {
+const Topics = ({ route, navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
 
+  const incomingInfo = route.params;
+  const threadID = incomingInfo.threadID;
+  const topics = incomingInfo.topics;
+
+  console.log(threadID);
+  console.log(topics["topic1"]);
+
   if (!loaded) {
     return null;
   }
 
-  var topicNum = 10;
+  var topicNum = Object.keys(topics).length;
 
   function RenderTopicButton(props) {
     if(props.topicNum >= props.count) {
       return (
-        <TouchableOpacity style={components.topicButton}onPress={() => navigation.navigate("opinions_screen")} >
-          <Text style={textStyles.buttonText}>Option {props.count}</Text>
+        <TouchableOpacity style={components.topicButton}onPress={() => navigateToTopicsScreen(props.count)} >
+          <Text style={textStyles.buttonText}>{topics["topic" + props.count]}</Text>
         </TouchableOpacity>
       );
     }
   }
 
-  var topicNum = 6;
+  const navigateToTopicsScreen = (count) => {
+    console.log("topic" + count);
+      axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/get_subtopics", {
+        params: {
+          threadID: threadID,
+          topic: topics["topic"+ count]
+        }
+      })
+      .then(function (response) {
+        // Handle the response data here
+        console.log(response.data)
+        // navigation.navigate("topics_screen", { threadID: threadID["threadID"], topics: response.data });
+        // setTranscriptText("")
+      })
+      .catch(function (error) {
+        // Handle errors here
+        console.error(error);
+      });
+  }
 
   return (
     <View style={containers.container}>
