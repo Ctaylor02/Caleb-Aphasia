@@ -208,9 +208,11 @@ const textStyles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   buttonText: {
-    fontSize: 30,
+    fontSize: 18,
     color: '#F4F1DE',
     fontFamily: 'LeagueSpartan-Medium',
+    textAlign: 'center',
+    marginHorizontal: '10%',
   },
   backText: {
     fontFamily: 'LeagueSpartan-Medium',
