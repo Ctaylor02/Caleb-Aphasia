@@ -14,9 +14,12 @@ const Topics = ({ route, navigation }) => {
   const incomingInfo = route.params;
   const threadID = incomingInfo.threadID;
   const topics = incomingInfo.topics;
+  const mainTopic = incomingInfo.mainTopic;
+  const startConvo = incomingInfo.startConvo;
 
   console.log(threadID);
-  console.log(topics["topic1"]);
+  console.log(topics);
+  console.log(mainTopic);
 
   if (!loaded) {
     return null;
@@ -27,14 +30,14 @@ const Topics = ({ route, navigation }) => {
   function RenderTopicButton(props) {
     if(props.topicNum >= props.count) {
       return (
-        <TouchableOpacity style={components.topicButton}onPress={() => navigateToTopicsScreen(props.count)} >
+        <TouchableOpacity style={components.topicButton}onPress={() => navigateToOpinionsScreen(props.count)} >
           <Text style={textStyles.buttonText}>{topics["topic" + props.count]}</Text>
         </TouchableOpacity>
       );
     }
   }
 
-  const navigateToTopicsScreen = (count) => {
+  const navigateToOpinionsScreen = (count) => {
     console.log("topic" + count);
       axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/get_subtopics", {
         params: {
@@ -45,7 +48,7 @@ const Topics = ({ route, navigation }) => {
       .then(function (response) {
         // Handle the response data here
         console.log(response.data)
-        // navigation.navigate("topics_screen", { threadID: threadID["threadID"], topics: response.data });
+        navigation.navigate("opinions_screen", { threadID: threadID, opinions: response.data, topic: topics["topic"+ count] });
         // setTranscriptText("")
       })
       .catch(function (error) {
@@ -65,7 +68,7 @@ const Topics = ({ route, navigation }) => {
       </View>
       <View style={containers.header}>
         <Text style={textStyles.headerText}>Hey! It sounds like the conversation was about:</Text>
-        <Text style={textStyles.headerText}>*Insert conversation topic*</Text>
+        <Text style={textStyles.headerText}>{startConvo ? mainTopic : mainTopic["topic"]}</Text>
       </View>
       <View style={containers.content}>
         <View style={containers.gridRow}>

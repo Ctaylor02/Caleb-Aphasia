@@ -182,8 +182,22 @@ async function stopRecording() {
       })
       .then(function (response) {
         // Handle the response data here
-        navigation.navigate("topics_screen", { threadID: threadID["threadID"], topics: response.data });
+        const topics = response.data;
+
+        axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/get_general_topic", {
+          params: {
+            threadID: threadID["threadID"],
+            transcription: "Their early work was a little too new wave for my taste. But when Sports came out in '83, I think they really came into their own, commercially and artistically. The whole album has a clear, crisp sound, and a new sheen of consummate professionalism that really gives the songs a big boost. He's been compared to Elvis Costello, but I think Huey has a far more bitter, cynical sense of humor. In '87, Huey released this; Fore!, their most accomplished album. I think their undisputed masterpiece is Hip To Be Square. A song so catchy, most people probably don't listen to the lyrics. But they should, because it's not just about the pleasures of conformity and the importance of trends. It's also a personal statement about the band itself."
+          }
+        })
+        .then(function (response) {
+          navigation.navigate("topics_screen", { threadID: threadID["threadID"], topics: topics, mainTopic: response.data, startConvo: false });
         setTranscriptText("")
+        })
+        .catch(function (error) {
+          // Handle errors here
+        console.error(error);
+        });
       })
       .catch(function (error) {
         // Handle errors here
@@ -344,7 +358,7 @@ const textStyles = StyleSheet.create({
   },
 
   buttonText: {
-    fontSize: 40,
+    fontSize: 35,
     textAlign: "center",
     color: '#F4F1DE',
     fontFamily: 'LeagueSpartan-Medium',

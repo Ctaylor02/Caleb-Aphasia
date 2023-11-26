@@ -3,12 +3,20 @@ import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, TouchableOpacity, Dimensions, TouchableHighlight, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
+import axios from "axios";
 
-const Prompts = ({ navigation }) => {
+const Prompts = ({ route, navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
   });
+
+  const incomingInfo = route.params;
+  const threadID = incomingInfo.threadID;
+  const prompts = incomingInfo.prompts;
+  const opinion = incomingInfo.opinion;
+  console.log(threadID)
+  console.log(prompts)
 
   if(!loaded) {
     return null;
@@ -115,6 +123,23 @@ const Prompts = ({ navigation }) => {
     },
   });
 
+  const backToHome = () => {
+    axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/cleanup", {
+        params: {
+          threadID: threadID,
+        }
+      })
+      .then(function (response) {
+        // Handle the response data here
+        console.log(response)
+        navigation.navigate("main_screen");
+      })
+      .catch(function (error) {
+        // Handle errors here
+        console.error(error);
+      });
+  }
+
   return (
     <View style={styles.container}>
     <View style={styles.topBar}></View>
@@ -125,20 +150,17 @@ const Prompts = ({ navigation }) => {
         </TouchableHighlight>
       </View>
       <View style={styles.topText}>
-        <Text style={textStyles.headerText}>Here are some prompts to help you talk about</Text>
-        <Text style={textStyles.editText}>*this text will not be hardcoded*</Text>
+        <Text style={textStyles.headerText}>Here are some prompts to help you talk about:</Text>
+        <Text style={textStyles.editText}>{opinion}</Text>
       </View>
       <View style={styles.content}>
         <View style={styles.textContainer}>
-        <Text style={textStyles.mainText}>Go for the ________</Text>
-        <Text style={textStyles.mainText}>Lost at ______</Text>
-        <Text style={textStyles.mainText}>Roar like a ________</Text>
+        <Text style={textStyles.mainText}>{prompts["prompt1"]}</Text>
+        <Text style={textStyles.mainText}>{prompts["prompt2"]}</Text>
+        <Text style={textStyles.mainText}>{prompts["prompt3"]}</Text>
         </View>
-        <TouchableOpacity style={styles.button2}>
-              <Text style={textStyles.buttonText}>Refresh Options</Text>
-            </TouchableOpacity>
-            <TouchableOpacity style={styles.button2}>
-              <Text style={textStyles.buttonText}>I Need More Help</Text>
+        <TouchableOpacity style={styles.button2} onPress={backToHome}>
+              <Text style={textStyles.buttonText}>Start Over</Text>
             </TouchableOpacity>
         <StatusBar style="auto" />
       </View>
@@ -171,7 +193,7 @@ const textStyles = StyleSheet.create({
     
   },
   buttonText: {
-    fontSize: 16,
+    fontSize: 24,
     color: '#F4F1DE',
     fontFamily: 'LeagueSpartan-Medium',
   },

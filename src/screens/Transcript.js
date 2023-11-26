@@ -12,7 +12,6 @@ const Transcript = ({ route, navigation }) => {
   const transcriptText = incomingInfo.transcriptText
   console.log("text:", transcriptText)
   
-  
   // if(!loaded) {
   //   return null;
   // }
