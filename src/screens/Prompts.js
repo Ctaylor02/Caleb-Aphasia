@@ -185,7 +185,7 @@ const textStyles = StyleSheet.create({
     textDecorationLine: 'underline',
   },
   mainText:{
-    fontSize: 24,
+    fontSize: 16,
     color: '#FFFFFF',
     fontFamily: 'LeagueSpartan-Medium',
     textAlign: 'center',
