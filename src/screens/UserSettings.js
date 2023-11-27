@@ -3,6 +3,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
+import { getAuth } from "firebase/auth";
 
 const UserSettings = ({ navigation }) => {
     const [loaded] = useFonts({
@@ -11,6 +12,20 @@ const UserSettings = ({ navigation }) => {
     });
     if (!loaded) {
         return null;
+    }
+    const auth = getAuth();
+    const logout = () => {
+        auth
+        .signOut()
+        .then(response => {
+            Alert.alert('User Signed Out');
+            console.log('User signed out');
+            navigation.navigate('welcome_screen');
+        })
+        .catch(error => {
+            console.log('error: ', error);
+            Alert.alert('Not able to logout');
+        })
     }
     return (
         <View style={viewStyles.container}>
@@ -27,6 +42,9 @@ const UserSettings = ({ navigation }) => {
             <View style={viewStyles.headerContent}>
                 <Text style={textStyles.headerName}>User Settings</Text>
             </View>
+            <TouchableOpacity style={[viewStyles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]} onPress={logout}>
+              <Text style={textStyles.loginButtonText}>Log Out!</Text>
+            </TouchableOpacity>
             <View style={viewStyles.mainContent}>
 
             </View>
@@ -88,6 +106,12 @@ const viewStyles = StyleSheet.create({
         width: "100%",
         justifyContent: "center",
     },
+    loginButton: {
+        backgroundColor: '#0d2130',
+        borderRadius: 5,
+        alignItems: 'center',
+        justifyContent: 'center',
+      },
 });
 
 const textStyles = StyleSheet.create({
@@ -123,7 +147,12 @@ const textStyles = StyleSheet.create({
         textAlign: "center",
         color: '#F4F1DE',
         fontSize: 24,
-    }
+    },
+    loginButtonText: {
+        fontFamily: 'LeagueSpartan-Medium',
+        color: '#F4F1DE',
+        fontSize: 24,
+      },
 });
 
 const cornerLogo = StyleSheet.create({
