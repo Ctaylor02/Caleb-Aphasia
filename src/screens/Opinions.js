@@ -4,6 +4,7 @@ import { StyleSheet, Text, View, Button, TouchableOpacity, TouchableHighlight, D
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import axios from "axios";
+// import * as Speech from 'expo-speech';
 
 const Opinions = ({ route, navigation }) => {
   const [loaded] = useFonts({
@@ -35,6 +36,16 @@ const Opinions = ({ route, navigation }) => {
       );
     }
   }
+  // const speak = () =>{
+
+  //   Speech.speak("What are your thoughts about")
+  //   Speech.speak(oldTopic + "?")
+  //   Speech.speak("The options are: ")
+  //   for (i = 0; i <opinionNum; i++) {
+  //     Speech.speak(opinions["prompt"+ i])
+
+  //   }
+  // }
 
   const navigateToPromptsScreen = (count) => {
     console.log("prompt" + count);

@@ -4,6 +4,8 @@ import { StyleSheet, Text, View, Button, TouchableOpacity, Dimensions, Touchable
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import axios from "axios";
+import * as Speech from 'expo-speech';
+
 
 const Prompts = ({ route, navigation }) => {
   const [loaded] = useFonts({
@@ -13,8 +15,10 @@ const Prompts = ({ route, navigation }) => {
 
   const incomingInfo = route.params;
   const threadID = incomingInfo.threadID;
+  //const prompts = {"prompt1": "Huey Lewis underrated", "prompt2": "Prefer classic rock", "prompt3": "80s music pinnacle", "prompt4": "Miss old-school sound", "prompt5": "Synth over guitars?"}
   const prompts = incomingInfo.prompts;
   const opinion = incomingInfo.opinion;
+  // const opinion = "ok"
   console.log(threadID)
   console.log(prompts)
 
@@ -22,6 +26,12 @@ const Prompts = ({ route, navigation }) => {
     return null;
   }
 
+  const speak = (n) =>{
+    console.log("prompt" + n)
+    Speech.speak(prompts["prompt" + n])
+  }
+
+  
   const screenWidth = Dimensions.get('window').width;
   const screenHeight = Dimensions.get('window').height;
   const cornerLogo = StyleSheet.create({
@@ -41,6 +51,25 @@ const Prompts = ({ route, navigation }) => {
       //alignItems: 'center',
       //justifyContent: 'center',
     },
+    gridRow: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    gridColumn: {
+      flex: 4,
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    gridColumn2: {
+      flex: 1,
+      flexDirection: 'column',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+
     topBar: {
       backgroundColor: '#091620',
       height: '7%',
@@ -121,6 +150,18 @@ const Prompts = ({ route, navigation }) => {
     topButton: {
       alignSelf: 'flex-start'
     },
+    icon: {
+      width: 30,
+      height: 30,
+  },
+  iconButton:{
+    backgroundColor: '#fafafa',
+    borderRadius: 3,
+    width: 40,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+  }
   });
 
   const backToHome = () => {
@@ -154,10 +195,45 @@ const Prompts = ({ route, navigation }) => {
         <Text style={textStyles.editText}>{opinion}</Text>
       </View>
       <View style={styles.content}>
+
         <View style={styles.textContainer}>
+
+        <View style={styles.gridRow}>
+        <View style={styles.gridColumn}>
         <Text style={textStyles.mainText}>{prompts["prompt1"]}</Text>
+        </View>
+        <View style={styles.gridColumn2}>
+        <TouchableHighlight onPress={() => speak(1) }style={styles.iconButton}>
+                    <View>
+                        <Image style={styles.icon} source={require('../../assets/Speaker_Icon.svg.png')} />
+                    </View>
+                </TouchableHighlight>
+        </View>
+        </View>
+        <View style={styles.gridRow}>
+        <View style={styles.gridColumn}>
         <Text style={textStyles.mainText}>{prompts["prompt2"]}</Text>
+        </View>
+        <View style={styles.gridColumn2}>
+        <TouchableHighlight onPress={() => speak(2) }style={styles.iconButton}>
+                    <View>
+                        <Image style={styles.icon} source={require('../../assets/Speaker_Icon.svg.png')} />
+                    </View>
+                </TouchableHighlight>
+                </View>
+        </View>
+        <View style={styles.gridRow}>
+        <View style={styles.gridColumn}>
         <Text style={textStyles.mainText}>{prompts["prompt3"]}</Text>
+        </View>
+        <View style={styles.gridColumn2}>
+        <TouchableHighlight onPress={() => speak(3) }style={styles.iconButton}>
+                    <View>
+                        <Image style={styles.icon} source={require('../../assets/Speaker_Icon.svg.png')} />
+                    </View>
+                </TouchableHighlight>
+                </View>
+        </View>
         </View>
         <TouchableOpacity style={styles.button2} onPress={backToHome}>
               <Text style={textStyles.buttonText}>Start Over</Text>

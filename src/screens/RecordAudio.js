@@ -31,16 +31,9 @@ const recordingOptions = {
     linearPCMIsFloat: false,
   },
 }
-// const assembly = axios.create({
-//     baseURL: "https://api.assemblyai.com/v2",
-//     headers: {
-//       authorization: "",
-//       "content-type": "application/json",
-//       "transfer-encoding": "chunked",
-//     },
-//   })
 
-const RecordAudio = ({ navigation }) => {
+const RecordAudio = ({ route, navigation }) => {
+  
 
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
@@ -54,6 +47,18 @@ const RecordAudio = ({ navigation }) => {
   const [transcriptText, setTranscriptText] = useState("");
   const [imgSource, setImgSource] = useState('default');
   const [threadID, setThreadID] = useState(null);
+
+  const incomingInfo = route.params;
+  // if (incomingInfo && incomingInfo.length !== 0) {
+  //   console.log("theres a transcript")
+  //   console.log(incomingInfo)
+  //   let trans = incomingInfo['transcript']; 
+  //   if (trans) {
+  //     setTranscriptText(trans);
+  //     console.log("transcript text" + transcriptText)
+  //   }
+  // }
+  
 
   useEffect(() => {
       async function getPermission() {
@@ -72,7 +77,31 @@ const RecordAudio = ({ navigation }) => {
           stopRecording();
         }
       };
+
+      
+      if (incomingInfo && incomingInfo.length !== 0) {
+        console.log("theres a transcript")
+        console.log(incomingInfo)
+        let trans = incomingInfo['transcript']; 
+        if (trans) {
+          setTranscriptText(trans);
+          console.log("transcript text" + transcriptText)
+        }
+      }
     }, []);
+
+    useEffect(() => {
+      // Check for transcript in incomingInfo
+      if (incomingInfo && incomingInfo.length !== 0) {
+        console.log("There's a transcript");
+        console.log(incomingInfo);
+        const trans = incomingInfo['transcript'];
+        if (trans) {
+          setTranscriptText(trans);
+          console.log("Transcript text: " + trans);
+        }
+      }
+    }, [incomingInfo]);
 
     async function startRecording() {
       try {
@@ -138,7 +167,7 @@ async function stopRecording() {
       //console.log("this is the uri: " + newURI)
       // Upload the recording
       console.log("uploading")
-      const response = await axios.post('http://172.16.124.21:3005/upload', newFormData, {
+      const response = await axios.post('http://35.40.100.59:3005/upload', newFormData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },

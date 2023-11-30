@@ -147,22 +147,6 @@ const init = async () => {
                     data.file.pipe(file);
                     return new Promise(resolve => {
                         data.file.on('end', async (err) => { 
-                            // const ret = {
-                            //     filename: data.name,
-                            //     headers: data.file.hapi.headers
-                            // }
-                            // Ffmpeg()
-                            //     .input(path)
-                            //     .outputOptions([
-                            //         '-f s16le',
-                            //         '-acodec pcm_s16le',
-                            //         '-vn',
-                            //         '-ac 1',
-                            //         '-ar 41k',
-                            //         '-map_metadata -1'
-                            //     ])
-                            //     .save(encodedPath)
-                                // .on('end', async () => {
                                 await createAssemblyURL(path)
 
                                 fs.unlinkSync(path)
