@@ -52,7 +52,7 @@ const Signup = ({ navigation }) => {
           })
             .then(() => {
               console.log('Data Submitted');
-              navigation.navigate('main_screen');
+              navigation.navigate('questions_screen');
             })
             .catch((error) => {
               console.log(error);
