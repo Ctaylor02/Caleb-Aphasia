@@ -18,7 +18,7 @@ import { db } from "../../config/firebase";
 
 const personalityQuestions = require("../../assets/myAphasiaQuestions.json");
 
-const QuestionsScreen = ({ navigation }) => {
+const QuestionsScreen = ({ route, navigation }) => {
   const [loaded] = useFonts({
     "LeagueSpartan-Regular": require("../../assets/fonts/LeagueSpartan-Regular.ttf"),
     "LeagueSpartan-Medium": require("../../assets/fonts/LeagueSpartan-Medium.ttf"),
@@ -30,95 +30,86 @@ const QuestionsScreen = ({ navigation }) => {
   const [remainingText, setRemainingText] = useState(
     numRem + "/3 Questions Complete"
   );
-  const [authInstance, setAuthInstance] = useState(null);
+  const [user, setUser] = useState(null);
   const auth = getAuth();
-  useEffect(() => {
-    console.log("In Use Effect");
-    
-    console.log("getAuth works");
-    setAuthInstance(auth);
-    console.log("setAuthInstance works");
+  
+// const startSubmit = () => {
+//     useEffect(() => {
+//         const unsubscribe = onAuthStateChanged(auth, (user) => {
+//           console.log("Got in unsubscribe");
+//           if (user) {
+//             const uid = user.uid;
+//             submitQuestion(uid);
+//           }
+//           else {
+//             console.log("User cannot be authenticated");
+//           }
+//         });
+        
+//         return () => {
+//           unsubscribe()
+//         };
+//       }, []);
+// }
 
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      console.log("Inside of onAuth");
-      if (user) {
-        console.log("User is signed in:", user.uid);
-      } else {
-        // Handle the case where there is no user signed in
-        console.log("user is signed out");
-      }
-    });
-
-    return () => {
-      console.log("in unsubscribe");
-      unsubscribe();
-    };
-  }, []);
+  const incomingInfo = route.params;
+  const signUpUid = incomingInfo.userUidS;
 
   useEffect(() => {
     getQuestion();
   }, []);
 
-  const getQuestion = () => {
-    rand = Math.floor(Math.random() * 21 + 1);
-    setQuestionText(
-      personalityQuestions["myAphasiaQuestions"][rand.toString()]
-    );
+  const getQuestion = (index) => {
+    if (index <= 21) {
+      setQuestionText(personalityQuestions.questions[index.toString()]);
+    } else {
+      // If all questions have been asked, you can handle this situation
+      console.log("All questions have been asked");
+    }
   };
 
   const skipQuestion = () => {
-    setNumRem(numRem + 1);
-    if (numRem < 3) {
-      getQuestion();
+    const newIndex = numRem + 1;
+    setNumRem(newIndex);
+    if (newIndex <= 3) {
+      getQuestion(newIndex);
     } else {
       navigation.replace("main_screen");
     }
   };
 
-  const submitQuestion = () => {
-    try {
-      //post answer to firebase
-      const user = authInstance.currentUser;
-      console.log("Inside submit");
-  
-      if (user) {
-        const uid = user.uid;
-        console.log("User UID: ", uid);
-        const questionIndex = numRem;
-  
-        updateQuestionResponse(uid, questionIndex, userResponse);
-  
-        setNumRem(numRem + 1);
-        if (numRem < 3) {
-          getQuestion();
-        } else {
-          navigation.replace("main_screen");
-        }
-      } else {
-        console.error("User not authenticated");
-      }
-    } catch (error) {
-      console.error("Error in submitQuestion:", error);
+  const submitQuestion = ()=> {
+
+    console.log("User UID: ", signUpUid);
+    const questionIndex = numRem;
+
+    updateQuestionResponse(signUpUid, questionIndex, userResponse);
+
+    setNumRem(numRem + 1);
+    if (numRem < 3) {
+      getQuestion(numRem + 1);
+    } else {
+      navigation.replace("main_screen");
     }
   };
 
   const updateQuestionResponse = (uid, questionIndex, response) => {
     console.log("inside update");
-    const userQuestionRef = ref(db, `users/${uid}/questions/${questionIndex}`);
+    const userQuestionRef = ref(db, `users/${uid}/questions/${questionText}`);
     console.log("Inside updateQuestionResponse, UID: ", uid);
     set(userQuestionRef, { response })
       .then(() => {
-        console.log('Response Updated');
+        console.log("Response Updated");
       })
       .catch((error) => {
-        console.error('Error updating response: ', error);
-      })
-  }
+        console.error("Error updating response: ", error);
+      });
+  };
 
   useEffect(() => {
     if (numRem < 4) {
       setRemainingText(`${numRem}/3 Questions Complete`);
-      getQuestion();
+      getQuestion(numRem);
     }
   }, [numRem]);
 
@@ -142,7 +133,7 @@ const QuestionsScreen = ({ navigation }) => {
             placeholder="Enter Answer"
             fontSize={18}
             multiline={true}
-            value = {userResponse}
+            value={userResponse}
             onChangeText={(text) => setUserResponse(text)}
           />
           <Text style={textStyles.heading3}>{remainingText}</Text>

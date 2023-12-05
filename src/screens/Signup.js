@@ -9,7 +9,7 @@ import {Database, ref, set} from 'firebase/database';
 import questionData from '../../assets/myAphasiaQuestions.json'
 import bcrypt, { hash } from 'react-native-bcrypt';
 
-const Signup = ({ navigation }) => {
+const Signup = ({ route, navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
@@ -52,7 +52,9 @@ const Signup = ({ navigation }) => {
           })
             .then(() => {
               console.log('Data Submitted');
-              navigation.navigate('questions_screen');
+              console.log('Inside Signup UID: ', uid);
+              navigation.navigate('questions_screen', {userUidS: uid});
+              
             })
             .catch((error) => {
               console.log(error);
