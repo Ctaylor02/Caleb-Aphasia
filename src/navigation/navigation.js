@@ -16,6 +16,7 @@ import Main from "../screens/Main";
 import Transcript from "../screens/Transcript"
 import UserSettings from '../screens/UserSettings';
 import QuestionsScreen from '../screens/QuestionsScreen'
+import LoadingScreen from '../screens/LoadingScreen'
 
 const AppStack = createStackNavigator();
 
@@ -95,6 +96,12 @@ function NavStack() {
                 }}
             />
             <AppStack.Screen name="questions_screen" component={QuestionsScreen} 
+                options={{
+                    title: 'Profile',
+                    cardStyleInterpolator: CardStyleInterpolators.forFadeFromBottomAndroid,
+                }}
+            />
+            <AppStack.Screen name="loading_screen" component={LoadingScreen} 
                 options={{
                     title: 'Profile',
                     cardStyleInterpolator: CardStyleInterpolators.forFadeFromBottomAndroid,
