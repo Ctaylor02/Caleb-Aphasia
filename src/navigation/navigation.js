@@ -103,6 +103,7 @@ function NavStack() {
             />
             <AppStack.Screen name="loading_screen" component={LoadingScreen} 
                 options={{
+                    gestureEnabled: false,
                     title: 'Profile',
                     cardStyleInterpolator: CardStyleInterpolators.forFadeFromBottomAndroid,
                 }}

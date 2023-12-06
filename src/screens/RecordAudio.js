@@ -167,7 +167,7 @@ async function stopRecording() {
       //console.log("this is the uri: " + newURI)
       // Upload the recording
       console.log("uploading")
-      const response = await axios.post('http://35.40.16.11:3005/upload', newFormData, {
+      const response = await axios.post('http://172.16.124.21:3005/upload', newFormData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -225,7 +225,7 @@ async function stopRecording() {
           }
         })
         .then(function (response) {
-          navigation.navigate("topics_screen", { threadID: threadID["threadID"], topics: topics, mainTopic: response.data, startConvo: false });
+          navigation.replace("topics_screen", { threadID: threadID["threadID"], topics: topics, mainTopic: response.data, startConvo: false });
         setTranscriptText("")
         })
         .catch(function (error) {

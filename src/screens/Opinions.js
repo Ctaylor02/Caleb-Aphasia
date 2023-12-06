@@ -49,6 +49,7 @@ const Opinions = ({ route, navigation }) => {
 
   const navigateToPromptsScreen = (count) => {
     console.log("prompt" + count);
+    navigation.navigate("loading_screen")
       axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/get_prompts", {
         params: {
           threadID: threadID,
@@ -58,7 +59,7 @@ const Opinions = ({ route, navigation }) => {
       .then(function (response) {
         // Handle the response data here
         //console.log(response.data)
-        navigation.navigate("prompts_screen", { threadID: threadID, prompts: response.data, opinion: opinions["prompt"+ count] });
+        navigation.replace("prompts_screen", { threadID: threadID, prompts: response.data, opinion: opinions["prompt"+ count] });
         // setTranscriptText("")
       })
       .catch(function (error) {

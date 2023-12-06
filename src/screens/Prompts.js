@@ -165,6 +165,7 @@ const Prompts = ({ route, navigation }) => {
   });
 
   const backToHome = () => {
+    navigation.navigate("loading_screen")
     axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/cleanup", {
         params: {
           threadID: threadID,
@@ -173,7 +174,7 @@ const Prompts = ({ route, navigation }) => {
       .then(function (response) {
         // Handle the response data here
         console.log(response)
-        navigation.navigate("main_screen");
+        navigation.replace("main_screen");
       })
       .catch(function (error) {
         // Handle errors here

@@ -15,6 +15,11 @@ const LoadingScreen = ({ navigation }) => {
 
     });
 
+    useEffect(() => {
+        const backHandler = BackHandler.addEventListener('hardwareBackPress', () => true)
+        return () => backHandler.remove()
+      }, [])
+      
     return (
         <View style={viewStyles.container}>
             <View style={viewStyles.topBar}>
@@ -26,7 +31,7 @@ const LoadingScreen = ({ navigation }) => {
                 <Text style={textStyles.headerSubtitle}>Please wait. Thinking in progress...</Text>
             </View>
             <View style={viewStyles.buttonContent}>
-                <Image style={viewStyles.centerImage} source={require('../../assets/myAphasia.png')}/>
+                <Image style={viewStyles.centerLogo} source={require('../../assets/loading.gif')}/>
             </View>
         </View>
     )
@@ -48,20 +53,22 @@ const viewStyles = StyleSheet.create({
     },
 
     headerContent: {
-        flex: 2,
+        flex: 1,
         top: '14%',
         justifyContent: 'top',
+        width: '95%',
     },
 
     buttonContent: {
         flex: 4,
+        //backgroundColor: '#ffffff',
         width: "100%",
         justifyContent: "center",
         alignItems: "center",
     },
     centerLogo: {
-        width: "80%",
-        height: "80%",
+        width: "100%",
+        height: "70%",
     },
 });
 
