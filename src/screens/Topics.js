@@ -39,6 +39,7 @@ const Topics = ({ route, navigation }) => {
 
   const navigateToOpinionsScreen = (count) => {
     console.log("topic" + count);
+    navigation.navigate("loading_screen")
       axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/get_subtopics", {
         params: {
           threadID: threadID,
@@ -48,7 +49,7 @@ const Topics = ({ route, navigation }) => {
       .then(function (response) {
         // Handle the response data here
         console.log(response.data)
-        navigation.navigate("opinions_screen", { threadID: threadID, opinions: response.data, topic: topics["topic"+ count] });
+        navigation.replace("opinions_screen", { threadID: threadID, opinions: response.data, topic: topics["topic"+ count] });
         // setTranscriptText("")
       })
       .catch(function (error) {
