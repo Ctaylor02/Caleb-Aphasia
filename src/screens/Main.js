@@ -57,6 +57,7 @@ const Main = ({ navigation }) => {
 
     const toStartConversation = () => {
         console.log("hello");
+        navigation.navigate("loading_screen")
         axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/setup")
             .then(function (response) {
                 const threadID = response.data
@@ -69,7 +70,7 @@ const Main = ({ navigation }) => {
                 .then(function (response) {
                     // Handle the response data here
                     const topics = response.data;
-                    navigation.navigate("topics_screen", { threadID: threadID["threadID"], topics: topics, mainTopic: "Your personal interests", startConvo: true });
+                    navigation.replace("topics_screen", { threadID: threadID["threadID"], topics: topics, mainTopic: "Your personal interests", startConvo: true });
                 })
                 .catch(function (error) {
                     console.error(error);

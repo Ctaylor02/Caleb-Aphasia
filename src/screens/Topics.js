@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, TouchableOpacity, TouchableHighlight, Dimensions, Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -17,6 +17,9 @@ const Topics = ({ route, navigation }) => {
   const mainTopic = incomingInfo.mainTopic;
   const startConvo = incomingInfo.startConvo;
 
+  const [mod, setMod] = useState(0);
+  
+
   console.log(threadID);
   console.log(topics);
   console.log(mainTopic);
@@ -26,6 +29,7 @@ const Topics = ({ route, navigation }) => {
   }
 
   var topicNum = Object.keys(topics).length;
+  var refresh = topicNum < 6 ? 'Refresh Unavailable' : 'Refresh Options'
 
   function RenderTopicButton(props) {
     if(props.topicNum >= props.count) {
@@ -37,10 +41,20 @@ const Topics = ({ route, navigation }) => {
     }
   }
 
+  function handleRefresh() {
+    console.log(mod)
+    if(mod + 6 > topicNum - 1) {
+      setMod(0)
+    }
+    else {
+      setMod(mod + 6)
+    }
+  }
+
   const navigateToOpinionsScreen = (count) => {
     console.log("topic" + count);
     navigation.navigate("loading_screen")
-      axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/get_subtopics", {
+      axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/get_subtopics_v02", {
         params: {
           threadID: threadID,
           topic: topics["topic"+ count]
@@ -74,32 +88,32 @@ const Topics = ({ route, navigation }) => {
       <View style={containers.content}>
         <View style={containers.gridRow}>
           <View style={containers.gridColumn}>
-            <RenderTopicButton topicNum={topicNum} count={1}/>
+            <RenderTopicButton topicNum={topicNum} count={1 + mod}/>
           </View>
           <View style={containers.gridColumn}>
-            <RenderTopicButton topicNum={topicNum} count={2}/>
-          </View>
-        </View>
-        <View style={containers.gridRow}>
-          <View style={containers.gridColumn}>
-            <RenderTopicButton topicNum={topicNum} count={3}/>
-          </View>
-          <View style={containers.gridColumn}>
-            <RenderTopicButton topicNum={topicNum} count={4}/>
+            <RenderTopicButton topicNum={topicNum} count={2 + mod}/>
           </View>
         </View>
         <View style={containers.gridRow}>
           <View style={containers.gridColumn}>
-            <RenderTopicButton topicNum={topicNum} count={5}/>
+            <RenderTopicButton topicNum={topicNum} count={3 + mod}/>
           </View>
           <View style={containers.gridColumn}>
-            <RenderTopicButton topicNum={topicNum} count={6}/>
+            <RenderTopicButton topicNum={topicNum} count={4 + mod}/>
+          </View>
+        </View>
+        <View style={containers.gridRow}>
+          <View style={containers.gridColumn}>
+            <RenderTopicButton topicNum={topicNum} count={5 + mod}/>
+          </View>
+          <View style={containers.gridColumn}>
+            <RenderTopicButton topicNum={topicNum} count={6 + mod}/>
           </View>
         </View>
       </View>
       <View style={containers.finalButton}>
         <TouchableOpacity style={components.refreshButton}>
-          <Text style={textStyles.buttonText}>Refresh Options</Text>
+          <Text style={textStyles.buttonText} onPress={() => handleRefresh()}>{refresh}</Text>
         </TouchableOpacity>
       </View>
     </View>
