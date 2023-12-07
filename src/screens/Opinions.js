@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, Button, TouchableOpacity, TouchableHighlight, Dimensions,Image } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -17,6 +17,8 @@ const Opinions = ({ route, navigation }) => {
   const opinions = incomingInfo.opinions;
   const oldTopic = incomingInfo.topic;
 
+  const [mod, setMod] = useState(0);
+
   console.log(oldTopic);
   console.log(threadID);
   console.log(opinions);
@@ -26,6 +28,7 @@ const Opinions = ({ route, navigation }) => {
   }
 
   var opinionNum = Object.keys(opinions).length;
+  var refresh = opinionNum < 6 ? 'Refresh Unavailable' : 'Refresh Options'
 
   function RenderOpinionButton(props) {
     if(props.opinionNum >= props.count) {
@@ -34,6 +37,16 @@ const Opinions = ({ route, navigation }) => {
           <Text style={textStyles.buttonText}>{opinions["prompt" + props.count]}</Text>
         </TouchableOpacity>
       );
+    }
+  }
+
+  function handleRefresh() {
+    console.log(mod)
+    if(mod + 6 > opinionNum - 1) {
+      setMod(0)
+    }
+    else {
+      setMod(mod + 6)
     }
   }
   // const speak = () =>{
@@ -84,32 +97,32 @@ const Opinions = ({ route, navigation }) => {
       <View style={containers.content}>
         <View style={containers.gridRow}>
           <View style={containers.gridColumn}>
-            <RenderOpinionButton opinionNum={opinionNum} count={1}/>
+            <RenderOpinionButton opinionNum={opinionNum} count={1 + mod}/>
           </View>
           <View style={containers.gridColumn}>
-            <RenderOpinionButton opinionNum={opinionNum} count={2}/>
-          </View>
-        </View>
-        <View style={containers.gridRow}>
-          <View style={containers.gridColumn}>
-            <RenderOpinionButton opinionNum={opinionNum} count={3}/>
-          </View>
-          <View style={containers.gridColumn}>
-            <RenderOpinionButton opinionNum={opinionNum} count={4}/>
+            <RenderOpinionButton opinionNum={opinionNum} count={2 + mod}/>
           </View>
         </View>
         <View style={containers.gridRow}>
           <View style={containers.gridColumn}>
-            <RenderOpinionButton opinionNum={opinionNum} count={5}/>
+            <RenderOpinionButton opinionNum={opinionNum} count={3 + mod}/>
           </View>
           <View style={containers.gridColumn}>
-            <RenderOpinionButton opinionNum={opinionNum} count={6}/>
+            <RenderOpinionButton opinionNum={opinionNum} count={4 + mod}/>
+          </View>
+        </View>
+        <View style={containers.gridRow}>
+          <View style={containers.gridColumn}>
+            <RenderOpinionButton opinionNum={opinionNum} count={5 + mod}/>
+          </View>
+          <View style={containers.gridColumn}>
+            <RenderOpinionButton opinionNum={opinionNum} count={6 + mod}/>
           </View>
         </View>
       </View>
       <View style={containers.finalButton}>
         <TouchableOpacity style={components.refreshButton}>
-          <Text style={textStyles.buttonText}>Refresh Options</Text>
+          <Text style={textStyles.buttonText} onPress={() => handleRefresh()}>{refresh}</Text>
         </TouchableOpacity>
       </View>
     </View>
