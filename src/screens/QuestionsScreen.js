@@ -13,7 +13,7 @@ import {
 import { useNavigation } from "@react-navigation/native";
 import { useFonts } from "expo-font";
 import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { ref, set } from "firebase/database";
+import { ref, set, get } from "firebase/database";
 import { db } from "../../config/firebase";
 
 const personalityQuestions = require("../../assets/myAphasiaQuestions.json");
@@ -32,6 +32,7 @@ const QuestionsScreen = ({ route, navigation }) => {
   );
   const [user, setUser] = useState(null);
   const auth = getAuth();
+  const [qNum, setqNum] = useState(null);
   
 // const startSubmit = () => {
 //     useEffect(() => {
@@ -53,7 +54,24 @@ const QuestionsScreen = ({ route, navigation }) => {
 // }
 
   const incomingInfo = route.params;
-  const signUpUid = incomingInfo.userUidS;
+  const signUpUid = incomingInfo?.userUidS;
+  const loginUid = incomingInfo?.userUidL;
+
+  useEffect(() => {
+    const uidFromRoute =  signUpUid || loginUid;
+    const userQNumRef = ref(db, `users/${uidFromRoute}/qNum`);
+
+    get(userQNumRef)
+      .then((snapshot) => {
+        const currentQNum = snapshot.val();
+        setqNum(currentQNum);
+        getQuestion(currentQNum);
+      })
+      .catch((error) => {
+        console.error("Error fetching qNum: ", error);
+      })
+  })
+ 
 
   useEffect(() => {
     getQuestion();
@@ -69,7 +87,7 @@ const QuestionsScreen = ({ route, navigation }) => {
   };
 
   const skipQuestion = () => {
-    const newIndex = numRem + 1;
+    const newIndex = qNum + 1;
     setNumRem(newIndex);
     if (newIndex <= 3) {
       getQuestion(newIndex);
@@ -80,10 +98,22 @@ const QuestionsScreen = ({ route, navigation }) => {
 
   const submitQuestion = ()=> {
 
-    console.log("User UID: ", signUpUid);
+    const updatedQNum = qNum + 1;
+    const uidFromRoute = signUpUid || loginUid;
+    const userQNumRef = ref(db, `users/${uidFromRoute}/qNum`);
+
+    set(userQNumRef, updatedQNum)
+      .then(() => {
+        console.log("qNum Updated:", updatedQNum);
+      })
+      .catch((error) => {
+        console.error("Error updating qNum: ", error);
+      });
+
+    console.log("User UID: ", uidFromRoute);
     const questionIndex = numRem;
 
-    updateQuestionResponse(signUpUid, questionIndex, userResponse);
+    updateQuestionResponse(uidFromRoute, questionIndex, userResponse);
 
     setNumRem(numRem + 1);
     if (numRem < 3) {

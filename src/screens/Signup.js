@@ -8,6 +8,7 @@ import {app, db} from '../../config/firebase';
 import {Database, ref, set} from 'firebase/database';
 import questionData from '../../assets/myAphasiaQuestions.json'
 import bcrypt, { hash } from 'react-native-bcrypt';
+import { format, getUnixTime} from 'date-fns';
 
 const Signup = ({ route, navigation }) => {
   const [loaded] = useFonts({
@@ -36,6 +37,8 @@ const Signup = ({ route, navigation }) => {
             return;
           }
 
+          const currentDate = format(new Date(), 'yyyy-MM-dd HH:mm:ss');
+
           const initialQuestions = {};
           Object.keys(questionData.questions).forEach((key) => {
             initialQuestions[questionData.questions[key]] = {
@@ -49,6 +52,8 @@ const Signup = ({ route, navigation }) => {
             fName: fName,
             lName: lName,
             questions: initialQuestions,
+            qNum: 1,
+            lastDate: currentDate,
           })
             .then(() => {
               console.log('Data Submitted');

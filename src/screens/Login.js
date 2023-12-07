@@ -4,8 +4,11 @@ import { StyleSheet, Text, View, TextInput, TouchableOpacity, Image, Dimensions,
 import { useNavigation } from '@react-navigation/native';
 import { getAuth, signInWithEmailAndPassword, setPersistence, browserLocalPersistence } from "firebase/auth";
 import { useFonts } from 'expo-font';
+import { getUnixTime, differenceInHours, parse, format } from 'date-fns';
+import {app, db} from '../../config/firebase';
+import {Database, ref, set, get, update} from 'firebase/database';
 
-const Login = ({ navigation }) => {
+const Login = ({ route, navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
@@ -15,20 +18,73 @@ const Login = ({ navigation }) => {
   const [password, setPassword] = useState('');
   const auth = getAuth();
 
-  const handleSignIn = () => {
-    signInWithEmailAndPassword(auth, email, password)
-    .then((userCredential) => {
-    // Signed in 
-      const user = userCredential.user;
-      console.log(email)
-    // ...
-    navigation.navigate('main_screen');
-  })
-  .catch((error) => {
-    const errorCode = error.code;
-    const errorMessage = error.message;
-  });
+  const handleSignIn = async () => {
+  //   signInWithEmailAndPassword(auth, email, password)
+  //   .then((userCredential) => {
+  //   // Signed in 
+  //     const user = userCredential.user;
+  //     console.log(email)
+  //   // ...
+  //     const uid = user.uid;
+  //     const userRef = ref(db, `users/${uid}`);
+  //     get(userRef)
+  //       .then((snapshot) => {
+  //         console.log('Inside the then');
+  //         const userData = snapshot.val();
+  //         const lastAnsweredTime = userData?.lastDate || '1970-01-01 00:00:00';
 
+  //         const lastAnsweredDate = parse(lastAnsweredTime, 'yyyy,MM-dd HH:mm:ss', new Date());
+
+  //         const currentTime = new Date();
+  //         console.log(lastAnsweredDate);
+  //         console.log(currentTime);
+  //         const hoursDifference = differenceInHours(currentTime, lastAnsweredDate);
+
+  //         if (hoursDifference >= 24){
+  //           navigation.navigate('questions_screen');
+  //         } else {
+  //           console.log('You have already answered 3 questions today');
+  //           navigation.navigate('main_screen');
+  //         }
+  //       })
+  // })
+  // .catch((error) => {
+  //   const errorCode = error.code;
+  //   const errorMessage = error.message;
+  // });
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const user = userCredential.user;
+      const uid = user.uid;
+      const userRef = ref(db, `users/${uid}`);
+      const snapshot = await get(userRef);
+
+      if (snapshot.exists()) {
+        const userData = snapshot.val();
+        const lastAnsweredTime = userData?.lastDate || '1970-01-01 00:00:00';
+  
+        const lastAnsweredDate = parse(lastAnsweredTime, 'yyyy-MM-dd HH:mm:ss', new Date());
+  
+        const currentTime = new Date();
+        const hoursDifference = differenceInHours(currentTime, lastAnsweredDate);
+        const qNum = userData?.qNum;
+
+        if (hoursDifference >= 24 && qNum < 21) {
+          console.log(qNum);
+          const formattedCurrentTime = format(currentTime, 'yyyy-MM-dd HH:mm:ss');
+          await update(userRef, {lastDate: formattedCurrentTime})
+          navigation.navigate('questions_screen', {userUidL: uid});
+        } else {
+          console.log('You have already answered 3 questions today');
+          navigation.navigate('main_screen');
+        }
+      } else {
+        console.log('User data not found');
+      }
+    }
+    catch (error) {
+      console.error(error.code, error.message);
+    }
   };
   if(!loaded) {
     return null;
