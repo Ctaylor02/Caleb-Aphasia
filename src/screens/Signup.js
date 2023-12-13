@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React, {useState, useEffect} from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View, TextInput, TouchableOpacity, Dimensions, KeyboardAvoidingView, TouchableWithoutFeedback, Keyboard, AsyncStorage } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
@@ -6,8 +6,11 @@ import { useFonts } from 'expo-font';
 import { getAuth, createUserWithEmailAndPassword, initializeAuth, getReactNativePersistence } from "firebase/auth";
 import {app, db} from '../../config/firebase';
 import {Database, ref, set} from 'firebase/database';
+import questionData from '../../assets/myAphasiaQuestions.json'
+import bcrypt, { hash } from 'react-native-bcrypt';
+import { format, getUnixTime} from 'date-fns';
 
-const Signup = ({ navigation }) => {
+const Signup = ({ route, navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
@@ -19,40 +22,59 @@ const Signup = ({ navigation }) => {
   const [fName, setfName] = useState('');
   const [lName, setlName] = useState('');
 
-
   const handleSignUp = () => {
-    console.log("test")
+    console.log('test');
     createUserWithEmailAndPassword(auth, email, password)
       .then((userCredential) => {
-        // Signed up 
         const user = userCredential.user;
-        console.log(email)
-        // Handle success
-        navigation.navigate('main_screen');
+        const uid = user.uid;
+        console.log(email);
+
+        // Hash the password using bcrypt
+        bcrypt.hash(password, 10, (err, hash) => {
+          if (err) {
+            console.error(err);
+            return;
+          }
+
+          const currentDate = format(new Date(), 'yyyy-MM-dd HH:mm:ss');
+
+          const initialQuestions = {};
+          Object.keys(questionData.questions).forEach((key) => {
+            initialQuestions[questionData.questions[key]] = {
+              response: '',
+            };
+          });
+
+          set(ref(db, 'users/' + uid), {
+            email: email,
+            password: hash,
+            fName: fName,
+            lName: lName,
+            questions: initialQuestions,
+            qNum: 1,
+            lastDate: currentDate,
+          })
+            .then(() => {
+              console.log('Data Submitted');
+              console.log('Inside Signup UID: ', uid);
+              navigation.navigate('questions_screen', {userUidS: uid});
+              
+            })
+            .catch((error) => {
+              console.log(error);
+            });
+        });
       })
       .catch((error) => {
-        const errorCode = error.code;
-        const errorMessage = error.message;
-        // Handle error
+        console.error(error);
       });
-
-      set(ref(db, 'users/' + fName + lName), {
-        email: email,
-        password: password,
-        fName: fName,
-        lName: lName
-      }).then(() => {
-        console.log("Data Submitted")
-      })
-      .catch((error) => {
-        console.log(error);
-      })
-
   };
-
+  
   if (!loaded) {
     return null;
   }
+
 
   return (
     <KeyboardAvoidingView style={containers.kbl} behavior={'padding'} keyboardVerticalOffset={-300}>
