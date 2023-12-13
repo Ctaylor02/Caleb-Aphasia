@@ -6,6 +6,7 @@ import { useFonts } from 'expo-font';
 import { getAuth, onAuthStateChanged } from 'firebase/auth';
 import { ref, get } from 'firebase/database';
 import { db } from '../../config/firebase';
+import axios from "axios";
 
 const Main = ({ navigation }) => {
     const [loaded] = useFonts({
@@ -54,6 +55,34 @@ const Main = ({ navigation }) => {
         return null;
     }
 
+    const toStartConversation = () => {
+        console.log("hello");
+        navigation.navigate("loading_screen")
+        axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/setup")
+            .then(function (response) {
+                const threadID = response.data
+                axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/start_convo", {
+                    params: {
+                        threadID: threadID["threadID"],
+                        profile: '{"favorite season": "autumn", "favorite books/authors": "jane austen", "favorite food": "sushi", "occupation": "fashion marketing", "hobby": "art exhibitions", "sport": "tennis", "music": "classical, jazz", "movie genre": "drama, romance", "pets": "french bulldog", "skills": "multilingual, fashion savvy", "favorite holiday": "new year\'s eve", "vehicle": "luxury car", "exercise": "barre classes", "restaurant": "french bistro", "shoe": "designer heels", "game": "board games", "sports team": "not into teams", "politics": "education, culture", "month": "october", "siblings": "one brother", "state": "new york"}',
+                    }
+                })
+                .then(function (response) {
+                    // Handle the response data here
+                    const topics = response.data;
+                    navigation.replace("topics_screen", { threadID: threadID["threadID"], topics: topics, mainTopic: "Your personal interests", startConvo: true });
+                })
+                .catch(function (error) {
+                    console.error(error);
+                })
+            })
+            .catch(function (error) {
+                console.error(error);
+            });
+
+
+    }
+
     return (
         <View style={viewStyles.container}>
             <View style={viewStyles.topBar}>
@@ -72,7 +101,7 @@ const Main = ({ navigation }) => {
                 <Text style={textStyles.headerSubtitle}>How can I assist you today?</Text>
             </View>
             <View style={viewStyles.buttonContent}>
-                <TouchableHighlight onPress={() => navigation.navigate("recordaudio_screen")} style={viewStyles.button}>
+                <TouchableHighlight onPress={toStartConversation} style={viewStyles.button}>
                     <View>
                         <Text style={textStyles.buttonText}>Start Conversation</Text>
                     </View>
@@ -150,17 +179,17 @@ const viewStyles = StyleSheet.create({
         borderRadius: 20,
         alignItems: 'center',
         justifyContent: 'center',
-      },
-      backBar: {
+    },
+    backBar: {
         //backgroundColor: '#ffffff',
         position: 'absolute',
         marginTop: "14%",
         left: 0,
         width: "65%",
         height: "20%",
-      },
+    },
 
-      cogwheel: {
+    cogwheel: {
         width: 50,
         height: 50,
     }
@@ -199,7 +228,7 @@ const textStyles = StyleSheet.create({
         textAlign: "center",
         color: '#F4F1DE',
         fontSize: 30,
-      }
+    }
 });
 
 const cornerLogo = StyleSheet.create({
