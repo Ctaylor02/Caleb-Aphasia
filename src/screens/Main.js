@@ -17,10 +17,11 @@ const Main = ({ navigation }) => {
 
     const auth = getAuth();
     const [user, setUser] = useState(null);
+    const [questions, setQuestions] = useState(null);
 
     useEffect(() =>{
         const unsubscribe = onAuthStateChanged(auth, (user) => {
-            console.log('Auth State Changed. New User:', user);
+            //console.log('Auth State Changed. New User:', user);
             if (user){
                 fetchUserData(user.uid);
             }
@@ -40,7 +41,7 @@ const Main = ({ navigation }) => {
         const snapshot =  await get(userRef);
         const userData = snapshot.val();
 
-        console.log('Fetched User Data:', userData);
+        //console.log('Fetched User Data:', userData);
 
         if(userData && 'fName' in userData && 'lName' in userData){
             setUser(userData);
@@ -48,15 +49,50 @@ const Main = ({ navigation }) => {
             setUser(null);
             console.log('not user');
         }
+
+        const quesRef = ref(db, `users/${uid}/questions`);
+        const snapshot2 =  await get(quesRef);
+        const quesData = snapshot2.val();
+
+        
+
+        const questResponses = {
+            "siblings": `${Object.values(quesData)[0].response}`,
+            "skills": `${Object.values(quesData)[1].response}`,
+            "favorite books/authors": `${Object.values(quesData)[2].response}`,
+            "occupation": `${Object.values(quesData)[3].response}`,
+            "favorite holiday": `${Object.values(quesData)[4].response}`,
+            "game": `${Object.values(quesData)[5].response}`,
+            "hobby": `${Object.values(quesData)[6].response}`,
+            "month": `${Object.values(quesData)[7].response}`,
+            "movie genre": `${Object.values(quesData)[8].response}`,
+            "restaurant": `${Object.values(quesData)[9].response}`,
+            "favorite season": `${Object.values(quesData)[10].response}`,
+            "sport": `${Object.values(quesData)[11].response}`,
+            "sports team": `${Object.values(quesData)[12].response}`,
+            "favorite food": `${Object.values(quesData)[13].response}`,
+            "shoe": `${Object.values(quesData)[14].response}`,
+            "politics": `${Object.values(quesData)[15].response}`,
+            "exercise": `${Object.values(quesData)[16].response}`,
+            "pets": `${Object.values(quesData)[17].response}`,
+            "state": `${Object.values(quesData)[18].response}`,
+            "music": `${Object.values(quesData)[19].response}`,
+            "vehicle": `${Object.values(quesData)[20].response}`,
+        };
+
+        console.log(questResponses);
+
+        setQuestions(questResponses);
+
     }
-    console.log('Current User State:', user);
+    //console.log('Current User State:', user);
 
     if (!loaded) {
         return null;
     }
 
     const toStartConversation = () => {
-        console.log("hello");
+        console.log(questions);
         navigation.navigate("loading_screen")
         axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/setup")
             .then(function (response) {
@@ -64,7 +100,8 @@ const Main = ({ navigation }) => {
                 axios.get("https://us-central1-aphasia-app-405622.cloudfunctions.net/start_convo", {
                     params: {
                         threadID: threadID["threadID"],
-                        profile: '{"favorite season": "autumn", "favorite books/authors": "jane austen", "favorite food": "sushi", "occupation": "fashion marketing", "hobby": "art exhibitions", "sport": "tennis", "music": "classical, jazz", "movie genre": "drama, romance", "pets": "french bulldog", "skills": "multilingual, fashion savvy", "favorite holiday": "new year\'s eve", "vehicle": "luxury car", "exercise": "barre classes", "restaurant": "french bistro", "shoe": "designer heels", "game": "board games", "sports team": "not into teams", "politics": "education, culture", "month": "october", "siblings": "one brother", "state": "new york"}',
+                        //profile: '{"favorite season": "autumn", "favorite books/authors": "jane austen", "favorite food": "sushi", "occupation": "fashion marketing", "hobby": "art exhibitions", "sport": "tennis", "music": "classical, jazz", "movie genre": "drama, romance", "pets": "french bulldog", "skills": "multilingual, fashion savvy", "favorite holiday": "new year\'s eve", "vehicle": "luxury car", "exercise": "barre classes", "restaurant": "french bistro", "shoe": "designer heels", "game": "board games", "sports team": "not into teams", "politics": "education, culture", "month": "october", "siblings": "one brother", "state": "new york"}',
+                        profile: "\'" + JSON.stringify(questions) + "\'"
                     }
                 })
                 .then(function (response) {
@@ -112,7 +149,7 @@ const Main = ({ navigation }) => {
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 20, marginRight: 20 }}>
                     <View style={{ flex: 1, height: 2, backgroundColor: 'white' }} />
                 </View>
-                <TouchableHighlight onPress={() => navigation.navigate("recordaudio_screen")} style={viewStyles.button}>
+                <TouchableHighlight onPress={() => navigation.navigate("recordaudio_screen", {questions: questions})} style={viewStyles.button}>
                     <View>
                         <Text style={textStyles.buttonText}>Join Conversation</Text>
                     </View>
