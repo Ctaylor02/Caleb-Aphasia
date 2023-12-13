@@ -4,6 +4,9 @@ import { View, Text, StyleSheet, TouchableOpacity, TouchableHighlight, Alert, Im
 import { useNavigation } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { getAuth } from "firebase/auth";
+import {Database, ref, set} from 'firebase/database';
+import {app, db} from '../../config/firebase';
+import { format, getUnixTime} from 'date-fns';
 
 const UserSettings = ({ navigation }) => {
     const [loaded] = useFonts({
@@ -27,6 +30,29 @@ const UserSettings = ({ navigation }) => {
             Alert.alert('Not able to logout');
         })
     }
+
+    const dateReset = () => {
+        const user = auth.currentUser;
+        if (user) {
+            const uid = user.uid;
+            const userRef = ref(db, `users/${uid}`);
+
+            const currentTime = new Date();
+            currentTime.setHours(currentTime.getHours() - 30);
+
+            const formattedCurrentTime = format(currentTime, 'yyyy-MM-dd HH:mm:ss');
+
+            set(ref(userRef, 'lastDate'), formattedCurrentTime)
+                .then(() => {
+                    console.log('Last date reset successfully');
+                })
+                .catch((error) => {
+                    console.error('Error resetting last date:', error);
+                });
+        } else {
+            console.error('User not authenticated');
+        }
+    };
     return (
         <View style={viewStyles.container}>
             <View style={viewStyles.topBar}>
@@ -44,6 +70,9 @@ const UserSettings = ({ navigation }) => {
             </View>
             <TouchableOpacity style={[viewStyles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]} onPress={logout}>
               <Text style={textStyles.loginButtonText}>Log Out!</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[viewStyles.loginButton, { backgroundColor: '#0d2130', height: 75, width: 200 }]} onPress={dateReset}>
+              <Text style={textStyles.loginButtonText}>Reset Date</Text>
             </TouchableOpacity>
             <View style={viewStyles.mainContent}>
 

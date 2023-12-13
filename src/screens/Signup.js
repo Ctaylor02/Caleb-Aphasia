@@ -8,8 +8,9 @@ import {app, db} from '../../config/firebase';
 import {Database, ref, set} from 'firebase/database';
 import questionData from '../../assets/myAphasiaQuestions.json'
 import bcrypt, { hash } from 'react-native-bcrypt';
+import { format, getUnixTime} from 'date-fns';
 
-const Signup = ({ navigation }) => {
+const Signup = ({ route, navigation }) => {
   const [loaded] = useFonts({
     'LeagueSpartan-Regular': require('../../assets/fonts/LeagueSpartan-Regular.ttf'),
     'LeagueSpartan-Medium': require('../../assets/fonts/LeagueSpartan-Medium.ttf'),
@@ -36,6 +37,8 @@ const Signup = ({ navigation }) => {
             return;
           }
 
+          const currentDate = format(new Date(), 'yyyy-MM-dd HH:mm:ss');
+
           const initialQuestions = {};
           Object.keys(questionData.questions).forEach((key) => {
             initialQuestions[questionData.questions[key]] = {
@@ -49,10 +52,14 @@ const Signup = ({ navigation }) => {
             fName: fName,
             lName: lName,
             questions: initialQuestions,
+            qNum: 1,
+            lastDate: currentDate,
           })
             .then(() => {
               console.log('Data Submitted');
-              navigation.navigate('main_screen');
+              console.log('Inside Signup UID: ', uid);
+              navigation.navigate('questions_screen', {userUidS: uid});
+              
             })
             .catch((error) => {
               console.log(error);
