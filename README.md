@@ -1,4 +1,4 @@
-# f23-aphasia
+# w24-aphasia
 Hello future group working on this project!
 The Google account we used has the username myaphasiateam@gmail.com. The password is Aphasia123987. You will probably want to change it afterwards.
 This Google account will get you access to Firebase and Picovoice (STT API). All API keys are already in the repo, so you will probably want to create a system to hide them and not upload them to git.
