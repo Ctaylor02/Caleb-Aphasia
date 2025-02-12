@@ -26,6 +26,7 @@ android {
             )
         }
     }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -33,6 +34,15 @@ android {
     kotlinOptions {
         jvmTarget = "11"
     }
+
+    buildFeatures {
+        compose = true // Enables Jetpack Compose
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.5.14" // Required for Compose
+    }
+
 }
 
 dependencies {
@@ -45,4 +55,14 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
+
+    // Jetpack Compose Dependencies
+    implementation(platform(libs.androidx.compose.bom)) // BOM for Compose
+    implementation(libs.androidx.activity.compose) // Compose support for activities
+    implementation(libs.androidx.ui) // Core UI components
+    implementation(libs.androidx.material3) // Material 3 components
+    implementation(libs.androidx.ui.tooling.preview) // Preview support
+    debugImplementation(libs.androidx.ui.tooling) // Debugging tools
+
+
 }
