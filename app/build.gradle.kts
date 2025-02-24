@@ -56,13 +56,16 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
 
+    debugImplementation(libs.androidx.ui.tooling) // Debugging tools
+
     // Jetpack Compose Dependencies
     implementation(platform(libs.androidx.compose.bom)) // BOM for Compose
     implementation(libs.androidx.activity.compose) // Compose support for activities
     implementation(libs.androidx.ui) // Core UI components
     implementation(libs.androidx.material3) // Material 3 components
     implementation(libs.androidx.ui.tooling.preview) // Preview support
-    debugImplementation(libs.androidx.ui.tooling) // Debugging tools
+    implementation(libs.androidx.lifecycle.viewmodel.compose) // ViewModel for Compose
 
-
+    // LiveData Dependencies
+    implementation(libs.androidx.lifecycle.runtime.ktx) // Lifecycle-aware components
 }
