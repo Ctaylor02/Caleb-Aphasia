@@ -8,6 +8,8 @@ pluginManagement {
             }
         }
         mavenCentral()
+        //maven("https://maven.picovoice.ai/")
+        maven { url = uri("https://maven.picovoice.ai/") }
         gradlePluginPortal()
     }
 }
@@ -16,6 +18,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        //maven("https://maven.picovoice.ai/")
+        maven { url = uri("https://maven.picovoice.ai/") }
     }
 }
 

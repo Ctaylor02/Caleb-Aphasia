@@ -52,6 +52,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.activity)
     implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.navigation.compose)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -63,9 +64,14 @@ dependencies {
     implementation(libs.androidx.activity.compose) // Compose support for activities
     implementation(libs.androidx.ui) // Core UI components
     implementation(libs.androidx.material3) // Material 3 components
+    implementation(libs.androidx.material.icons.extended) // Material Icons package
     implementation(libs.androidx.ui.tooling.preview) // Preview support
     implementation(libs.androidx.lifecycle.viewmodel.compose) // ViewModel for Compose
 
     // LiveData Dependencies
     implementation(libs.androidx.lifecycle.runtime.ktx) // Lifecycle-aware components
+
+    //Picovoice Cheetah Dependencies
+    implementation(libs.cheetah.android)
+
 }
