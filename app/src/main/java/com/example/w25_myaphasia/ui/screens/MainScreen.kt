@@ -12,11 +12,10 @@ import androidx.navigation.NavController
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.navigation.compose.rememberNavController
-import com.example.w25_myaphasia.speech.SpeechManager
 import com.example.w25_myaphasia.ui.theme.MyAphasiaTheme
 
 @Composable
-fun MainScreen(navController: NavController, speechManager: SpeechManager) {
+fun MainScreen(navController: NavController) {
     var isDarkMode by remember { mutableStateOf(false) } // Local theme state
 
     MyAphasiaTheme(isDarkMode = isDarkMode) {

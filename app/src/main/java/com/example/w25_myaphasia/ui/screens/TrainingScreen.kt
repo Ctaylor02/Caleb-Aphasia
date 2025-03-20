@@ -18,10 +18,9 @@ import com.example.w25_myaphasia.training.TrainingViewModel
 import com.example.w25_myaphasia.ui.theme.MyAphasiaTheme
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
-import com.example.w25_myaphasia.speech.SpeechManager
 
 @Composable
-fun TrainingScreen(navController: NavController, viewModel: TrainingViewModel = viewModel(), speechManager: SpeechManager) {
+fun TrainingScreen(navController: NavController, viewModel: TrainingViewModel = viewModel()) {
     var isDarkMode by remember { mutableStateOf(false) } // Local theme state
 
     MyAphasiaTheme(isDarkMode = isDarkMode) {
