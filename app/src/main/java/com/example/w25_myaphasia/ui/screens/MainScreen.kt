@@ -13,43 +13,49 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 import androidx.navigation.compose.rememberNavController
 import com.example.w25_myaphasia.ui.theme.MyAphasiaTheme
+import com.example.w25_myaphasia.ui.theme.ThemeViewModel
 
 @Composable
-fun MainScreen(navController: NavController) {
-    var isDarkMode by remember { mutableStateOf(false) } // Local theme state
-
-    MyAphasiaTheme(isDarkMode = isDarkMode) {
-        Box(
+fun MainScreen(navController: NavController, themeViewModel: ThemeViewModel) {
+    MyAphasiaTheme(isDarkMode = themeViewModel.isDarkMode) {
+        Surface(
             modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center
+            color = MaterialTheme.colorScheme.background
         ) {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
             ) {
-                Text(
-                    text = "Welcome to the MyAphasia App!",
-                    fontSize = 24.sp
-                )
-                Button(onClick = { navController.navigate("training") }) {
-                    Text("Training")
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Text(
+                        text = "Welcome to the MyAphasia App!",
+                        fontSize = 24.sp,
+                        color = MaterialTheme.colorScheme.onBackground
+                    )
+                    Button(onClick = { navController.navigate("training") }) {
+                        Text("Training", color = MaterialTheme.colorScheme.onBackground)
+                    }
+                    Button(onClick = { navController.navigate("speech") }) {
+                        Text("Speech-to-Text", color = MaterialTheme.colorScheme.onBackground)
+                    }
                 }
-                Button(onClick = { navController.navigate("speech") }) {
-                    Text("Speech-to-Text")
-                }
-            }
 
-            // Theme Switch Button in top right corner
-            IconButton(
-                onClick = { isDarkMode = !isDarkMode },
-                modifier = Modifier
-                    .padding(16.dp)
-                    .align(Alignment.TopEnd)
-            ) {
-                Icon(
-                    imageVector = if (isDarkMode) Icons.Default.WbSunny else Icons.Default.NightsStay,
-                    contentDescription = "Toggle Theme"
-                )
+                // Theme Switch Button
+                IconButton(
+                    onClick = { themeViewModel.toggleTheme() },
+                    modifier = Modifier
+                        .padding(16.dp)
+                        .align(Alignment.TopEnd)
+                ) {
+                    Icon(
+                        imageVector = if (themeViewModel.isDarkMode) Icons.Default.WbSunny else Icons.Default.NightsStay,
+                        contentDescription = "Toggle Theme",
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                }
             }
         }
     }
@@ -59,5 +65,6 @@ fun MainScreen(navController: NavController) {
 @Composable
 fun PreviewMainScreen() {
     val navController = rememberNavController()
-    MainScreen(navController)
+    val themeViewModel = ThemeViewModel()
+    MainScreen(navController, themeViewModel)
 }

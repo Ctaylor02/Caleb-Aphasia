@@ -14,7 +14,7 @@ import android.media.AudioRecord
 import android.media.MediaRecorder
 import androidx.core.app.ActivityCompat
 
-open class SpeechViewModel(application: Application) : AndroidViewModel(application) {
+class SpeechViewModel(application: Application? = null) : AndroidViewModel(application ?: Application()) {
 
     private val ACCESS_KEY = "LWsuMDkCFxyrcdcv7BDsi2bGZfvOdck6lzzQzJnaTfnsbxCqF0TSKA=="
     private val MODEL_PATH = "file:///android_asset/cheetah_params.pv"
@@ -29,13 +29,15 @@ open class SpeechViewModel(application: Application) : AndroidViewModel(applicat
     open val isRecordingLive: LiveData<Boolean> = _isRecordingLive
 
     init {
-        try {
-            cheetah = Cheetah.Builder()
-                .setAccessKey(ACCESS_KEY)
-                .setModelPath(MODEL_PATH)
-                .build(application.applicationContext)
-        } catch (ex: CheetahException) {
-            ex.printStackTrace()
+        application?.let {
+            try {
+                cheetah = Cheetah.Builder()
+                    .setAccessKey(ACCESS_KEY)
+                    .setModelPath(MODEL_PATH)
+                    .build(it.applicationContext)
+            } catch (ex: CheetahException) {
+                ex.printStackTrace()
+            }
         }
     }
 
