@@ -5,16 +5,26 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
 private val LightColors = lightColorScheme(
-    primary = PrimaryColor,
-    secondary = SecondaryColor,
-    background = BackgroundColor,
-    onBackground = TextColor
+    primary = LightPrimaryColor,
+    secondary = LightSecondaryColor,
+    tertiary = LightTertiaryColor,
+    background = LightBackgroundColor,
+    onBackground = LightTextColor
+)
+
+private val DarkColors = darkColorScheme(
+    primary = DarkPrimaryColor,
+    secondary = DarkSecondaryColor,
+    tertiary = DarkTertiaryColor,
+    background = DarkBackgroundColor,
+    onBackground = DarkTextColor
 )
 
 @Composable
-fun MyAphasiaTheme(content: @Composable () -> Unit) {
+fun MyAphasiaTheme(isDarkMode: Boolean, content: @Composable () -> Unit) {
+    val colorScheme = if (isDarkMode) DarkColors else LightColors
     MaterialTheme(
-        colorScheme = LightColors,
+        colorScheme = colorScheme,
         typography = Typography,
         content = content
     )
