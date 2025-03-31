@@ -278,6 +278,15 @@ section:hover {
 /* =====================================================
 	ID-BASED LAYOUT STYLES
    ===================================================== */
+   
+/* Disable pointer interaction and user selection on loading animations */
+#loading-animation img,
+#loading-animation video {
+	pointer-events: none;		/* Prevents hover, click, context menu */
+	user-select: none;			/* Disables text/image selection */
+	-webkit-user-drag: none;	/* Prevents dragging on WebKit browsers */
+	-webkit-touch-callout: none;/* Disables tap-and-hold callout on iOS */
+}
 
 /* Loader animation container
 	- Hides the element by default.

@@ -45,6 +45,10 @@ export function showLoadingIn(targetSelector) {
 		img.src = '/assets/images/loading.gif';
 		img.alt = '';
 
+		// Optionally disable interactions for the image
+		img.draggable = false;
+		img.style.pointerEvents = 'none';
+
 		container.appendChild(img);
 		container.appendChild(p);
 	} else {
@@ -54,6 +58,11 @@ export function showLoadingIn(targetSelector) {
 		video.loop = true;
 		video.autoplay = true;
 		video.muted = true;
+		video.playsInline = true; // Enables inline playback on mobile Safari
+		video.disablePictureInPicture = true; // Disable picture-in-picture
+		video.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback'); // Remove unwanted controls
+		// Ensure controls are not visible
+		video.controls = false;
 
 		const source = document.createElement('source');
 		source.src = '/assets/images/loading.webm';
