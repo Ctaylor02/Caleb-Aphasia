@@ -1,0 +1,115 @@
+============================================================
+Planning & Requirements Document for "myAphasia" Web Application
+============================================================
+
+1. Define Scope & Objectives
+----------------------------------
+
+Purpose & Goals:
+- Purpose: "myAphasia" is designed to assist patients with aphasia—a condition often resulting from strokes—by facilitating both training and conversational interactions through a user-friendly, accessible web app.
+- Goals:
+  - Enable patients to engage in conversation through a multi-phase interactive interface.
+  - Provide a training module that collects essential patient details (gender, age group, family, favorite hobby, and profession) using minimal text, abundant imagery, and audio support.
+  - Seamlessly integrate with an AI component (phi-4 SLM hosted with Ollama) to process patient information and generate tailored responses.
+  - Maintain fast prompt generation (critical requirement: under 10 seconds, currently achieving under 5 seconds).
+
+Core Features:
+- Front End:
+  - A main menu landing page that directs users to either the Training Module or Conversation Module.
+  - Mobile-first design with an emphasis on accessibility, adhering to WCAG AAA guidelines.
+- Conversation Module:
+  - Four distinct phases:
+    1. Conversation Phase: Features an "I want to say something!" button that initiates the conversation.
+    2. Category Phase: Presents options for conversation topics.
+    3. Subcategory Phase: Provides more detailed selections based on the chosen category.
+    4. Final Prompt Phase: Collects the final user input before sending it to the AI.
+  - A persistent back button on the top left of each view to allow easy navigation.
+- Training Module:
+  - Uses simple language, images, and audio to capture critical patient details.
+  - Condenses patient data into an AI-friendly profile to append to subsequent prompts.
+  - Includes:
+    - Name
+    - Gender
+    - Age group
+    - Family (parent(s), spouse, kid(s), pet(s))
+    - Favorite hobby
+    - Profession
+	
+- Database & Real-Time Processing:
+  - Utilize SQL for data storage to manage patient profiles, conversation history, and training responses.
+  - Ensure the system can process data and generate prompts in real time (under 10 seconds).
+
+------------------------------------------------------------
+2. Gather User Requirements
+------------------------------------------------------------
+
+Target Audience & Stakeholders:
+- Primary Users: Patients with aphasia who require simplified, accessible interfaces due to cognitive or physical challenges.
+- Stakeholders: The end users (patients) and potentially healthcare providers who might be interested in the application's effectiveness. No direct administrative or data management roles for individual users are needed.
+
+User Experience & Accessibility:
+- Accessibility Guidelines:
+  - Meet WCAG AAA standards.
+  - Incorporate supportive imagery and audio to reinforce textual content, reducing reliance on complex language.
+- Mobile-First Approach:
+  - Optimize the design for mobile devices, ensuring easy navigation and readability.
+- Intuitive Navigation:
+  - Use clearly labeled buttons (e.g., back button, "I want to say something!") and progressive view transitions that minimize cognitive load.
+
+User Stories & Use Cases:
+- Conversation Module:
+  - "As a patient, I want to use a simple and clear interface so that I can navigate between conversation phases (conversation, category, subcategory, and final prompt) without confusion."
+  - "As a patient, I need a back button at all times, so I can easily reverse my steps if I make a mistake."
+- Training Module:
+  - "As a patient, I need an interface that uses images, icons, and audio to help me provide essential information about myself without overwhelming text."
+- Performance:
+  - "As a user, I expect the prompt generation to occur in under 10 seconds, ensuring that my conversation flow is maintained in real time."
+
+------------------------------------------------------------
+3. Choose Your Technology Stack & Architecture
+------------------------------------------------------------
+
+Front End:
+- Technologies: HTML, CSS, and JavaScript.
+- Design Focus:
+  - Modular design to separate the main menu, conversation module views, and training module.
+  - Mobile-responsive and accessible, with clear visual aids and audio support.
+
+Back End:
+- Technologies: SQL database for data storage; backend code to handle API calls, user input processing, and integration with the AI component.
+- Performance & Scalability:
+  - Optimize for real-time processing (prompt generation under 10 seconds) with scalable architecture to support thousands of users.
+  - Code structure should be easily extendable for future developers, following best practices in modularity and code organization.
+
+AI Integration:
+- Component: phi-4 SLM hosted with Ollama.
+- Integration Approach:
+  - Use well-crafted prompts to generate required data.
+  - Define clear API contracts (input/output formats) and robust error handling to ensure smooth interaction.
+
+System Architecture:
+- Create a high-level diagram mapping the interactions:
+  - User Interface (HTML/CSS/JS): Provides the interactive front end.
+  - Backend Server: Manages API endpoints, processes input, handles business logic, and interfaces with both the SQL database and the AI component.
+  - SQL Database: Stores user profiles, training data, and conversation history.
+  - AI Module (phi-4 SLM): Processes prompts and returns responses to be integrated into the conversation.
+
+------------------------------------------------------------
+4. Documentation & Project Management
+------------------------------------------------------------
+
+Requirements Documentation:
+- Compile a detailed project charter or requirements document that includes all the points above. This document serves as the blueprint for your application.
+
+Project Roadmap:
+- Define a timeline with key milestones:
+  - Initial project setup and architecture design.
+  - Development of front end components (main menu, conversation views, training module).
+  - AI module integration and performance testing.
+  - Accessibility testing (ensuring WCAG AAA compliance).
+  - Integration with the back end and SQL database.
+  - Final testing, deployment, and post-launch monitoring.
+
+Collaboration & Version Control:
+- Use Git for version control to track code changes and facilitate collaboration.
+- Consider project management tools like Trello, Jira, or Asana to manage tasks and monitor progress.

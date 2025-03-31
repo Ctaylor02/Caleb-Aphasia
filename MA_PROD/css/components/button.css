@@ -1,0 +1,354 @@
+/*
+Full file path: css/components/button.css
+Description: Contains styling for buttons and button containers, including base button styles and class-based overrides.
+Author: Samuel Petrarca
+Date: 03/31/2025
+*/
+
+/* =====================================================
+	BASE ELEMENT SELECTORS
+   ===================================================== */
+
+/* Button typography settings (split from shared typography)
+	- Applies the Roboto font and a base font size to buttons.
+	Returns: Ensures button text is consistent with overall typography.
+*/
+button {
+	font-family: 'Roboto', sans-serif;
+	font-size: 1rem;
+}
+
+/* Unified Button Styles
+	- width: 100% makes the button fill its container.
+	- padding: 12px provides inner spacing.
+	- margin-top: 20px adds spacing above the button.
+	- background-color: applies the primary color.
+	- color: sets the text color to the muted text color.
+	- border: none removes the default border.
+	- border-radius: 6px rounds the corners.
+	- cursor: pointer indicates the element is clickable.
+	- transition: smooth changes for background, shadow, and movement.
+	- font-size: 1.25rem for prominent button text.
+	- font-weight: 600 emphasizes the text.
+	- display: inline-flex enables flex layout for alignment.
+	- align-items/justify-content center the button content.
+	- white-space: nowrap prevents text wrapping.
+	Returns: Creates an interactive, visually appealing button.
+*/
+button {
+	width: 100%;
+	padding: 12px;
+	margin-top: 20px;
+	background-color: var(--primary-color);
+	color: var(--muted-text-color);
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+	transition: background-color 0.3s, box-shadow 0.2s, transform 0.2s;
+	font-size: 1.25rem;
+	font-weight: 600;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	white-space: nowrap;
+}
+
+/* Button hover state
+	- background-color changes to the hover color.
+	- box-shadow adds a subtle shadow effect.
+	- transform moves the button slightly upward.
+	Returns: Provides visual feedback when the button is hovered.
+*/
+button:hover {
+	background-color: var(--hover-color);
+	box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+	transform: translateY(-5%);
+}
+
+/* Disabled button styling
+	- background-color changes to the disabled background.
+	- color updates to the disabled text color.
+	- cursor: not-allowed indicates the button isn’t interactive.
+	- opacity: 0.7 dims the button.
+	Returns: Clearly signals that the button is disabled.
+*/
+button:disabled {
+	background-color: var(--disabled-bg-color);
+	color: var(--disabled-text-color);
+	cursor: not-allowed;
+	opacity: 0.7;
+}
+
+/* Responsive adjustments for buttons on small screens
+	- Reduces the font size for better fit.
+	Returns: Ensures buttons look good on mobile devices.
+*/
+@media (max-width: 600px) {
+	button {
+		font-size: 0.9rem;
+	}
+}
+
+/* =====================================================
+	CLASS-BASED BUTTON OVERRIDES AND VARIANTS
+   ===================================================== */
+
+/* Selected button style
+	- background-color changes to the accent color.
+	- border-color updates to the primary color.
+	Returns: Visually distinguishes selected buttons.
+*/
+button.selected {
+	background-color: var(--accent-color);
+	border-color: var(--primary-color);
+}
+
+/* Category button override
+	- Adjusts padding for a compact look.
+	- Uses surface color for background.
+	- Adds a border using the border color.
+	Returns: Creates a distinct style for category buttons.
+*/
+.category-button {
+	padding: 10px 15px;
+	background-color: var(--surface-color);
+	border: 1px solid var(--border-color);
+}
+
+/* Form button override
+	- Provides adjusted padding.
+	- Sets background to surface color.
+	- Adds a border and spacing via margin.
+	- Uses flex properties to control sizing.
+	Returns: Optimizes the appearance of form buttons.
+*/
+.form-button {
+	padding: 8px 10px;
+	background-color: var(--surface-color);
+	border: 1px solid var(--border-color);
+	flex: 0 0 auto;
+	width: auto;
+	max-width: 100%;
+	margin: 4px;
+}
+
+/* Menu button override
+	- Sets padding.
+	- Changes text color to the surface color.
+	- Applies a border.
+	Returns: Differentiates menu buttons with a lighter style.
+*/
+.menu-button {
+	padding: 10px 15px;
+	color: var(--surface-color);
+	border: 1px solid var(--border-color);
+}
+
+/* Negative menu button override
+	- Sets padding.
+	- Uses the secondary color for the background.
+	- Sets text color to surface color.
+	- Applies a border.
+	Returns: Highlights negative actions in menus.
+*/
+.menu-button-negative {
+	padding: 10px 15px;
+	background-color: var(--secondary-color);
+	color: var(--surface-color);
+	border: 1px solid var(--border-color);
+}
+
+/* Hover states for category and form buttons
+	- background-color changes to hover color.
+	- text color updates to muted text color.
+	- Applies a slight upward transform.
+	Returns: Enhances interactivity for these buttons.
+*/
+.category-button:hover,
+.form-button:hover {
+	background-color: var(--hover-color);
+	color: var(--muted-text-color);
+	transform: translateY(-2px);
+}
+
+/* Hover states for menu buttons
+	- background-color changes to hover color.
+	- text color changes to surface color.
+	- Moves the button upward slightly.
+	Returns: Provides interactive feedback for menu buttons.
+*/
+.menu-button:hover,
+.menu-button-negative:hover {
+	background-color: var(--hover-color);
+	color: var(--surface-color);
+	transform: translateY(-2px);
+}
+
+/* Play button style
+	- Fixed width and height create a square.
+	- Border-radius: 50% makes it circular.
+	- Uses inline-flex to center content.
+	- Removes border and padding.
+	- White text with a set font size.
+	- Background uses the primary color.
+	Returns: Creates a circular play button.
+*/
+.play-button {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	cursor: pointer;
+	flex-shrink: 0;
+	padding: 0;
+	color: #FFFFFF;
+	font-size: 16px;
+	background-color: var(--primary-color);
+}
+
+/* Hover state for play button
+	- Changes background to the hover color.
+	Returns: Indicates interactivity for the play button.
+*/
+.play-button:hover {
+	background-color: var(--hover-color);
+}
+
+/* Back button style
+	- Absolutely positioned at the top left.
+	- Uses transform to vertically center.
+	- Fixed dimensions with a circular shape.
+	- Applies the secondary color as background.
+	- Centers content with flex.
+	Returns: Creates a compact, circular back button.
+*/
+.back-button {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 20px;
+	height: 20px;
+	background-color: var(--secondary-color);
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: none;
+	cursor: pointer;
+	color: #FFFFFF;
+	font-size: 16px;
+}
+
+/* Hover state for back button
+	- Changes background to the hover color.
+	Returns: Provides interactive feedback.
+*/
+.back-button:hover {
+	background-color: var(--hover-color);
+	transform: scale(1.05) !important;
+}
+
+
+/* Small counter button style
+	- Removes padding.
+	- Sets explicit height and width.
+	- Uses a smaller font size.
+	- Applies primary color for background and surface color for text.
+	- Removes border and rounds the corners.
+	- Uses flex to center content.
+	- Adds transition for smooth effects.
+	Returns: Provides a compact, interactive counter button.
+*/
+.small-counter-button {
+	padding: 0;
+	height: 19px;
+	width: 30px;
+	font-size: 0.8rem;
+	background-color: var(--primary-color);
+	color: var(--surface-color);
+	border: none;
+	border-radius: 4px;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	transition: background-color 0.2s, transform 0.1s;
+	box-sizing: border-box;
+}
+
+/* Hover state for small counter button
+	- Background changes to the hover color.
+	- Slight upward movement.
+	Returns: Enhances the button’s interactivity.
+*/
+.small-counter-button:hover {
+	background-color: var(--hover-color);
+	transform: translateY(-1px);
+}
+
+/* Button container for play controls
+	- Uses flex layout with centered alignment.
+	- gap: 10px spaces out the children.
+	- margin-bottom: 8px adds spacing below.
+	Returns: Aligns and spaces play button groups.
+*/
+.play-container {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 8px;
+}
+
+/* Regenerate button style
+	- Padding creates a comfortable clickable area.
+	- Uses secondary color for background.
+	- White text for contrast.
+	- Removes border and rounds corners.
+	- Sets a larger font size and weight.
+	- Centers content with inline-flex.
+	- Applies transition effects and top margin.
+	Returns: Creates a distinct regenerate action button.
+*/
+.regenerate-button {
+	padding: 12px 18px;
+	background-color: var(--secondary-color);
+	color: #FFFFFF;
+	border: none;
+	border-radius: 6px;
+	font-size: 1.25rem;
+	font-weight: 600;
+	cursor: pointer;
+	white-space: nowrap;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	transition: background-color 0.3s, transform 0.2s;
+	margin-top: 10px;
+}
+
+/* Hover state for regenerate button
+	- Changes background to hover color.
+	- Moves the button upward slightly.
+	Returns: Provides interactive hover feedback.
+*/
+.regenerate-button:hover {
+	background-color: var(--hover-color);
+	transform: translateY(-2px);
+}
+
+/* =====================================================
+	ID-BASED BUTTON OVERRIDES
+   ===================================================== */
+
+/* ID-based override for buttons inside the final prompts container on hover
+	- Applies the hover background color and upward transform.
+	Returns: Ensures consistent hover feedback for buttons in #final-prompts.
+*/
+#final-prompts button:hover {
+	background-color: var(--hover-color);
+	transform: translateY(-2px);
+}

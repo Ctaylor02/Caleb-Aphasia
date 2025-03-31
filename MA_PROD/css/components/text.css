@@ -1,0 +1,294 @@
+/*
+Full file path: css/components/text.css
+Description: Contains styling for text elements such as inputs, textareas, headings, paragraphs, links, and font declarations.
+Author: Samuel Petrarca
+Date: 03/31/2025
+*/
+
+/* =====================================================
+	BASE ELEMENT SELECTORS
+   ===================================================== */
+
+/* Font-face declaration for Roboto Regular
+	- font-family: 'Roboto' defines the font family.
+	- src: URL points to the font file.
+	- font-weight: 400 for normal weight.
+	- font-style: normal for standard style.
+	Returns: Loads the regular weight of Roboto for text rendering.
+*/
+@font-face {
+	font-family: 'Roboto';
+	src: url('../../assets/fonts/Roboto-Regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+}
+
+/* Font-face declaration for Roboto Bold
+	- Loads the bold variant for emphasis.
+	Returns: Provides a bolder text weight when needed.
+*/
+@font-face {
+	font-family: 'Roboto';
+	src: url('../../assets/fonts/Roboto-Bold.woff2') format('woff2');
+	font-weight: 700;
+	font-style: normal;
+}
+
+/* Font-face declaration for Roboto Italic
+	- Loads the italic variant for emphasis.
+	Returns: Provides an italicized text style.
+*/
+@font-face {
+	font-family: 'Roboto';
+	src: url('../../assets/fonts/Roboto-Italic.woff2') format('woff2');
+	font-weight: 400;
+	font-style: italic;
+}
+
+/* Shared typography for body, textarea, and label elements
+	- font-family: 'Roboto', sans-serif ensures consistent text font.
+	- font-size: 1rem sets the base font size.
+	Returns: Ensures these text elements use the Roboto font and standard size.
+*/
+body, textarea, label {
+	font-family: 'Roboto', sans-serif;
+	font-size: 1rem;
+}
+
+/* Link styling for <a> elements
+	- color: sets links to the primary color.
+	- transition: creates a smooth color change on hover.
+	Returns: Provides interactive, visually distinct links.
+*/
+a {
+	color: var(--primary-color);
+	transition: color 0.2s;
+}
+
+/* Hover state for links
+	- color: changes to the hover color when the pointer is over the link.
+	Returns: Offers visual feedback on hover.
+*/
+a:hover {
+	color: var(--hover-color);
+}
+
+/* Focus-visible state for interactive elements
+	- outline: 2px solid primary color highlights the element.
+	- outline-offset: 3px adds space between element and outline.
+	Returns: Improves accessibility by visually indicating focus.
+*/
+:focus-visible {
+	outline: 2px solid var(--primary-color);
+	outline-offset: 3px;
+}
+
+/* Heading 1 styling
+	- text-align: center centers the heading.
+	- margin: 20px vertical spacing.
+	- font-size: 2rem makes it prominent.
+	- color: uses the primary color for emphasis.
+	Returns: Creates a prominent, centered main heading.
+*/
+h1 {
+	text-align: center;
+	margin: 20px 0;
+	font-size: 2rem;
+	color: var(--primary-color);
+}
+
+/* Heading 2 styling
+	- Centers the heading.
+	- font-size: 1.25rem sets a secondary size.
+	- margin-bottom: 15px adds spacing.
+	- color: applies a muted text color.
+	Returns: Formats subheadings clearly.
+*/
+h2 {
+	text-align: center;
+	color: var(--muted-text-color);
+	font-size: 1.25rem;
+	margin-bottom: 15px;
+}
+
+/* First label block styling
+	- display: block makes the label occupy full width.
+	- font-weight: 600 emphasizes the label.
+	- color: applies a muted text color.
+	- margin-bottom: 5px provides spacing below.
+	Returns: Ensures labels above form inputs are clear.
+*/
+label {
+	display: block;
+	font-weight: 600;
+	color: var(--muted-text-color);
+	margin-bottom: 5px;
+}
+
+/* Paragraph styling
+	- margin: 0 removes default paragraph spacing.
+	- font-size: 1rem maintains consistency.
+	Returns: Standardizes paragraph appearance.
+*/
+p {
+	margin: 0;
+	font-size: 1rem;
+}
+
+/* Second label block styling (override for inline display)
+	- display: inline-flex allows for inline layout with flex.
+	- align-items: center vertically centers the content.
+	- font-size: 1rem sets the standard text size.
+	- cursor: pointer indicates clickability.
+	- margin: 10px adds spacing.
+	- user-select: none prevents text selection.
+	Returns: Formats labels for inline forms.
+*/
+label {
+	display: inline-flex;
+	align-items: center;
+	font-size: 1rem;
+	cursor: pointer;
+	margin: 10px;
+	user-select: none;
+}
+
+/* Textarea base styling
+	- width: 100% makes the textarea fill its container.
+	- padding: 12px creates inner spacing.
+	- border: 1px solid applies a consistent border.
+	- border-radius: 6px rounds the corners.
+	- transition: smooth border color change.
+	Returns: Provides a clean, styled textarea.
+*/
+textarea {
+	width: 100%;
+	padding: 12px;
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+	transition: border-color 0.3s;
+}
+
+/* Textarea focus state styling
+	- border-color changes to primary color when focused.
+	- outline: none removes the default focus outline.
+	Returns: Highlights the active textarea.
+*/
+textarea:focus {
+	border-color: var(--primary-color);
+	outline: none;
+}
+
+/* Checkbox input styling
+	- width/height: 20px set the size.
+	- cursor: pointer indicates interactivity.
+	- accent-color: applies the primary color.
+	- vertical-align: middle aligns with surrounding text.
+	- margin-right: 8px adds spacing.
+	Returns: Ensures checkboxes are properly sized and visible.
+*/
+input[type="checkbox"] {
+	width: 20px;
+	height: 20px;
+	cursor: pointer;
+	accent-color: var(--primary-color);
+	vertical-align: middle;
+	margin-right: 8px;
+}
+
+/* Text and number inputs, and select element styling
+	- width: 100% ensures full width.
+	- padding: 10px creates inner spacing.
+	- border: 1px solid applies a consistent border.
+	- border-radius: 6px rounds the edges.
+	- background-color: uses the surface color.
+	- color: applies the muted text color.
+	- font-size: 1rem sets standard size.
+	- margin: 8px 0 provides vertical spacing.
+	- transition: smooth border color change.
+	Returns: Standardizes the appearance of form controls.
+*/
+input[type="number"],
+input[type="text"],
+select {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+	background-color: var(--surface-color);
+	color: var(--muted-text-color);
+	font-size: 1rem;
+	margin: 8px 0;
+	transition: border-color 0.3s;
+}
+
+/* Focus state for inputs and select
+	- border-color changes to primary color on focus.
+	- outline: none removes default focus styling.
+	Returns: Improves focus visibility.
+*/
+input[type="number"]:focus,
+input[type="text"]:focus,
+select:focus {
+	border-color: var(--primary-color);
+	outline: none;
+}
+
+/* Select element additional styling
+	- cursor: pointer signals interactivity.
+	- appearance: none removes native styling.
+	- background-image: creates custom dropdown arrows.
+	- background-position/size adjust the arrow appearance.
+	- background-repeat: no-repeat prevents tiling.
+	Returns: Customizes the dropdown look.
+*/
+select {
+	cursor: pointer;
+	appearance: none;
+	background-image: linear-gradient(45deg, transparent 50%, var(--primary-color) 50%),
+		linear-gradient(135deg, var(--primary-color) 50%, transparent 50%);
+	background-position: calc(100% - 20px) calc(1em + 2px),
+		calc(100% - 15px) calc(1em + 2px);
+	background-size: 5px 5px, 5px 5px;
+	background-repeat: no-repeat;
+}
+
+/* Responsive adjustments for text elements on small screens
+	- Reduces font sizes for headings and textareas.
+	Returns: Optimizes text for mobile viewing.
+*/
+@media (max-width: 600px) {
+	h1 {
+		font-size: 1.5rem;
+	}
+	
+	textarea {
+		font-size: 0.9rem;
+	}
+}
+
+/* =====================================================
+	CLASS-BASED STYLES
+   ===================================================== */
+
+/* Styling for number inputs with .number-styled class
+	- Applies a fixed, smaller width only when the number input is readonly.
+	- Prevents the default full-width behavior for non-editable counters.
+	Returns: Keeps readonly number inputs compact in visual layout.
+*/
+input[type="number"].number-styled[readonly] {
+	width: 50px !important;
+	height: 40px;
+	line-height: 40px;
+	text-align: center !important;
+	font-size: 1.25rem;
+	font-weight: bold;
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+	background-color: var(--surface-color);
+	color: var(--muted-text-color);
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+	pointer-events: none;
+}

@@ -1,0 +1,76 @@
+<!--
+	File: pages/home.html
+	Description: Home page for the app, displaying the main menu, logo, account icon, and loading template. 
+	             Connects to the main JavaScript entry point and defers module visibility to JS logic.
+	Author: Samuel Petrarca
+	Date: 03/31/2025
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>myAphasia - Home</title>
+
+	<!-- External font & icon library -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+	<!-- App stylesheet and local assets -->
+	<link rel="stylesheet" href="../css/style.css">
+	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+	<link rel="manifest" href="../lib/manifest.json">
+</head>
+
+<body>
+	<!-- Header includes logo and account icon -->
+	<header>
+		<a href="/pages/home.html">
+			<!-- Logo switches between light/dark mode -->
+			<picture>
+				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
+				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
+				<img src="../assets/images/logo-light.png" alt="myAphasia Logo" class="logo">
+			</picture>
+		</a>
+
+		<!-- Account icon linking to profile/account page -->
+		<a href="/pages/account.html" class="account-icon">
+			<i class="fas fa-user-circle"></i>
+		</a>
+	</header>
+
+	<!-- Main Menu buttons: training, listening, prompting -->
+	<section id="main-menu-section" style="display: none;">
+		<h1 id="main-menu-heading">Main Menu</h1>
+		<h2 id="main-menu-error"></h2>
+
+		<button id="training-module-button" class="menu-button" aria-label="User Profile Setup">
+			<i class="fas fa-clipboard-list icon-left"></i> User Profile Setup
+		</button>
+
+		<button id="listening-module-button" class="menu-button" aria-label="Begin Conversation">
+			<i class="fas fa-microphone-lines icon-left"></i> Begin Conversation
+		</button>
+
+		<button id="prompting-module-button" class="menu-button" aria-label="Go To Prompting Module">
+			<i class="fas fa-comment-dots icon-left"></i> Go To Prompting Module
+		</button>
+	</section>
+
+	<!-- Area where the loading animation gets injected -->
+	<div id="loading-section"></div>
+
+	<!-- Template for loading animation (set dynamically via JavaScript) -->
+	<template id="loading-template">
+		<video id="loading-animation" autoplay loop muted playsinline>
+			<!-- Sources will be set dynamically via JS -->
+			Your browser does not support the video tag.
+		</video>
+	</template>
+
+	<!-- Main JavaScript entry point (ES Module) -->
+	<script type="module" src="../js/index.js"></script>
+</body>
+</html>

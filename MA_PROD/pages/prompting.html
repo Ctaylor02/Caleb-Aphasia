@@ -1,0 +1,105 @@
+<!--
+	File: pages/prompting.html
+	Description: Prompting page where the user enters details (training data and conversation), 
+	             selects categories and subcategories, and receives sentence prompts.
+	Author: Samuel Petrarca
+	Date: 03/31/2025
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>myAphasia - Prompting</title>
+
+	<!-- External icon library (Font Awesome) -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+	<!-- App stylesheet and meta assets -->
+	<link rel="stylesheet" href="../css/style.css">
+	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+	<link rel="manifest" href="../lib/manifest.json">
+</head>
+
+<body>
+	<!-- Header with logo and account access -->
+	<header>
+		<a href="/pages/home.html">
+			<!-- Responsive logo switching based on color scheme -->
+			<picture>
+				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
+				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
+				<img src="../assets/images/logo-light.png" alt="myAphasia Logo" class="logo">
+			</picture>
+		</a>
+
+		<!-- Link to user account -->
+		<a href="/pages/account.html" class="account-icon">
+			<i class="fas fa-user-circle"></i>
+		</a>
+	</header>
+
+	<!-- Prompting Start Section (phase control + form inputs) -->
+	<section id="prompting-start-section">
+		<h1>Enter Details</h1>
+
+		<!-- Prompting start phase trigger -->
+		<div id="prompting-start-phase">
+			<!-- Initially hidden and toggled via JavaScript -->
+			<button id="prompting-start-button" class="menu-button" style="display: none;">
+				<i class="fas fa-plus icon-left" style="margin-right: 6px;"></i>Start Prompting Phase
+			</button>
+		</div>
+
+		<!-- Text input area for training and conversation data -->
+		<div id="details-phase" style="display: none;">
+			<label for="training-input">Training Data:</label>
+			<textarea id="training-input" placeholder="Enter training data..." rows="3"></textarea>
+
+			<label for="conversation-input">Conversation So Far:</label>
+			<textarea id="conversation-input" placeholder="Enter conversation so far..." rows="6"></textarea>
+
+			<button id="prompting-submit-button" class="menu-button">
+				<i class="fas fa-comment-dots icon-left" style="margin-right: 6px;"></i>I want to say something!
+			</button>
+		</div>
+	</section>
+
+	<!-- Categories Section (populated after submitting) -->
+	<section id="category-section" style="display: none;">
+		<div id="category-heading">
+			<h1>Categories</h1>
+		</div>
+		<div id="categories"></div>
+	</section>
+
+	<!-- Subcategories Section (shown after category selection) -->
+	<section id="subcategory-section" style="display: none;">
+		<div id="subcategory-heading">
+			<h1 id="subcategory-title">Subcategories</h1>
+		</div>
+		<div id="subcategories"></div>
+	</section>
+
+	<!-- Final Prompts Section (displays generated prompts) -->
+	<section id="final-prompts-section" style="display: none;">
+		<div id="final-prompts-heading">
+			<h1 id="final-prompts-title">Prompts</h1>
+		</div>
+		<div id="final-prompts"></div>
+	</section>
+
+	<!-- Loading animation injected here via JS -->
+	<template id="loading-template">
+		<video id="loading-animation" autoplay loop muted playsinline>
+			<!-- Video source set dynamically -->
+			Your browser does not support the video tag.
+		</video>
+	</template>
+
+	<!-- Main JavaScript entry point -->
+	<script type="module" src="../js/index.js"></script>
+</body>
+</html>

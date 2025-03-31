@@ -1,0 +1,52 @@
+<!--
+	File: pages/listening.html
+	Description: Listening page for the app. Captures speech-to-text input from the user and displays transcribed speech. 
+	             Connects to the listening module through JavaScript and serves as an entry point to the prompting module.
+	Author: Samuel Petrarca
+	Date: 03/31/2025
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>myAphasia - Listening</title>
+
+	<!-- External icon library (Font Awesome) -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+	<!-- Main stylesheet and meta assets -->
+	<link rel="stylesheet" href="../css/style.css">
+	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+	<link rel="manifest" href="../lib/manifest.json">
+</head>
+
+<body>
+	<!-- Header with app logo and account icon -->
+	<header>
+		<a href="/pages/home.html">
+			<!-- Responsive logo based on color scheme -->
+			<picture>
+				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
+				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
+				<img src="../assets/images/logo-light.png" alt="myAphasia Logo" class="logo">
+			</picture>
+		</a>
+
+		<!-- Account icon linking to user profile -->
+		<a href="/pages/account.html" class="account-icon">
+			<i class="fas fa-user-circle"></i>
+		</a>
+	</header>
+
+	<!-- Primary container for listening UI (microphone, output, etc.) -->
+	<section id="listening-section">
+		<h1>Listening Module</h1>
+	</section>
+
+	<!-- Main JavaScript module entry point -->
+	<script type="module" src="../js/index.js"></script>
+</body>
+</html>

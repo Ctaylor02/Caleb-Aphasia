@@ -1,0 +1,21 @@
+/*
+Full file path: css/style.css
+Description: Imports text.css, button.css, and layout.css for overall styling.
+Author: Samuel Petrarca
+Date: 03/31/2025
+*/
+
+/* Import color.css for color variables */
+@import url('./components/color.css');
+
+/* Import layout.css for layout styling */
+@import url('./components/layout.css');
+
+/* Import text.css for styling text elements */
+@import url('./components/text.css');
+
+/* Import button.css for styling buttons and button containers */
+@import url('./components/button.css');
+
+/* Import animation.css for animated elements */
+@import url('./components/animation.css');

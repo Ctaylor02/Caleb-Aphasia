@@ -1,0 +1,17 @@
+Accounts: 
+	-add accounts for fictional characters that will populate training data with their profiles. 
+	-Make it look like a login screen
+	-after you type their "login", populate the training data and say login successful and reload homepage
+
+Training: 
+	-Instead of the current flow, make a menu that allows you to select which thing you want to make changes to. So there should be a button for name, gender, family, etc. 
+	-have all of the views have a submit button and simply highlight selections until submit is pressed.
+	-have all of this pre-populate with the current data
+	-profession & hobby 
+		-have these start with 4 categories, to 4 subcategories, etc. etc. until the hobby is found (e.g. hobby starts with (is your hobby primarily indoors, outdoors, or both?))
+	
+Listening:
+	-create a new form called Listening.
+	-This form will feed the prompts form with conversation data
+	-Add a microphone button to speech to text current conversation
+	-Add a "I want to say something!" button that will send the conversation data to the Prompts form.

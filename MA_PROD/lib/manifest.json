@@ -1,0 +1,25 @@
+{
+  "name": "myAphasia",
+  "short_name": "myAphasia",
+  "start_url": "../pages/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "../assets/images/icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "../assets/images/icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    },
+    {
+      "src": "../assets/images/apple-touch-icon.png",
+      "type": "image/png",
+      "sizes": "128x128"
+    }
+  ]
+}

@@ -1,0 +1,324 @@
+/*
+Full file path: css/components/layout.css
+Description: Contains styling for layout elements such as header, footer, sections, containers, and global resets.
+Author: Samuel Petrarca
+Date: 03/31/2025
+*/
+
+/* =====================================================
+	BASE ELEMENT SELECTORS
+   ===================================================== */
+
+/* Global box-sizing reset and HTML settings
+	- Sets box-sizing to border-box for all elements.
+	- Defines the base font size and smooth scrolling.
+	Returns: Ensures predictable element sizing and smooth page navigation.
+*/
+html {
+	box-sizing: border-box;
+	font-size: 16px;
+	scroll-behavior: smooth;
+}
+
+/* Universal selector to inherit box-sizing
+	- Applies the box-sizing rule to all elements and their pseudo-elements.
+	Returns: Maintains consistent sizing across all elements.
+*/
+*, *::before, *::after {
+	box-sizing: inherit;
+}
+
+/* Body element styling
+	- padding-top: 10vh adds vertical spacing from the top.
+	- margin: 0 resets default margins.
+	- background-color: uses the defined background variable.
+	- color: applies the muted text color.
+	- line-height: 1.6 improves readability.
+	Returns: Establishes overall page layout and text appearance.
+*/
+body {
+	padding: 10vh 2.5vw 0 2.5vw;
+	margin: 0;
+	background-color: var(--background-color);
+	color: var(--muted-text-color);
+	line-height: 1.6;
+}
+
+/* Header styling
+	- Fixed positioning at the top.
+	- Full width with a height of 10vh.
+	- Horizontal padding for spacing.
+	- Background set to the surface color.
+	- Uses flex layout for centering child elements.
+	- z-index ensures the header remains on top.
+	- Box-shadow adds subtle depth.
+	Returns: Creates a persistent, styled header.
+*/
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 10vh;
+	padding: 0 2%;
+	background-color: var(--surface-color);
+	display: flex;
+	align-items: center;
+	z-index: 1000;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Header child elements styling
+	- Ensures links and images inside the header fill its height and are centered.
+	Returns: Maintains proper alignment of header content.
+*/
+header a,
+header picture {
+	height: 100%;
+	display: flex;
+	align-items: center;
+}
+
+/* Footer styling
+	- Centers text and adds padding.
+	- Sets the background using the surface color.
+	- Adds a top border for separation.
+	- Applies muted text color.
+	Returns: Visually defines the footer area.
+*/
+footer {
+	text-align: center;
+	padding: 15px;
+	background-color: var(--surface-color);
+	border-top: 1px solid var(--border-color);
+	color: var(--muted-text-color);
+}
+
+/* Section hover effect for <section> elements
+	- Enhances the box-shadow on hover.
+	Returns: Provides interactive visual feedback for sections.
+*/
+section:hover {
+	box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* Responsive adjustments for <section> elements on small screens
+	- Reduces padding and margin for better mobile layout.
+	Returns: Optimizes section spacing on smaller devices.
+*/
+@media (max-width: 600px) {
+	section {
+		padding: 15px;
+		margin: 15px;
+	}
+}
+
+/* =====================================================
+	CLASS-BASED LAYOUT STYLES
+   ===================================================== */
+
+/* Logo styling within the header
+	- Sets the logo height to 80% of the header.
+	- Ensures the logo does not overflow with max-height: 100%.
+	- Width set to auto maintains aspect ratio.
+	- Transition creates a smooth scaling effect on hover.
+	Returns: Ensures the logo fits nicely and animates on hover.
+*/
+.logo {
+	height: 80%;
+	max-height: 100%;
+	width: auto;
+	margin: 0;
+	transition: transform 0.3s;
+}
+
+/* Hover state for logo
+	- Scales the logo up slightly.
+	Returns: Provides an interactive effect on hover.
+*/
+.logo:hover {
+	transform: scale(1.05);
+}
+
+/* Account icon styling in the header
+	- margin-left: auto pushes the icon to the right.
+	- Sets a larger font size for visibility.
+	- Applies muted text color and removes text decoration.
+	- Uses flex to center the icon.
+	Returns: Properly positions and styles the account icon.
+*/
+.account-icon {
+	margin-left: auto;
+	font-size: 1.8rem;
+	color: var(--muted-text-color);
+	text-decoration: none;
+	display: flex;
+	align-items: center;
+	height: 100%;
+	padding: 0 0.5rem;
+}
+
+/* Hover state for account icon
+	- Changes color to the hover color.
+	- Applies a slight scaling effect.
+	Returns: Enhances interactivity for the account icon.
+*/
+.account-icon:hover {
+	color: var(--hover-color);
+	transform: scale(1.05);
+}
+
+/* Styled section container using the .section class
+	- Centers the container with auto margins.
+	- Adds internal padding and a maximum width.
+	- Uses the surface color for background.
+	- Rounds the corners and applies a subtle shadow.
+	- Adds a border and smooth transition for the shadow.
+	Returns: Creates a distinct content container.
+*/
+.section {
+	margin: 30px auto;
+	padding: 25px;
+	max-width: 700px;
+	background: var(--surface-color);
+	border-radius: 12px;
+	box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+	border: 1px solid var(--border-color);
+	transition: box-shadow 0.3s;
+}
+
+/* Utility class for left margin on icons
+	- Adds a small right margin to separate an icon from text.
+	Returns: Provides spacing for inline icons.
+*/
+.icon-left {
+	margin-right: 0.5em;
+}
+
+/* Heading wrapper for centered headings
+	- Positions relatively and uses flex layout.
+	- Centers its children and adds a gap between them.
+	Returns: Aligns heading elements uniformly.
+*/
+.heading-wrapper {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	width: 100%;
+}
+
+/* Training section container styling
+	- Adds margin and padding at the bottom.
+	- Applies a bottom border to separate subsections.
+	Returns: Visually separates training content.
+*/
+.family-subsection {
+	margin-bottom: 20px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--border-color);
+}
+
+/* Styling for headings within training sections
+	- Uses flex layout for alignment.
+	- Adds a gap and bottom margin.
+	Returns: Clearly formats training subsection headings.
+*/
+.family-subsection h3 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+/* Removes bottom border from the last training subsection
+	Returns: Prevents an extra border for the final section.
+*/
+.family-subsection:last-child {
+	border-bottom: none;
+}
+
+/* Utility class to hide elements
+	- Sets display to none.
+	Returns: Removes the element from the layout.
+*/
+.hidden {
+	display: none;
+}
+
+.button-row {
+	display: flex;
+	flex-wrap: wrap; /* Wrap buttons onto new lines if they overflow */
+	gap: 8px;
+	justify-content: center;
+	margin-bottom: 10px;
+}
+
+.input-row {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	margin-bottom: 10px;
+}
+
+.number-input-container {
+	display: inline-flex;
+	align-items: center;
+	justify-content: flex-start; /* better horizontal alignment */
+	width: auto;
+	gap: 4px; /* small gap for visual separation */
+}
+
+.arrow-container {
+	display: flex;
+	flex-direction: column;
+}
+
+/* =====================================================
+	ID-BASED LAYOUT STYLES
+   ===================================================== */
+
+/* Loader animation container
+	- Hides the element by default.
+	- Centers it with auto margins.
+	- Sets full width with a maximum width constraint.
+	- Overrides background to be transparent.
+	Returns: Prepares the loader for display when activated.
+*/
+#loading-animation {
+	display: none;
+	margin: 20px auto;
+	width: 100%;
+	max-width: min(80vw, 1200px);
+	background: transparent !important;
+}
+
+/* Loader text styling
+	- Centers text and removes the top margin.
+	- Sets font size and weight.
+	- Uses primary color for emphasis.
+	Returns: Ensures loader text is visible and styled.
+*/
+#loading-text {
+	text-align: center;
+	margin-top: 0px;
+	font-size: 1rem;
+	font-weight: 700;
+	color: var(--primary-color);
+}
+
+/* Container headings styling for categories and prompts
+	- Uses flex layout to center content.
+	- Positions relatively and spans full width.
+	Returns: Uniformly styles heading containers.
+*/
+#category-heading,
+#subcategory-heading,
+#final-prompts-heading {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	position: relative;
+	width: 100%;
+}
