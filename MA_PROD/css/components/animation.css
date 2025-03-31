@@ -1,39 +1,34 @@
+/* =============================================================================
+	File Path: css/components/animation.css
+	Description: Handles animation effects, including a fade transition and a 
+	             pulsing effect behind an active microphone icon.
+	Author: Samuel Petrarca
+	Date: 03/31/2025
+============================================================================= */
+
+
+/* =============================================================================
+	Base Element Selectors
+============================================================================= */
+
+/* 
+	Keyframe animation for fade-in and fade-out transition
+	- opacity: Controls visibility over time, creating a fade loop
+	- Returns: Element fades in, then out, repeatedly
+*/
 @keyframes fadeInOut {
-	0%		{ opacity: 0; }
+	0%			{ opacity: 0; }
 	50%		{ opacity: 1; }
 	100%	{ opacity: 0; }
 }
 
-.fade {
-	animation: fadeInOut 3s ease-in-out infinite;
-}
 
-.mic-container {
-	position: relative;
-	display: inline-block;
-}
-
-.mic-container .fa-microphone,
-.mic-container .fa-microphone-slash {
-	position: relative;
-	z-index: 2;
-}
-
-/* Pulsing circle behind the mic when active */
-.mic-container.active::before {
-	content: '';
-	position: absolute;
-	top: 50%;
-	left: 50%;
-	width: 120px;
-	height: 120px;
-	background: rgba(14, 80, 168, 0.3); /* Adjust color and opacity as needed */
-	border-radius: 50%;
-	transform: translate(-50%, -50%);
-	z-index: 1;
-	animation: pulse 1.5s infinite;
-}
-
+/* 
+	Keyframe animation for a pulsing effect
+	- transform: Scales the circle to make it pulse
+	- opacity: Varies transparency to emphasize the pulse
+	- Returns: A breathing/pulsing animation
+*/
 @keyframes pulse {
 	0% {
 		transform: translate(-50%, -50%) scale(1);
@@ -48,3 +43,76 @@
 		opacity: 0.7;
 	}
 }
+
+
+/* =============================================================================
+	Class-Based Selectors
+============================================================================= */
+
+/* 
+	Applies fade animation to any element with the "fade" class
+	- animation: Uses fadeInOut with 3s duration, easing, and loops infinitely
+	- Returns: Element continuously fades in and out
+*/
+.fade {
+	animation: fadeInOut 3s ease-in-out infinite;
+}
+
+
+/* 
+	Container for microphone icon (mic on/off)
+	- position: relative enables absolute positioning of pseudo-elements
+	- display: inline-block to respect element dimensions
+	- Returns: A flexible, relatively positioned container for icons
+*/
+.mic-container {
+	position: relative;
+	display: inline-block;
+}
+
+
+/* 
+	Styles for the microphone icons inside the mic container
+	- position: relative allows layering
+	- z-index: 2 ensures the icons appear above the pulsing background
+	- Returns: Mic icons appear clearly on top of any background effects
+*/
+.mic-container .fa-microphone,
+.mic-container .fa-microphone-slash {
+	position: relative;
+	z-index: 2;
+}
+
+
+/* 
+	Pulsing circle animation behind the mic icon when active
+	- content: empty string required for pseudo-element
+	- position: absolute for placement behind the mic
+	- top/left + transform: center the circle
+	- width/height: sets the circle size
+	- background: semi-transparent blue fill
+	- border-radius: 50% creates the circle shape
+	- z-index: 1 ensures it's behind the icon
+	- animation: pulse loop makes the circle expand and fade repeatedly
+	- Returns: A dynamic pulsing visual to indicate active mic state
+*/
+.mic-container.active::before {
+	content: '';
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 120px;
+	height: 120px;
+	background: rgba(14, 80, 168, 0.3);		/* translucent blue circle */
+	border-radius: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1;
+	animation: pulse 1.5s infinite;
+}
+
+
+/* =============================================================================
+	ID-Based Selectors
+============================================================================= */
+
+/* No ID-based styles in this file */
