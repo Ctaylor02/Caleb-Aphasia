@@ -29,6 +29,12 @@ document.addEventListener('DOMContentLoaded', () => {
 			.then(() => console.log('Home module initialized.'))
 			.catch(err => console.error('Failed to load home module:', err));
 
+	} else if (path.includes('account.html') || path === '/' || path === '') {
+
+		import('./forms/account/views/accountView.js')
+			.then(() => console.log('Account module initialized.'))
+			.catch(err => console.error('Failed to load account module:', err));
+
 	} else {
 
 		console.warn('No module matched the current page.');

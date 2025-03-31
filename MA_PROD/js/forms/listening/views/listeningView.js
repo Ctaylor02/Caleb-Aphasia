@@ -61,7 +61,7 @@ ready(() => {
 
 	// Create the microphone icon element
 	const micButton = document.createElement('i');
-	micButton.className = 'fas fa-microphone'; // Font Awesome microphone icon
+	micButton.className = 'fas fa-microphone-lines'; // Font Awesome microphone icon
 	micButton.style.fontSize = '100px';
 	micButton.style.cursor = 'pointer';
 	micButton.style.margin = '20px';

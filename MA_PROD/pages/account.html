@@ -1,0 +1,68 @@
+<!--
+	File: pages/training.html
+	Description: Training page for the app. Displays the training flow to gather user profile information (name, gender, age, etc.).
+	Author: Samuel Petrarca
+	Date: 03/31/2025
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>myAphasia - Training</title>
+
+	<!-- External icon library (Font Awesome) -->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+	<!-- App stylesheet and asset links -->
+	<link rel="stylesheet" href="../css/style.css">
+	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
+	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+	<link rel="manifest" href="../lib/manifest.json">
+</head>
+
+<body>
+	<!-- Header with logo and account access -->
+	<header>
+		<a href="/pages/home.html"> <!-- Logo that links to the home page -->
+			<picture>
+				<!-- Logo source swaps for light/dark themes -->
+				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
+				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
+				<img src="../assets/images/logo-light.png" alt="myAphasia Logo" class="logo">
+			</picture>
+		</a>
+
+		<!-- User account icon linking to account settings -->
+		<a href="/pages/account.html" class="account-icon">
+			<i class="fas fa-user-circle"></i>
+		</a>
+	</header>
+
+	<!-- Initial training start screen -->
+	<section id="account-section">
+		<h1>Training Module</h1>
+		<button id="start-button" class="menu-button" class="hidden">Start</button>
+	</section>
+
+	<!-- Name input section -->
+	<section id="name-section" class="hidden">
+		<h2>Enter your name</h2>
+		<textarea id="name-input" placeholder="Enter your name..." rows="1"></textarea>
+		<button id="submit-name" class="menu-button">Next</button>
+		<button id="skip-name" class="menu-button-negative">Skip</button>
+	</section>
+
+	<!-- Placeholder sections for later training steps -->
+	<section id="gender-section" class="hidden"></section>
+	<section id="age-group-section" class="hidden"></section>
+	<section id="family-section" class="hidden"></section>
+	<section id="hobby-section" class="hidden"></section>
+	<section id="profession-section" class="hidden"></section>
+	<section id="final-section" class="hidden"></section>
+
+	<!-- Unified JS entry point -->
+	<script type="module" src="../js/index.js"></script>
+</body>
+</html>
