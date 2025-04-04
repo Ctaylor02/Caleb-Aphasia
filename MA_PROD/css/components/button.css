@@ -101,6 +101,15 @@ button:disabled {
 button.selected {
 	background-color: var(--accent-color);
 	border-color: var(--primary-color);
+	cursor: default !important;
+}
+
+/* Override hover state for selected buttons */
+button.selected:hover {
+	background-color: var(--accent-color);
+	border-color: var(--primary-color);
+	cursor: default !important;
+	transform: none !important;
 }
 
 /* Category button override
@@ -140,7 +149,6 @@ button.selected {
 */
 .menu-button {
 	padding: 10px 15px;
-	color: var(--surface-color);
 	border: 1px solid var(--border-color);
 }
 
@@ -154,33 +162,21 @@ button.selected {
 .menu-button-negative {
 	padding: 10px 15px;
 	background-color: var(--secondary-color);
-	color: var(--surface-color);
 	border: 1px solid var(--border-color);
 }
 
-/* Hover states for category and form buttons
+/* Hover states for category, menu, and form buttons
 	- background-color changes to hover color.
 	- text color updates to muted text color.
 	- Applies a slight upward transform.
 	Returns: Enhances interactivity for these buttons.
 */
 .category-button:hover,
-.form-button:hover {
-	background-color: var(--hover-color);
-	color: var(--muted-text-color);
-	transform: translateY(-2px);
-}
-
-/* Hover states for menu buttons
-	- background-color changes to hover color.
-	- text color changes to surface color.
-	- Moves the button upward slightly.
-	Returns: Provides interactive feedback for menu buttons.
-*/
+.form-button:hover,
 .menu-button:hover,
 .menu-button-negative:hover {
 	background-color: var(--hover-color);
-	color: var(--surface-color);
+	color: var(--muted-text-color);
 	transform: translateY(-2px);
 }
 

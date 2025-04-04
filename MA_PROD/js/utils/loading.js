@@ -24,7 +24,7 @@ export function isMobile() {
  */
 export function showLoadingIn(targetSelector) {
 	// Remove existing animation if it already exists
-	document.getElementById('loading-animation')?.remove();
+	hideLoading();
 
 	const container = document.querySelector(targetSelector);
 

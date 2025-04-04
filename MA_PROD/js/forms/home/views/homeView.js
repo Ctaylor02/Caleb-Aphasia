@@ -75,6 +75,15 @@ function onPromptingModuleButtonClick() {
 }
 
 /**
+ * Navigates to the account module when its button is clicked.
+ * 
+ * @returns {void}
+ */
+function onAccountModuleButtonClick() {
+	window.location.href = "/pages/account.html";
+}
+
+/**
  * Runs the provided callback once the DOM is fully loaded.
  * Ensures the code executes even if DOMContentLoaded has already fired.
  * 
@@ -104,4 +113,8 @@ ready(() => {
 	document
 		.getElementById("prompting-module-button")
 		.addEventListener("click", onPromptingModuleButtonClick);
+
+	document
+		.getElementById("account-module-button")
+		.addEventListener("click", onAccountModuleButtonClick);
 });

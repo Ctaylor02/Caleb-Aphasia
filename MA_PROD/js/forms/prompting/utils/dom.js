@@ -1,9 +1,15 @@
 /**
  * File: js/forms/prompting/utils/dom.js
- * Description: Provides DOM manipulation and view transition logic for each phase of the prompting module UI.
+ * Description: Provides DOM manipulation and view transition logic for each phase of the prompting module UI. (a little more intense than the global dom.js)
  * Author: Samuel Petrarca
  * Date: 03/31/2025
  */
+ 
+ // Import original DOM utilities
+import { show, hide, enable, disable } from '../../../utils/dom.js';
+
+// Re-export original DOM utilities so they can be used from this dom
+export * from '../../../utils/dom.js';
 
 /**
  * Controls visibility of the prompting module's UI sections based on input flags.
@@ -14,18 +20,30 @@
  * @param {string} finalPrompts - 'Y' to show the final prompts section, otherwise hides it.
  * @returns {void}
  */
-export function showSections(promptingStart, category, subcategory, finalPrompts) {
-	document.getElementById("prompting-start-section").style.display =
-		promptingStart.toUpperCase() === 'Y' ? "block" : "none";
-
-	document.getElementById("category-section").style.display =
-		category.toUpperCase() === 'Y' ? "block" : "none";
-
-	document.getElementById("subcategory-section").style.display =
-		subcategory.toUpperCase() === 'Y' ? "block" : "none";
-
-	document.getElementById("final-prompts-section").style.display =
-		finalPrompts.toUpperCase() === 'Y' ? "block" : "none";
+export function showSections(start, category, subcategory, finalPrompts) {
+	if (start.toUpperCase() === 'Y') {
+		show(document.getElementById("prompting-start-section"));
+	} else {
+		hide(document.getElementById("prompting-start-section"));
+	}
+		
+	if (category.toUpperCase() === 'Y') {
+		show(document.getElementById("category-section"));
+	} else {
+		hide(document.getElementById("category-section"));
+	}
+		
+	if (subcategory.toUpperCase() === 'Y') {
+		show(document.getElementById("subcategory-section"));
+	} else {
+		hide(document.getElementById("subcategory-section"));
+	}
+		
+	if (finalPrompts.toUpperCase() === 'Y') {
+		show(document.getElementById("final-prompts-section"));
+	} else {
+		hide(document.getElementById("final-prompts-section"));
+	}
 }
 
 /**
@@ -37,11 +55,9 @@ export function showSections(promptingStart, category, subcategory, finalPrompts
 export function promptingStartPhase() {
 	showSections('Y', 'N', 'N', 'N');
 
-	document.getElementById('prompting-submit-button').disabled = false;
-
-	document.getElementById("prompting-start-phase").style.display = "none";
-
-	document.getElementById("details-phase").style.display = "block";
+	enable(document.getElementById('prompting-submit-button'));
+	hide(document.getElementById("prompting-start-phase"));
+	show(document.getElementById("details-phase"));;
 }
 
 /**
@@ -72,7 +88,6 @@ export function finalPromptPhase() {
 	showSections('N', 'N', 'N', 'Y');
 
 	// Disable all category buttons to prevent further input
-	document.querySelectorAll("#categories button").forEach(btn => btn.disabled = true);
-
-	document.getElementById('prompting-submit-button').disabled = true;
+	document.querySelectorAll("#categories button").forEach(btn => disable(btn));
+	disable(document.getElementById('prompting-submit-button'));
 }

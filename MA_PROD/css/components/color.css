@@ -17,6 +17,7 @@ Date: 03/31/2025
 :root {
 	--background-color:		#F0F4F8;   /* Light gray-blue background */
 	--surface-color:		#FFFFFF;   /* White card/surface */
+	--primary-color:		#0E50A8;   /* Bold blue for header text */
 	--primary-color:		#0E50A8;   /* Bold blue for buttons, links, accents */
 	--secondary-color:      #B27A2F;   /* Deep orange-brown for highlights */
 	--accent-color:			#FFCC80;   /* Light peach/orange for highlights */
@@ -36,7 +37,8 @@ Date: 03/31/2025
 	:root {
 		--background-color:		#121212;   /* Dark background */
 		--surface-color:		#1E1E1E;   /* Dark surface/card background */
-		--primary-color:		#64B5F6;   /* Soft light blue for primary elements */
+		--primary-text-color:	#64B5F6;   /* Soft light blue for header text */
+		--primary-color:		#0E50A8;   /* Bold blue for buttons, links, accents */
 		--secondary-color:      #B27A2F;   /* Deep orange-brown for highlights */
 		--accent-color:			#FFCC80;   /* Light peach/orange for highlights */
 		--border-color:			#546E7A;   /* Slate blue-gray border */

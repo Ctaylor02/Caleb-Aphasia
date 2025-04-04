@@ -91,13 +91,52 @@ const state = {
 		sessionStorage.setItem(storageKeyPrefix + 'ageGroup', value);
 	},
 
-	// Optional catch-all object for full family data structure
+	// Optional catch-all object for full family data structure.
+	// Use the "family" property to store spouse, kids, pets, and otherFamily.
 	get family() {
 		const value = sessionStorage.getItem(storageKeyPrefix + 'family');
 		return value ? JSON.parse(value) : {};
 	},
 	set family(value) {
 		sessionStorage.setItem(storageKeyPrefix + 'family', JSON.stringify(value));
+	},
+
+	// Additional getters and setters that map to the family object
+
+	get spouse() {
+		return this.family.spouse || { type: "None", title: "", name: "" };
+	},
+	set spouse(value) {
+		let fam = this.family;
+		fam.spouse = value;
+		this.family = fam;
+	},
+
+	get kids() {
+		return this.family.kids || [];
+	},
+	set kids(value) {
+		let fam = this.family;
+		fam.kids = value;
+		this.family = fam;
+	},
+
+	get pets() {
+		return this.family.pets || [];
+	},
+	set pets(value) {
+		let fam = this.family;
+		fam.pets = value;
+		this.family = fam;
+	},
+
+	get otherFamily() {
+		return this.family.otherFamily || [];
+	},
+	set otherFamily(value) {
+		let fam = this.family;
+		fam.otherFamily = value;
+		this.family = fam;
 	},
 
 	get hobby() {

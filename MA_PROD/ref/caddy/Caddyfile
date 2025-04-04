@@ -1,5 +1,5 @@
 myaphasia.com {
     reverse_proxy /api/generate localhost:3001
-    root * C:\MA_PROD
+    root * C:\myAphasia
     file_server
 }

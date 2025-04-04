@@ -64,8 +64,21 @@ export async function createCategories(exclude, cacheFlag) {
 	headingWrapper.appendChild(heading);
 	categoryHeadingDiv.appendChild(headingWrapper);
 
-	// Construct the prompt to send to the language model
-	let categoryPrompt = `Patient info: ${trainingData}\nConversation data: ${conversation}\nBased on the above conversation, please return four simple, comma-delimited categories for what the aphasia patient may want to talk about. Keep the response comma-delimited with no extra formatting or explanations. Keep each category to one or two basic words and an emoji that best represents it. IT IS SUPER IMPORTANT TO RETURN THIS FORMAT: CATEGORY EMOJI, CATEGORY EMOJI, CATEGORY EMOJI, CATEGORY EMOJI`;
+	// Construct the category prompt
+	let categoryPrompt =
+		`Patient info: ${trainingData}\n` +
+		`Conversation data: ${conversation}\n` +
+		`Return exactly FOUR categories the aphasia patient may want to talk about.\n` +
+		`Each category MUST be:\n` +
+		`- One or two basic words\n` +
+		`- Include an emoji that clearly represents it\n` +
+		`- Written with NO quotes, NO bullets, NO newlines\n` +
+		`- Simple and readable for someone with language difficulties\n` +
+		`ABSOLUTELY DO NOT add any explanation, intro, or extra text.\n` +
+		`⚠️ REQUIRED OUTPUT FORMAT: Category EMOJI, Category EMOJI, Category EMOJI, Category EMOJI\n` +
+		`❌ ANY deviation from this format will BREAK the app and confuse the patient.\n` +
+		`🚫 DO NOT include a note, model explanation, or "AI disclaimer".\n` +
+		`✅ OUTPUT ONLY the four comma-delimited categories, exactly as instructed.`;
 
 	if (exclude) {
 		categoryPrompt += ` DO NOT USE THE FOLLOWING CATEGORIES: ${exclude}`;

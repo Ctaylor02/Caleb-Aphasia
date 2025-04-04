@@ -13,11 +13,8 @@
 // Import shared state object to store the selected profession as a string.
 import state from '../../../utils/state.js';
 
-// Import the function that generates and displays the final profile
-import { finalProfileView } from './finalProfileView.js';
-
-// Import DOM utility functions for showing/hiding sections
-import * as dom from '../utils/dom.js';
+// Import utility function for showing and hiding DOM elements
+import * as dom from '../../../utils/dom.js';
 
 /**
  * Creates and renders the multi-step profession selection view.
@@ -25,120 +22,52 @@ import * as dom from '../utils/dom.js';
  * Saves the final profession string to state.profession and moves to the final profile view.
  */
 export function createProfessionView() {
-	const professionSection = document.getElementById("profession-section");
-
-	// Local object to hold the multi-step selection.
+	const professionSection = document.getElementById("training-profession-section");
 	let professionSelection = {};
 
 	// Data structure for profession categories, sub-categories, and final choices.
 	const professionData = {
 		"Corporate & Professional": {
-			subCategories: {
-				"Finance & Administration": [
-					"Accountant",
-					"Financial Analyst",
-					"Receptionist",
-					"Office Manager"
-				],
-				"Legal & Education": [
-					"Lawyer",
-					"Professor",
-					"School Administrator",
-					"Teacher"
-				],
-				"Engineering & Technology": [
-					"Software Developer",
-					"Engineer",
-					"Data Scientist",
-					"Architect"
-				],
-				"Other Corporate": [
-					"Real Estate Agent",
-					"Business Consultant",
-					"Marketing Manager",
-					"Human Resources Manager"
-				]
-			}
+			"Finance & Administration": ["Accountant", "Financial Analyst", "Receptionist", "Office Manager"],
+			"Legal & Education": ["Lawyer", "Professor", "School Administrator", "Teacher"],
+			"Engineering & Technology": ["Software Developer", "Engineer", "Data Scientist", "Architect"],
+			"Other Corporate": ["Real Estate Agent", "Business Consultant", "Marketing Manager", "Human Resources Manager"]
 		},
 		"Skilled Trades & Transportation": {
-			subCategories: {
-				"Construction & Maintenance": [
-					"Carpenter",
-					"Construction Worker",
-					"Electrician",
-					"Plumber"
-				],
-				"Transportation": [
-					"Truck Driver",
-					"Pilot",
-					"Flight Attendant",
-					"Mechanic"
-				],
-				"Public Safety": [
-					"Firefighter",
-					"Police Officer",
-					"Paramedic",
-					"Security Guard"
-				],
-				"Agriculture": [
-					"Farmer",
-					"Agricultural Technician",
-					"Rancher",
-					"Horticulturist"
-				]
-			}
+			"Construction & Maintenance": ["Carpenter", "Construction Worker", "Electrician", "Plumber"],
+			"Transportation": ["Truck Driver", "Pilot", "Flight Attendant", "Mechanic"],
+			"Public Safety": ["Firefighter", "Police Officer", "Paramedic", "Security Guard"],
+			"Agriculture": ["Farmer", "Agricultural Technician", "Rancher", "Horticulturist"]
 		},
 		"Healthcare & Social Services": {
-			subCategories: {
-				"Medical": [
-					"Dentist",
-					"Doctor",
-					"Nurse",
-					"Pharmacist"
-				],
-				"Social Services": [
-					"Social Worker",
-					"Therapist",
-					"Counselor",
-					"Community Health Worker"
-				],
-				"Other Health": [
-					"Medical Assistant",
-					"Physical Therapist",
-					"Lab Technician",
-					"Dietitian"
-				]
-			}
+			"Medical": ["Dentist", "Doctor", "Nurse", "Pharmacist"],
+			"Social Services": ["Social Worker", "Therapist", "Counselor", "Community Health Worker"],
+			"Other Health": ["Medical Assistant", "Physical Therapist", "Lab Technician", "Dietitian"]
 		},
 		"Creative & Media": {
-			subCategories: {
-				"Arts": [
-					"Artist",
-					"Photographer",
-					"Writer",
-					"Musician"
-				],
-				"Food & Beverage": [
-					"Barista",
-					"Chef",
-					"Waiter/Waitress",
-					"Restaurant Manager"
-				],
-				"Journalism": [
-					"Journalist",
-					"Reporter",
-					"Editor",
-					"Broadcaster"
-				],
-				"Other Creative": [
-					"Graphic Designer",
-					"Animator",
-					"Fashion Designer",
-					"Interior Designer"
-				]
-			}
+			"Arts": ["Artist", "Photographer", "Writer", "Musician"],
+			"Food & Beverage": ["Barista", "Chef", "Waiter/Waitress", "Restaurant Manager"],
+			"Journalism": ["Journalist", "Reporter", "Editor", "Broadcaster"],
+			"Other Creative": ["Graphic Designer", "Animator", "Fashion Designer", "Interior Designer"]
 		}
 	};
+	
+	// state.profession holds the final choice, e.g., "Animator"
+	const selectedFinalChoice  = state.profession;
+	let selectedCategory = null;
+	let selectedSubCategory = null;
+
+	// Loop through professionData to find the matching category and subcategory
+	for (const category in professionData) {
+		for (const subCategory in professionData[category]) {
+			if (professionData[category][subCategory].includes(selectedFinalChoice )) {
+				selectedCategory = category;
+				selectedSubCategory = subCategory;
+				break;
+			}
+		}
+		if (selectedCategory && selectedSubCategory) break;
+	}
 
 	// Mapping for top-level category emojis.
 	const topLevelEmojis = {
@@ -246,33 +175,29 @@ export function createProfessionView() {
 	 * Shows input if user selects custom option; otherwise, proceeds to sub-categories.
 	 */
 	function renderTopLevel() {
-		professionSelection = {};
-
+		let selectedChoice = selectedFinalChoice || '';
 		professionSection.innerHTML = `
 			<h2>Select a Profession Category</h2>
-			<div class="button-row" id="profession-top-level-buttons">
-				<button data-category="Corporate & Professional" class="category-button">${topLevelEmojis["Corporate & Professional"]} Corporate & Professional</button>
-				<button data-category="Skilled Trades & Transportation" class="category-button">${topLevelEmojis["Skilled Trades & Transportation"]} Skilled Trades & Transportation</button>
-				<button data-category="Healthcare & Social Services" class="category-button">${topLevelEmojis["Healthcare & Social Services"]} Healthcare & Social Services</button>
-				<button data-category="Creative & Media" class="category-button">${topLevelEmojis["Creative & Media"]} Creative & Media</button>
-				<button data-category="Custom" class="category-button">${topLevelEmojis["Custom"]} Custom</button>
+			<div id="training-profession-categories" class="button-row">
+				${Object.keys(professionData).map(category => `
+					<button class="category-button${category === selectedCategory ? ' selected' : ''}" data-category="${category}">
+						${topLevelEmojis[category]} ${category}
+					</button>`).join('')}
+				<button class="category-button${selectedCategory && !professionData[selectedCategory] ? ' selected' : ''}" data-category="Custom">🛠️ Custom</button>
 			</div>
-			<div id="profession-custom-input-section" class="hidden">
-				<input type="text" id="profession-custom-input" placeholder="Enter your custom profession category">
-				<button id="profession-submit-custom-input" class="menu-button">Next</button>
+			<div id="training-custom-category" class="${selectedCategory && !professionData[selectedCategory] ? '' : 'hidden'}">
+				<input id="training-custom-category-input" placeholder="Enter custom category" value="${selectedCategory && !professionData[selectedCategory] ? selectedChoice : ''}">
+				<button id="training-submit-custom-category" class="menu-button">Next</button>
 			</div>
 		`;
 
 		dom.show(professionSection);
 
-		const topButtons = document.getElementById("profession-top-level-buttons");
-		const customSection = document.getElementById("profession-custom-input-section");
-
-		topButtons.onclick = e => {
-			if (e.target.matches("button[data-category]")) {
+		document.getElementById('training-profession-categories').onclick = e => {
+			if (e.target.matches('[data-category]')) {
 				const category = e.target.dataset.category;
-				if (category === "Custom") {
-					dom.show(customSection);
+				if (category === 'Custom') {
+					dom.show(document.getElementById('training-custom-category'));
 				} else {
 					professionSelection.category = category;
 					renderSubCategories(category);
@@ -280,18 +205,10 @@ export function createProfessionView() {
 			}
 		};
 
-		const submitCustom = document.getElementById("profession-submit-custom-input");
-
-		submitCustom.onclick = () => {
-			const customInput = document.getElementById("profession-custom-input").value.trim();
-			professionSelection.category = customInput || "Custom";
-
-			console.log("Custom top-level profession category:", professionSelection.category);
-
-			// Skips sub-category when custom input is used
+		document.getElementById('training-submit-custom-category').onclick = () => {
+			professionSelection.category = document.getElementById('training-custom-category-input').value.trim() || 'Custom';
 			state.profession = professionSelection.category;
-			dom.hide(professionSection);
-			finalProfileView();
+			returnToMenu();
 		};
 	}
 
@@ -301,46 +218,37 @@ export function createProfessionView() {
 	 * @param {string} category - The selected top-level category.
 	 */
 	function renderSubCategories(category) {
-		const subCategories = professionData[category]?.subCategories || {};
-		const subCategoryKeys = [...Object.keys(subCategories), "Custom"];
-
+		const subCategories = professionData[category];
+		let selectedChoice = selectedFinalChoice || '';
 		professionSection.innerHTML = `
 			<h2>Select a Sub-Category in ${category}</h2>
-			<div class="button-row" id="profession-sub-category-buttons">
-				${subCategoryKeys
-					.map(
-						sub =>
-							`<button data-subcategory="${sub}" class="category-button">${subCategoryEmojis[sub] || ""} ${sub}</button>`
-					)
-					.join('')}
+			<div id="training-profession-subcategories" class="button-row">
+				${Object.keys(subCategories).map(sub => `
+					<button class="category-button${sub === selectedSubCategory ? ' selected' : ''}" data-subcategory="${sub}">
+						${subCategoryEmojis[sub]} ${sub}
+					</button>`).join('')}
+				<button class="category-button${selectedSubCategory && !subCategories[selectedSubCategory] ? ' selected' : ''}" data-subcategory="Custom">🛠️ Custom</button>
 			</div>
-			<div id="profession-sub-custom-input-section" class="hidden">
-				<input type="text" id="profession-sub-custom-input" placeholder="Enter your custom sub-category">
-				<button id="profession-sub-submit-custom-input" class="menu-button">Next</button>
+			<div id="training-custom-subcategory" class="${selectedSubCategory && !subCategories[selectedSubCategory] ? '' : 'hidden'}">
+				<input id="training-custom-subcategory-input" placeholder="Enter custom sub-category" value="${selectedSubCategory && !subCategories[selectedSubCategory] ? selectedChoice : ''}">
+				<button id="training-submit-custom-subcategory" class="menu-button">Next</button>
 			</div>
 		`;
 
-		const subButtons = document.getElementById("profession-sub-category-buttons");
-		const customSection = document.getElementById("profession-sub-custom-input-section");
-
-		subButtons.onclick = e => {
-			if (e.target.matches("button[data-subcategory]")) {
-				const subCategory = e.target.dataset.subcategory;
-				if (subCategory === "Custom") {
-					dom.show(customSection);
+		document.getElementById('training-profession-subcategories').onclick = e => {
+			if (e.target.matches('[data-subcategory]')) {
+				const sub = e.target.dataset.subcategory;
+				if (sub === 'Custom') {
+					dom.show(document.getElementById('training-custom-subcategory'));
 				} else {
-					professionSelection.subCategory = subCategory;
-					renderFinalChoices(category, subCategory);
+					professionSelection.subCategory = sub;
+					renderFinalChoices(category, sub);
 				}
 			}
 		};
 
-		const submitCustom = document.getElementById("profession-sub-submit-custom-input");
-
-		submitCustom.onclick = () => {
-			const customInput = document.getElementById("profession-sub-custom-input").value.trim();
-			professionSelection.subCategory = customInput || "Custom";
-			console.log("Custom sub-category entered:", professionSelection.subCategory);
+		document.getElementById('training-submit-custom-subcategory').onclick = () => {
+			professionSelection.subCategory = document.getElementById('training-custom-subcategory-input').value.trim() || 'Custom';
 			renderFinalChoices(category, professionSelection.subCategory);
 		};
 	}
@@ -352,54 +260,62 @@ export function createProfessionView() {
 	 * @param {string} subCategory - The chosen sub-category.
 	 */
 	function renderFinalChoices(category, subCategory) {
-		let choices = professionData[category]?.subCategories[subCategory] || [];
-		choices = [...choices, "Custom"];
+		const choices = professionData[category]?.[subCategory] || [];
+		let selectedChoice = selectedFinalChoice || '';
 
 		professionSection.innerHTML = `
 			<h2>Select a Profession in ${subCategory}</h2>
-			<div class="button-row" id="profession-final-choice-buttons">
-				${choices
-					.map(choice => `<button data-choice="${choice}" class="category-button">${finalChoiceEmojis[choice] || ""} ${choice}</button>`)
-					.join('')}
+			<div id="training-profession-choices" class="button-row">
+				${choices.map(choice => `
+					<button class="category-button${choice === selectedChoice ? ' selected' : ''}" data-choice="${choice}">
+						${finalChoiceEmojis[choice]} ${choice}
+					</button>`).join('')}
+				<button class="category-button${selectedChoice && !choices.includes(selectedChoice) ? ' selected' : ''}" data-choice="Custom">🛠️ Custom</button>
 			</div>
-			<div id="profession-final-custom-input-section" class="hidden">
-				<input type="text" id="profession-final-custom-input" placeholder="Enter your custom profession">
-				<button id="profession-final-submit-custom-input" class="menu-button">Finish</button>
+			<div id="training-custom-choice" class="${selectedChoice && !choices.includes(selectedChoice) ? '' : 'hidden'}">
+				<input id="training-custom-choice-input" placeholder="Enter custom profession" value="${selectedChoice && !choices.includes(selectedChoice) ? selectedChoice : ''}">
+			</div>
+			<div>
+				<button id="training-submit-profession" class="menu-button-negative">
+					<i class="fas fa-check icon-left"></i> Submit and Return
+				</button>
+				<button id="training-cancel-profession" class="menu-button">
+					<i class="fas fa-times icon-left"></i> Cancel and Return
+				</button>
 			</div>
 		`;
 
-		const choiceButtons = document.getElementById("profession-final-choice-buttons");
-		const customSection = document.getElementById("profession-final-custom-input-section");
-
-		choiceButtons.onclick = e => {
-			if (e.target.matches("button[data-choice]")) {
-				const choice = e.target.dataset.choice;
-				if (choice === "Custom") {
-					dom.show(customSection);
-				} else {
-					professionSelection.finalChoice = choice;
-
-					console.log("Profession selected:", professionSelection);
-
-					state.profession = `${professionSelection.category} > ${professionSelection.subCategory} > ${professionSelection.finalChoice}`;
-					dom.hide(professionSection);
-					finalProfileView();
-				}
+		document.getElementById('training-profession-choices').onclick = e => {
+			if (e.target.matches('[data-choice]')) {
+				selectedChoice = e.target.dataset.choice;
+				professionSection.querySelectorAll('.category-button').forEach(btn => btn.classList.remove('selected'));
+				e.target.classList.add('selected');
+				dom.toggle(document.getElementById('training-custom-choice'), selectedChoice === 'Custom');
 			}
 		};
 
-		const submitCustom = document.getElementById("profession-final-submit-custom-input");
-
-		submitCustom.onclick = () => {
-			const customInput = document.getElementById("profession-final-custom-input").value.trim();
-			professionSelection.finalChoice = customInput || "Custom";
-
-			console.log("Custom final profession entered:", professionSelection);
-
-			state.profession = `${professionSelection.category} > ${professionSelection.subCategory} > ${professionSelection.finalChoice}`;
-			dom.hide(professionSection);
-			finalProfileView();
+		document.getElementById('training-submit-profession').onclick = () => {
+			if (selectedChoice === 'Custom') {
+				const customProfession = document.getElementById('training-custom-choice-input').value.trim() || 'Custom';
+				state.profession = customProfession;
+			} else if (selectedChoice) {
+				state.profession = selectedChoice;
+			} else {
+				alert("Please select a profession before submitting.");
+				return;
+			}
+			console.log('Profession saved:', state.profession);
+			returnToMenu();
 		};
+
+		document.getElementById('training-cancel-profession').onclick = () => {
+			returnToMenu();
+		};
+	}
+
+	function returnToMenu() {
+		dom.hide(professionSection);
+		dom.show(document.getElementById("training-start-section"));
 	}
 
 	renderTopLevel();

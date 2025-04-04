@@ -11,14 +11,8 @@
  * Date: 03/31/2025
  */
 
-// Import shared state object to store the selected hobby as a string.
 import state from '../../../utils/state.js';
-
-// Import next view logic (profession selection)
-import { createProfessionView } from './professionView.js';
-
-// Import DOM utilities for show/hide operations
-import * as dom from '../utils/dom.js';
+import * as dom from '../../../utils/dom.js';
 
 /**
  * Renders the hobby selection interface as a multi-step process:
@@ -27,44 +21,59 @@ import * as dom from '../utils/dom.js';
  * @returns {void}
  */
 export function createHobbyView() {
-	const hobbySection = document.getElementById("hobby-section");
-
-	// Create a local object to hold the multi-step selections.
+	const hobbySection = document.getElementById("training-hobby-section");
 	let hobbySelection = {};
 
-	// Data structure for hobby categories, sub-categories, and final choices.
 	const hobbyData = {
-		"Creative / Artistic": {
-			subCategories: {
-				"Visual Arts": ["Art & Crafts", "Painting/Drawing", "Photography", "Graphic Design"],
-				"Writing & Language": ["Writing", "Reading", "Learning Languages", "History"],
-				"Music & Performance": ["Music", "Public Speaking", "Dancing", "Theater"],
-				"Handwork": ["Knitting/Sewing", "Cooking/Baking", "DIY Projects", "Woodworking"]
-			}
+		"Creative & Artistic": {
+			"Visual Arts": ["Art & Crafts", "Painting/Drawing", "Photography", "Graphic Design"],
+			"Writing & Language": ["Writing", "Reading", "Learning Languages", "History"],
+			"Music & Performance": ["Music", "Public Speaking", "Dancing", "Theater"],
+			"Handwork": ["Knitting/Sewing", "Cooking/Baking", "DIY Projects", "Woodworking"]
 		},
-		"Physical / Active": {
-			subCategories: {
-				"Outdoor Activities": ["Hiking", "Gardening", "Fishing", "Camping"],
-				"Fitness & Sports": ["Yoga & Meditation", "Swimming", "Golf", "Team Sports"],
-				"Movement & Dance": ["Dancing", "Martial Arts", "Gym Workouts", "Rock Climbing"]
-			}
+		"Physical & Active": {
+			"Outdoor Activities": ["Hiking", "Gardening", "Fishing", "Camping"],
+			"Fitness & Sports": ["Yoga & Meditation", "Swimming", "Golf", "Team Sports"],
+			"Movement & Dance": ["Dancing", "Martial Arts", "Gym Workouts", "Rock Climbing"]
 		},
-		"Entertainment / Play": {
-			subCategories: {
-				"Games": ["Board Games", "Video Games", "Card Games", "Tabletop RPGs"],
-				"Media": ["Movies & TV", "Podcasts", "Stand-Up Comedy", "Anime"],
-				"Tech & Gadgets": ["Technology & Gadgets", "Smart Home Hacking", "Drones", "Virtual Reality"],
-				"Leisure": ["Shopping", "Traveling", "Amusement Parks", "Food Tasting"]
-			}
+		"Entertainment & Play": {
+			"Games": ["Board Games", "Video Games", "Card Games", "Tabletop RPGs"],
+			"Media": ["Movies & TV", "Podcasts", "Stand-Up Comedy", "Anime"],
+			"Tech & Gadgets": ["Technology & Gadgets", "Smart Home Hacking", "Drones", "Virtual Reality"],
+			"Leisure": ["Shopping", "Traveling", "Amusement Parks", "Food Tasting"]
 		},
-		"Relaxing / Mindful": {
-			subCategories: {
-				"Solo Chill": ["Reading", "Journaling", "Yoga & Meditation", "Puzzles"],
-				"With Pets": ["Pet Training", "Pet Photography", "Playing with Pets", "Animal Rescue"],
-				"Helping Others": ["Volunteering", "Community Gardening", "Tutoring", "Fundraising"],
-				"Learning": ["History", "Skill Building", "Documentaries", "Online Courses"]
+		"Relaxing & Mindful": {
+			"Solo Chill": ["Reading", "Journaling", "Yoga & Meditation", "Puzzles"],
+			"With Pets": ["Pet Training", "Pet Photography", "Playing with Pets", "Animal Rescue"],
+			"Helping Others": ["Volunteering", "Community Gardening", "Tutoring", "Fundraising"],
+			"Learning": ["History", "Skill Building", "Documentaries", "Online Courses"]
+		}
+	};
+	
+	// state.hobby holds the final choice, e.g., "Photography"
+	const selectedFinalChoice  = state.hobby;
+	let selectedCategory = null;
+	let selectedSubCategory = null;
+
+	// Loop through hobbyData to find the matching category and subcategory
+	for (const category in hobbyData) {
+		for (const subCategory in hobbyData[category]) {
+			if (hobbyData[category][subCategory].includes(selectedFinalChoice )) {
+				selectedCategory = category;
+				selectedSubCategory = subCategory;
+				break;
 			}
 		}
+		if (selectedCategory && selectedSubCategory) break;
+	}
+	
+	// Mapping for top-level category emojis.
+	const topLevelEmojis = {
+		"Creative & Artistic": "🎨",
+		"Physical & Active": "🏃",
+		"Entertainment & Play": "🎮",
+		"Relaxing & Mindful": "🧘",
+		"Custom": "🛠️"
 	};
 
 	// Mapping for sub-category emojis.
@@ -162,166 +171,152 @@ export function createHobbyView() {
 		"Online Courses": "💻",
 		"Custom": "🛠️"
 	};
-
+	
 	/**
 	 * Render the top-level category selection.
 	 */
 	function renderTopLevel() {
-		// Reset our local hobbySelection.
-		hobbySelection = {};
-
+		let selectedChoice = selectedFinalChoice || '';
 		hobbySection.innerHTML = `
 			<h2>Select a Hobby Category</h2>
-			<div class="button-row" id="hobby-top-level-buttons">
-				<button data-category="Creative / Artistic" class="category-button">🎨 Creative / Artistic</button>
-				<button data-category="Physical / Active" class="category-button">🏃 Physical / Active</button>
-				<button data-category="Entertainment / Play" class="category-button">🎮 Entertainment / Play</button>
-				<button data-category="Relaxing / Mindful" class="category-button">🧘 Relaxing / Mindful</button>
-				<button data-category="Custom" class="category-button">🛠️ Custom</button>
+			<div id="training-hobby-categories" class="button-row">
+				${Object.keys(hobbyData).map(category => `
+					<button class="category-button${category === selectedCategory ? ' selected' : ''}" data-category="${category}">
+						${topLevelEmojis[category]} ${category}
+					</button>`).join('')}
+				<button class="category-button${selectedCategory && !hobbyData[selectedCategory] ? ' selected' : ''}" data-category="Custom">🛠️ Custom</button>
 			</div>
-			<div id="hobby-custom-input-section" class="hidden">
-				<input type="text" id="hobby-custom-input" placeholder="Enter your custom category">
-				<button id="hobby-submit-custom-input" class="menu-button">Next</button>
+			<div id="training-custom-category" class="${selectedCategory && !hobbyData[selectedCategory] ? '' : 'hidden'}">
+				<input id="training-custom-category-input" placeholder="Enter custom category" value="${selectedCategory && !hobbyData[selectedCategory] ? selectedChoice : ''}">
+				<button id="training-submit-custom-category" class="menu-button">Next</button>
 			</div>
 		`;
 
 		dom.show(hobbySection);
 
-		const topButtons = document.getElementById("hobby-top-level-buttons");
-		const customSection = document.getElementById("hobby-custom-input-section");
-
-		topButtons.onclick = e => {
-			if (e.target.matches("button[data-category]")) {
+		document.getElementById('training-hobby-categories').onclick = e => {
+			if (e.target.matches('[data-category]')) {
 				const category = e.target.dataset.category;
-				if (category === "Custom") {
-				// Show custom input for a custom top-level category.
-					dom.show(customSection);
+				if (category === 'Custom') {
+					dom.show(document.getElementById('training-custom-category'));
 				} else {
-				// Save the selected top-level category and proceed to sub-categories.
 					hobbySelection.category = category;
 					renderSubCategories(category);
 				}
 			}
 		};
 
-		const submitCustom = document.getElementById("hobby-submit-custom-input");
-		submitCustom.onclick = () => {
-			const customInput = document.getElementById("hobby-custom-input").value.trim();
-			hobbySelection.category = customInput || "Custom";
-			console.log("Custom top-level category:", hobbySelection.category);
-			// If the user enters a custom top-level category, we skip sub-category selection.
-      state.hobby = hobbySelection.category; // Store as a string.
-			dom.hide(hobbySection);
-			createProfessionView();
+		document.getElementById('training-submit-custom-category').onclick = () => {
+			hobbySelection.category = document.getElementById('training-custom-category-input').value.trim() || 'Custom';
+			state.hobby = hobbySelection.category;
+			returnToMenu();
 		};
 	}
 
 	/**
-	 * Render sub-categories for the selected top-level category.
+	 * Renders sub-category options based on selected top-level category.
 	 *
 	 * @param {string} category - The selected top-level category.
 	 */
 	function renderSubCategories(category) {
-		// Retrieve sub-categories for this category.
-		const subCategories = hobbyData[category]?.subCategories || {};
-		// Use the keys from the data; add "Custom" as an extra option.
-		const subCategoryKeys = [...Object.keys(subCategories), "Custom"];
-
+		const subCategories = hobbyData[category];
+		let selectedChoice = selectedFinalChoice || '';
 		hobbySection.innerHTML = `
 			<h2>Select a Sub-Category in ${category}</h2>
-			<div class="button-row" id="hobby-sub-category-buttons">
-				${subCategoryKeys
-					.map(sub => `<button data-subcategory="${sub}" class="category-button">${subCategoryEmojis[sub] || ""} ${sub}</button>`)
-					.join('')}
+			<div id="training-hobby-subcategories" class="button-row">
+				${Object.keys(subCategories).map(sub => `
+					<button class="category-button${sub === selectedSubCategory ? ' selected' : ''}" data-subcategory="${sub}">
+						${subCategoryEmojis[sub]} ${sub}
+					</button>`).join('')}
+				<button class="category-button${selectedSubCategory && !subCategories[selectedSubCategory] ? ' selected' : ''}" data-subcategory="Custom">🛠️ Custom</button>
 			</div>
-			<div id="hobby-sub-custom-input-section" class="hidden">
-				<input type="text" id="hobby-sub-custom-input" placeholder="Enter your custom sub-category">
-				<button id="hobby-sub-submit-custom-input" class="menu-button">Next</button>
+			<div id="training-custom-subcategory" class="${selectedSubCategory && !subCategories[selectedSubCategory] ? '' : 'hidden'}">
+				<input id="training-custom-subcategory-input" placeholder="Enter custom sub-category" value="${selectedSubCategory && !subCategories[selectedSubCategory] ? selectedChoice : ''}">
+				<button id="training-submit-custom-subcategory" class="menu-button">Next</button>
 			</div>
 		`;
 
-		const subButtons = document.getElementById("hobby-sub-category-buttons");
-		const customSection = document.getElementById("hobby-sub-custom-input-section");
-
-		subButtons.onclick = e => {
-			if (e.target.matches("button[data-subcategory]")) {
-				const subCategory = e.target.dataset.subcategory;
-				if (subCategory === "Custom") {
-				// Show custom input for sub-category.
-					dom.show(customSection);
+		document.getElementById('training-hobby-subcategories').onclick = e => {
+			if (e.target.matches('[data-subcategory]')) {
+				const sub = e.target.dataset.subcategory;
+				if (sub === 'Custom') {
+					dom.show(document.getElementById('training-custom-subcategory'));
 				} else {
-					// Save the chosen sub-category and render final choices.
-					hobbySelection.subCategory = subCategory;
-					renderFinalChoices(category, subCategory);
+					hobbySelection.subCategory = sub;
+					renderFinalChoices(category, sub);
 				}
 			}
 		};
 
-		const submitCustom = document.getElementById("hobby-sub-submit-custom-input");
-		submitCustom.onclick = () => {
-			const customInput = document.getElementById("hobby-sub-custom-input").value.trim();
-			hobbySelection.subCategory = customInput || "Custom";
-			console.log("Custom sub-category entered:", hobbySelection.subCategory);
+		document.getElementById('training-submit-custom-subcategory').onclick = () => {
+			hobbySelection.subCategory = document.getElementById('training-custom-subcategory-input').value.trim() || 'Custom';
 			renderFinalChoices(category, hobbySelection.subCategory);
 		};
 	}
 
 	/**
-	 * Render final choices for the selected sub-category.
+	 * Renders final profession choices and saves selected option to state.
 	 *
 	 * @param {string} category - The top-level category.
 	 * @param {string} subCategory - The chosen sub-category.
 	 */
 	function renderFinalChoices(category, subCategory) {
-		// Look up final choices from the data structure. If the sub-category was custom,
-		// there will be no predefined choices.
-		let choices = hobbyData[category]?.subCategories[subCategory] || [];
-		// Always add a custom option.
-		choices = [...choices, "Custom"];
+		const choices = hobbyData[category]?.[subCategory] || [];
+		let selectedChoice = selectedFinalChoice || '';
 
 		hobbySection.innerHTML = `
 			<h2>Select a Hobby in ${subCategory}</h2>
-			<div class="button-row" id="hobby-final-choice-buttons">
-				${choices
-					.map(choice => `<button data-choice="${choice}" class="category-button">${finalChoiceEmojis[choice] || ""} ${choice}</button>`)
-					.join('')}
+			<div id="training-hobby-choices" class="button-row">
+				${choices.map(choice => `
+					<button class="category-button${choice === selectedChoice ? ' selected' : ''}" data-choice="${choice}">
+						${finalChoiceEmojis[choice]} ${choice}
+					</button>`).join('')}
+				<button class="category-button${selectedChoice && !choices.includes(selectedChoice) ? ' selected' : ''}" data-choice="Custom">🛠️ Custom</button>
 			</div>
-			<div id="hobby-final-custom-input-section" class="hidden">
-				<input type="text" id="hobby-final-custom-input" placeholder="Enter your custom hobby">
-				<button id="hobby-final-submit-custom-input" class="menu-button">Finish</button>
+			<div id="training-custom-choice" class="${selectedChoice && !choices.includes(selectedChoice) ? '' : 'hidden'}">
+				<input id="training-custom-choice-input" placeholder="Enter custom hobby" value="${selectedChoice && !choices.includes(selectedChoice) ? selectedChoice : ''}">
+			</div>
+			<div>
+				<button id="training-submit-hobby" class="menu-button-negative">
+					<i class="fas fa-check icon-left"></i> Submit and Return
+				</button>
+				<button id="training-cancel-hobby" class="menu-button">
+					<i class="fas fa-times icon-left"></i> Cancel and Return
+				</button>
 			</div>
 		`;
 
-		const choiceButtons = document.getElementById("hobby-final-choice-buttons");
-		const customSection = document.getElementById("hobby-final-custom-input-section");
-
-		choiceButtons.onclick = e => {
-			if (e.target.matches("button[data-choice]")) {
-				const choice = e.target.dataset.choice;
-				if (choice === "Custom") {
-					// Show custom input for the final hobby choice.
-					dom.show(customSection);
-				} else {
-					// Save the final hobby selection in our local object.
-					hobbySelection.finalChoice = choice;
-					console.log("Hobby selected:", hobbySelection);
-					// Convert the local object to a string and store it in state.hobby.
-					state.hobby = `${hobbySelection.category} > ${hobbySelection.subCategory} > ${hobbySelection.finalChoice}`;
-					dom.hide(hobbySection);
-					createProfessionView();
-				}
+		document.getElementById('training-hobby-choices').onclick = e => {
+			if (e.target.matches('[data-choice]')) {
+				selectedChoice = e.target.dataset.choice;
+				hobbySection.querySelectorAll('.category-button').forEach(btn => btn.classList.remove('selected'));
+				e.target.classList.add('selected');
+				dom.toggle(document.getElementById('training-custom-choice'), selectedChoice === 'Custom');
 			}
 		};
 
-		const submitCustom = document.getElementById("hobby-final-submit-custom-input");
-		submitCustom.onclick = () => {
-			const customInput = document.getElementById("hobby-final-custom-input").value.trim();
-			hobbySelection.finalChoice = customInput || "Custom";
-			console.log("Custom final hobby entered:", hobbySelection);
-			state.hobby = `${hobbySelection.category} > ${hobbySelection.subCategory} > ${hobbySelection.finalChoice}`;
-			dom.hide(hobbySection);
-			createProfessionView();
+		document.getElementById('training-submit-hobby').onclick = () => {
+			if (selectedChoice === 'Custom') {
+				const customHobby = document.getElementById('training-custom-choice-input').value.trim() || 'Custom';
+				state.hobby = customHobby;
+			} else if (selectedChoice) {
+				state.hobby = selectedChoice;
+			} else {
+				alert("Please select a hobby before submitting.");
+				return;
+			}
+			console.log('Hobby saved:', state.hobby);
+			returnToMenu();
 		};
+
+		document.getElementById('training-cancel-hobby').onclick = () => {
+			returnToMenu();
+		};
+	}
+
+	function returnToMenu() {
+		dom.hide(hobbySection);
+		dom.show(document.getElementById("training-start-section"));
 	}
 
 	renderTopLevel();

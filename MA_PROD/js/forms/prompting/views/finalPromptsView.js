@@ -69,13 +69,20 @@ export async function createFinalPrompts(exclude) {
 	// Construct the final prompt string sent to the language model
 	let finalPrompt =
 		`SELECTED CATEGORY: '${category}'\n` +
-		`SELECTED SUBCATEGORY: '${subcategory}\n` +
+		`SELECTED SUBCATEGORY: '${subcategory}'\n` +
 		`Patient info: ${trainingData}\n` +
 		`Conversation data: ${conversation}\n` +
-		`Please generate exactly four comma-delimited sentence openings that the aphasia patient might be trying to say based on the selected SUBCATEGORY and CATEGORY. ` +
-		`The SUBCATEGORY is the MOST IMPORTANT. Each sentence should include a concise descriptive phrase (maximum 4 words) and end with 'was...', 'is...', or 'will be...'. ` +
-		`For example, for the category 'big game', valid responses might be: The best scorer was,My favorite play was,A cool moment was,This reminded me of. ` +
-		`Output the four options as a comma-delimited list with no additional text or formatting only comma-delimited. PROMPTS SHOULD BE AT A 3rd GRADE READING LEVEL`;
+		`You must generate EXACTLY four comma-delimited sentence openings based on the SELECTED SUBCATEGORY and CATEGORY.\n` +
+		`The SUBCATEGORY is the MOST important — focus on that.\n` +
+		`Each sentence must:\n` +
+		`- Start with a short phrase the patient might say (max 4 words)\n` +
+		`- End with 'was...', 'is...', or 'will be...'\n` +
+		`- Be simple and readable at a 3rd grade level\n` +
+		`EXAMPLE OUTPUT for 'big game': The best scorer was,My favorite play was,A cool moment was,This reminded me of\n` +
+		`⚠️ REQUIRED OUTPUT FORMAT: sentence start, sentence start, sentence start, sentence start\n` +
+		`❌ DO NOT add quotes, bullets, newlines, or any explanation.\n` +
+		`🚫 DO NOT include a note, model thoughts, or disclaimers.\n` +
+		`✅ OUTPUT ONLY the four comma-delimited sentence openings, exactly as instructed.`;
 
 	if (exclude) {
 		finalPrompt += ` DO NOT USE THE FOLLOWING AS PROMPTS: ${exclude}`;

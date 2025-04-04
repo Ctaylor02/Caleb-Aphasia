@@ -36,7 +36,7 @@ ready(() => {
 	const startButton = document.getElementById('prompting-start-button');
 
 	if (startButton) {
-		startButton.style.display = "block";
+		dom.show(startButton);
 
 		startButton.addEventListener('click', () => {
 			// Show the next phase of the prompting UI
@@ -71,8 +71,8 @@ ready(() => {
 			await createCategories('', 'N');
 
 			// Hide details phase, return to start screen
-			document.getElementById("details-phase").style.display = "none";
-			document.getElementById("prompting-start-phase").style.display = "block";
+			dom.hide(document.getElementById("details-phase"));
+			dom.show(document.getElementById("prompting-start-phase"));
 		});
 	} else {
 		console.error("prompting-submit-button button not found");

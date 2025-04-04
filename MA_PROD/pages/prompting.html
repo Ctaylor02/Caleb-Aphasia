@@ -35,10 +35,27 @@
 			</picture>
 		</a>
 
-		<!-- Link to user account -->
-		<a href="/pages/account.html" class="account-icon">
-			<i class="fas fa-user-circle"></i>
-		</a>
+		<div class="header-icons-container">
+			<!-- training icon -->
+			<a href="/pages/training.html" class="header-icon">
+				<i class="fas fa-clipboard-list"></i>
+			</a>
+
+			<!-- listening icon -->
+			<a href="/pages/listening.html" class="header-icon">
+				<i class="fas fa-microphone-lines"></i>
+			</a>
+
+			<!-- prompting icon -->
+			<a href="/pages/prompting.html" class="header-icon">
+				<i class="fas fa-comment-dots"></i>
+			</a>
+
+			<!-- account icon -->
+			<a href="/pages/account.html" class="header-icon">
+				<i class="fas fa-user-circle"></i>
+			</a>
+		</div>
 	</header>
 
 	<!-- Prompting Start Section (phase control + form inputs) -->
@@ -48,13 +65,13 @@
 		<!-- Prompting start phase trigger -->
 		<div id="prompting-start-phase">
 			<!-- Initially hidden and toggled via JavaScript -->
-			<button id="prompting-start-button" class="menu-button" style="display: none;">
+			<button id="prompting-start-button" class="menu-button" class="hidden">
 				<i class="fas fa-plus icon-left" style="margin-right: 6px;"></i>Start Prompting Phase
 			</button>
 		</div>
 
 		<!-- Text input area for training and conversation data -->
-		<div id="details-phase" style="display: none;">
+		<div id="details-phase" class="hidden">
 			<label for="training-input">Training Data:</label>
 			<textarea id="training-input" placeholder="Enter training data..." rows="3"></textarea>
 
@@ -68,7 +85,7 @@
 	</section>
 
 	<!-- Categories Section (populated after submitting) -->
-	<section id="category-section" style="display: none;">
+	<section id="category-section" class="hidden">
 		<div id="category-heading">
 			<h1>Categories</h1>
 		</div>
@@ -76,7 +93,7 @@
 	</section>
 
 	<!-- Subcategories Section (shown after category selection) -->
-	<section id="subcategory-section" style="display: none;">
+	<section id="subcategory-section" class="hidden">
 		<div id="subcategory-heading">
 			<h1 id="subcategory-title">Subcategories</h1>
 		</div>
@@ -84,7 +101,7 @@
 	</section>
 
 	<!-- Final Prompts Section (displays generated prompts) -->
-	<section id="final-prompts-section" style="display: none;">
+	<section id="final-prompts-section" class="hidden">
 		<div id="final-prompts-heading">
 			<h1 id="final-prompts-title">Prompts</h1>
 		</div>

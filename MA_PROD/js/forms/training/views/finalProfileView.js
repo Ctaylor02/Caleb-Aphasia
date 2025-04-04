@@ -9,8 +9,8 @@
 // Import API caller to communicate with the language model
 import { callAPI } from '../../../api/languageModelAPI.js';
 
-// Import DOM utility functions for visibility control
-import * as dom from '../utils/dom.js';
+// Import utility function for showing and hiding DOM elements
+import * as dom from '../../../utils/dom.js';
 
 // Import functions to show and hide loading animations
 import { showLoadingIn, hideLoading } from '../../../utils/loading.js';
@@ -26,11 +26,11 @@ import state from '../../../utils/state.js';
  * @returns {Promise<void>}
  */
 export async function finalProfileView() {
-	const finalSection = document.getElementById('final-section');
+	const finalSection = document.getElementById('training-final-section');
 
 	dom.show(finalSection);
 
-	showLoadingIn('#final-section');
+	showLoadingIn('#training-final-section');
 
 	const summaryLines = [];
 
@@ -76,9 +76,12 @@ export async function finalProfileView() {
 
 	// Construct the language model prompt with strict formatting rules
 	const profilePrompt = summary +
-		'\nConvert the following structured data into a single short paragraph with no embellishment, no added interpretation, and no extra information—only use what is provided. ' +
-		'Do not explain, do not introduce, do not format, do not add anything before or after the paragraph. Just output the paragraph and nothing else. ' +
-		'OUTPUT ONLY THE SHORT PARAGRAPH AND NO EXPLANATION OR ADDITIONAL FORMATTING.';
+		`\nConvert the following structured data into one short paragraph using ONLY the information provided.\n` +
+		`Do NOT embellish, interpret, reword, infer, or add anything not explicitly written.\n` +
+		`Do NOT introduce, explain, or format anything.\n` +
+		`Do NOT include headings, labels, or extra whitespace.\n` +
+		`⚠️ OUTPUT ONLY the single paragraph. No explanation. No formatting. No extra text.\n` +
+		`❌ Any additional content will break the experience.`;
 
 	// Get the generated paragraph from the language model
 	let finalProfile = await callAPI(profilePrompt);
@@ -86,19 +89,36 @@ export async function finalProfileView() {
 	// Remove notes or explanations left by some models (especially ones using parentheses)
 	finalProfile = finalProfile.replace(/\s*\([^)]*\)/g, '').trim();
 
-	// Cache the profile string for future use
-	state.cachedTrainingData = finalProfile;
-
 	hideLoading();
 
-	// Inject the final paragraph and transition button into the DOM
+	// Inject the final paragraph and buttons into the DOM
 	finalSection.innerHTML = `
 		<h3>${finalProfile}</h3>
-		<button class="menu-button" onclick="location.href='/pages/listening.html'">
-			<i class="fas fa-microphone-lines icon-left"></i> Go to listening module
+		<button id="training-submit-profile" class="menu-button-negative">
+			<i class="fas fa-check icon-left"></i> Submit Profile
 		</button>
-		<button class="menu-button" onclick="location.href='/pages/prompting.html'">
-			<i class="fas fa-comment-dots icon-left"></i> Go to prompting module
+		<button id="training-cancel-return" class="menu-button">
+			<i class="fas fa-times icon-left"></i> Cancel and Return
 		</button>
 	`;
+
+	// Attach event listener for final profile submission
+	document.getElementById('training-submit-profile').onclick = () => {
+		// Cache the profile string for future use
+		state.cachedTrainingData = finalProfile;
+		console.log("Final profile submitted:", state.cachedTrainingData);
+		alert("Profile submitted successfully!");
+		returnToMenu();
+	};
+
+	// Attach event listener for cancel and return button
+	document.getElementById('training-cancel-return').onclick = () => {
+		returnToMenu();
+	};
+
+	
+	function returnToMenu() {
+		dom.hide(finalSection);
+		dom.show(document.getElementById("training-start-section"));
+	}
 }

@@ -61,7 +61,7 @@ body, textarea, label {
 	Returns: Provides interactive, visually distinct links.
 */
 a {
-	color: var(--primary-color);
+	color: var(--primary-text-color);
 	transition: color 0.2s;
 }
 
@@ -94,7 +94,7 @@ h1 {
 	text-align: center;
 	margin: 20px 0;
 	font-size: 2rem;
-	color: var(--primary-color);
+	color: var(--primary-text-color);
 }
 
 /* Heading 2 styling
@@ -135,24 +135,6 @@ p {
 	font-size: 1rem;
 }
 
-/* Second label block styling (override for inline display)
-	- display: inline-flex allows for inline layout with flex.
-	- align-items: center vertically centers the content.
-	- font-size: 1rem sets the standard text size.
-	- cursor: pointer indicates clickability.
-	- margin: 10px adds spacing.
-	- user-select: none prevents text selection.
-	Returns: Formats labels for inline forms.
-*/
-label {
-	display: inline-flex;
-	align-items: center;
-	font-size: 1rem;
-	cursor: pointer;
-	margin: 10px;
-	user-select: none;
-}
-
 /* Textarea base styling
 	- width: 100% makes the textarea fill its container.
 	- padding: 12px creates inner spacing.
@@ -175,7 +157,7 @@ textarea {
 	Returns: Highlights the active textarea.
 */
 textarea:focus {
-	border-color: var(--primary-color);
+	border-color: var(--primary-text-color);
 	outline: none;
 }
 
@@ -233,6 +215,26 @@ select:focus {
 	border-color: var(--primary-color);
 	outline: none;
 }
+
+/* Make disabled inputs visually match normal ones while remaining non-editable
+	- Inherits background, color, and borders to look like other inputs.
+	- cursor: not-allowed provides a subtle indicator that the field is inactive.
+	Returns: Makes demo-disabled fields appear consistent with the UI.
+*/
+input[disabled] {
+	width: 100%;
+	padding: 10px;
+	border: 1px solid var(--border-color);
+	border-radius: 6px;
+	background-color: var(--surface-color);
+	color: var(--muted-text-color);
+	font-size: 1rem;
+	margin: 8px 0;
+	transition: border-color 0.3s;
+	cursor: not-allowed;
+	opacity: 1;
+}
+
 
 /* Select element additional styling
 	- cursor: pointer signals interactivity.

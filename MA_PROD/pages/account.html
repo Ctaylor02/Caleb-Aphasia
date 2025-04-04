@@ -1,8 +1,8 @@
 <!--
-	File: pages/training.html
-	Description: Training page for the app. Displays the training flow to gather user profile information (name, gender, age, etc.).
+	File: pages/account.html
+	Description: account page for the app. Displays the account screen to log in.
 	Author: Samuel Petrarca
-	Date: 03/31/2025
+	Date: 04/04/2025
 -->
 
 <!DOCTYPE html>
@@ -10,7 +10,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>myAphasia - Training</title>
+	<title>myAphasia - account</title>
 
 	<!-- External icon library (Font Awesome) -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -34,34 +34,58 @@
 			</picture>
 		</a>
 
-		<!-- User account icon linking to account settings -->
-		<a href="/pages/account.html" class="account-icon">
-			<i class="fas fa-user-circle"></i>
-		</a>
+		<div class="header-icons-container">
+			<!-- training icon -->
+			<a href="/pages/training.html" class="header-icon">
+				<i class="fas fa-clipboard-list"></i>
+			</a>
+
+			<!-- listening icon -->
+			<a href="/pages/listening.html" class="header-icon">
+				<i class="fas fa-microphone-lines"></i>
+			</a>
+
+			<!-- prompting icon -->
+			<a href="/pages/prompting.html" class="header-icon">
+				<i class="fas fa-comment-dots"></i>
+			</a>
+
+			<!-- account icon -->
+			<a href="/pages/account.html" class="header-icon">
+				<i class="fas fa-user-circle"></i>
+			</a>
+		</div>
 	</header>
 
-	<!-- Initial training start screen -->
+	<!-- Initial account start screen -->
 	<section id="account-section">
-		<h1>Training Module</h1>
-		<button id="start-button" class="menu-button" class="hidden">Start</button>
+		<h1>Login</h1>
+
+		<!-- Username input field -->
+		<div class="form-group">
+			<label for="username">Username</label>
+			<input type="text" id="account-username" name="username" placeholder="Enter username">
+		</div>
+
+		<!-- Password input field (disabled for demo) -->
+		<div class="form-group">
+			<label for="password">Password</label>
+			<input type="password" id="account-password" name="password" placeholder="disabled for demo" disabled>
+		</div>
+
+		<!-- Start button -->
+		<button id="account-login-button" class="menu-button">Login</button>
 	</section>
 
-	<!-- Name input section -->
-	<section id="name-section" class="hidden">
-		<h2>Enter your name</h2>
-		<textarea id="name-input" placeholder="Enter your name..." rows="1"></textarea>
-		<button id="submit-name" class="menu-button">Next</button>
-		<button id="skip-name" class="menu-button-negative">Skip</button>
-	</section>
 
-	<!-- Placeholder sections for later training steps -->
-	<section id="gender-section" class="hidden"></section>
-	<section id="age-group-section" class="hidden"></section>
-	<section id="family-section" class="hidden"></section>
-	<section id="hobby-section" class="hidden"></section>
-	<section id="profession-section" class="hidden"></section>
-	<section id="final-section" class="hidden"></section>
-
+	<!-- Loading animation injected here via JS -->
+	<template id="loading-template">
+		<video id="loading-animation" autoplay loop muted playsinline>
+			<!-- Video source set dynamically -->
+			Your browser does not support the video tag.
+		</video>
+	</template>
+	
 	<!-- Unified JS entry point -->
 	<script type="module" src="../js/index.js"></script>
 </body>

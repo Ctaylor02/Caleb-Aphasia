@@ -71,14 +71,22 @@ export async function createSubcategories(exclude, cacheFlag) {
 	headingWrapper.appendChild(heading);
 	subcategoryHeadingDiv.appendChild(headingWrapper);
 
-	// Construct the prompt
+	// Construct the subcategory prompt
 	let subcategoryPrompt =
 		`SELECTED CATEGORY: '${originalCategory}'\n` +
 		`Patient info: ${trainingData}\n` +
 		`Conversation data: ${conversation}\n` +
-		`please return four simple, comma-delimited subcategories (BASED ON SELECTED CATEGORY) ` +
-		`that the aphasia patient might want to talk about. Keep the response comma-delimited with no extra formatting or explanations. ` +
-		`Keep each category to one or two basic words and an emoji that best represents it. IT IS SUPER IMPORTANT TO RETURN THIS FORMAT: CATEGORY EMOJI, CATEGORY EMOJI, CATEGORY EMOJI, CATEGORY EMOJI`;
+		`Return exactly FOUR subcategories the aphasia patient might want to talk about under the selected category.\n` +
+		`Each subcategory MUST be:\n` +
+		`- One or two simple words\n` +
+		`- Include an emoji that clearly represents it\n` +
+		`- Written with NO quotes, NO bullets, NO newlines\n` +
+		`- Simple and readable for someone with language difficulties\n` +
+		`ABSOLUTELY DO NOT add any explanation, intro, or extra text.\n` +
+		`⚠️ REQUIRED OUTPUT FORMAT: Category EMOJI, Category EMOJI, Category EMOJI, Category EMOJI\n` +
+		`❌ ANY deviation from this format will BREAK the app and confuse the patient.\n` +
+		`🚫 DO NOT include a note, model explanation, or "AI disclaimer".\n` +
+		`✅ OUTPUT ONLY the four comma-delimited subcategories, exactly as instructed.`;
 
 	if (exclude) {
 		subcategoryPrompt += ` DO NOT USE THE FOLLOWING SUBCATEGORIES: ${exclude}`;
