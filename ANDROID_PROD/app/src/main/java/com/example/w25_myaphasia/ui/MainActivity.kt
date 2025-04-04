@@ -18,24 +18,34 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.graphics.toArgb
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.example.w25_myaphasia.ui.screens.WebViewScreen
 
+/**
+ * The main entry point of the application.
+ * Sets up theming, system UI appearance, and navigation between app screens.
+ */
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         setContent {
+            // Access app-wide theme state
             val themeViewModel: ThemeViewModel = viewModel()
             val isDarkMode = themeViewModel.isDarkMode
 
+            // Apply global theme
             MyAphasiaTheme(isDarkMode = isDarkMode) {
                 val backgroundColor = MaterialTheme.colorScheme.background.toArgb()
 
+                // Dynamically apply background color to window
                 SideEffect {
                     window.decorView.setBackgroundColor(backgroundColor)
                 }
 
+                // Update system status/navigation bars to match theme
                 UpdateSystemUiColors(window, isDarkMode, backgroundColor)
 
+                // Start app navigation
                 AppNavigation(themeViewModel)
             }
         }
@@ -43,7 +53,12 @@ class MainActivity : ComponentActivity() {
 }
 
 /**
- * Updates system UI colors dynamically (Status bar & Nav bar) to match the theme.
+ * Updates the system UI (status bar and navigation bar) colors and appearance
+ * based on the current theme mode.
+ *
+ * @param window The current activity window.
+ * @param isDarkMode Whether dark mode is active.
+ * @param backgroundColor The background color to apply.
  */
 @Composable
 fun UpdateSystemUiColors(window: Window, isDarkMode: Boolean, backgroundColor: Int) {
@@ -57,11 +72,18 @@ fun UpdateSystemUiColors(window: Window, isDarkMode: Boolean, backgroundColor: I
     }
 }
 
+/**
+ * Defines the navigation graph for the app using Jetpack Compose Navigation.
+ * Determines which screen is shown at app launch and how navigation routes work.
+ *
+ * @param themeViewModel A shared view model for managing theme state across screens.
+ */
 @Composable
 fun AppNavigation(themeViewModel: ThemeViewModel) {
     val navController = rememberNavController()
 
-    NavHost(navController = navController, startDestination = "main") {
+    NavHost(navController = navController, startDestination = "webview") {
+        composable("webview") { WebViewScreen(navController, themeViewModel) }
         composable("main") { MainScreen(navController, themeViewModel) }
         composable("training") { TrainingScreen(navController, themeViewModel) }
         composable("speech") { SpeechScreen(navController, themeViewModel) }
