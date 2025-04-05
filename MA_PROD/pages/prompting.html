@@ -10,15 +10,15 @@
 <html lang="en">
 <head>
 	<title>myAphasia - Prompting</title>
-
+	
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-	<!-- External icon library -->
+	<!-- External icon library (Font Awesome) -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-	<!-- App styles & assets -->
+	<!-- App stylesheet and asset links -->
 	<link rel="stylesheet" href="../css/style.css">
 	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
@@ -26,9 +26,10 @@
 </head>
 
 <body>
-	<!-- App Header -->
+	<!-- Header with logo and account access -->
 	<header>
 		<a href="/pages/home.html">
+			<!-- Responsive logo switching based on color scheme -->
 			<picture>
 				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
 				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
@@ -37,22 +38,29 @@
 		</a>
 
 		<div class="header-icons-container">
+			<!-- training icon -->
 			<a href="/pages/training.html" class="header-icon">
 				<i class="fas fa-clipboard-list"></i>
 			</a>
+
+			<!-- listening icon -->
 			<a href="/pages/listening.html" class="header-icon">
 				<i class="fas fa-microphone-lines"></i>
 			</a>
+
+			<!-- prompting icon -->
 			<a href="/pages/prompting.html" class="header-icon">
 				<i class="fas fa-comment-dots"></i>
 			</a>
+
+			<!-- account icon -->
 			<a href="/pages/account.html" class="header-icon">
 				<i class="fas fa-user-circle"></i>
 			</a>
 		</div>
 	</header>
 
-	<!-- Start Phase Section -->
+	<!-- Prompting Start Section (phase control + form inputs) -->
 	<section id="prompting-start-section">
 		<h1>Enter Details</h1>
 
@@ -64,7 +72,7 @@
 			</button>
 		</div>
 
-		<!-- Conversation + training input -->
+		<!-- Text input area for training and conversation data -->
 		<div id="details-phase" class="hidden">
 			<label for="training-input">Training Data:</label>
 			<textarea id="training-input" placeholder="Enter training data..." rows="3"></textarea>
@@ -78,7 +86,7 @@
 		</div>
 	</section>
 
-	<!-- AI-Generated Category Options -->
+	<!-- Categories Section (populated after submitting) -->
 	<section id="category-section" class="hidden">
 		<div id="category-heading">
 			<h1>Categories</h1>
@@ -86,7 +94,7 @@
 		<div id="categories"></div>
 	</section>
 
-	<!-- Subcategories -->
+	<!-- Subcategories Section (shown after category selection) -->
 	<section id="subcategory-section" class="hidden">
 		<div id="subcategory-heading">
 			<h1 id="subcategory-title">Subcategories</h1>
@@ -94,7 +102,7 @@
 		<div id="subcategories"></div>
 	</section>
 
-	<!-- Final Prompt Options -->
+	<!-- Final Prompts Section (displays generated prompts) -->
 	<section id="final-prompts-section" class="hidden">
 		<div id="final-prompts-heading">
 			<h1 id="final-prompts-title">Prompts</h1>
@@ -102,15 +110,15 @@
 		<div id="final-prompts"></div>
 	</section>
 
-	<!-- Template for loading animation -->
+	<!-- Loading animation injected here via JS -->
 	<template id="loading-template">
 		<video id="loading-animation" autoplay loop muted playsinline>
-			<!-- Source is added via JavaScript -->
+			<!-- Video source set dynamically -->
 			Your browser does not support the video tag.
 		</video>
 	</template>
 
-	<!-- JS logic loaded via ES module -->
+	<!-- Main JavaScript entry point -->
 	<script type="module" src="../js/index.js"></script>
 </body>
 </html>

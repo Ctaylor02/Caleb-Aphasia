@@ -9,16 +9,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<title>myAphasia - Account</title>
-
+	<title>myAphasia - account</title>
+	
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-	<!-- External icon library -->
+	<!-- External icon library (Font Awesome) -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-	<!-- App stylesheet and assets -->
+	<!-- App stylesheet and asset links -->
 	<link rel="stylesheet" href="../css/style.css">
 	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
@@ -26,10 +26,11 @@
 </head>
 
 <body>
-	<!-- App Header -->
+	<!-- Header with logo and account access -->
 	<header>
-		<a href="/pages/home.html">
+		<a href="/pages/home.html"> <!-- Logo that links to the home page -->
 			<picture>
+				<!-- Logo source swaps for light/dark themes -->
 				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
 				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
 				<img src="../assets/images/logo-light.png" alt="myAphasia Logo" class="logo">
@@ -37,46 +38,58 @@
 		</a>
 
 		<div class="header-icons-container">
+			<!-- training icon -->
 			<a href="/pages/training.html" class="header-icon">
 				<i class="fas fa-clipboard-list"></i>
 			</a>
+
+			<!-- listening icon -->
 			<a href="/pages/listening.html" class="header-icon">
 				<i class="fas fa-microphone-lines"></i>
 			</a>
+
+			<!-- prompting icon -->
 			<a href="/pages/prompting.html" class="header-icon">
 				<i class="fas fa-comment-dots"></i>
 			</a>
+
+			<!-- account icon -->
 			<a href="/pages/account.html" class="header-icon">
 				<i class="fas fa-user-circle"></i>
 			</a>
 		</div>
 	</header>
 
-	<!-- Login UI -->
+	<!-- Initial account start screen -->
 	<section id="account-section">
 		<h1>Log In</h1>
 
+		<!-- Username input field -->
 		<div class="form-group">
 			<label for="username">Username</label>
 			<input type="text" id="account-username" name="username" placeholder="Enter username">
 		</div>
 
+		<!-- Password input field (disabled for demo) -->
 		<div class="form-group">
 			<label for="password">Password</label>
-			<input type="password" id="account-password" name="password" placeholder="Disabled for demo" disabled>
+			<input type="password" id="account-password" name="password" placeholder="disabled for demo" disabled>
 		</div>
 
+		<!-- Start button -->
 		<button id="account-login-button" class="menu-button">Login</button>
 	</section>
 
-	<!-- Loading animation template -->
+
+	<!-- Loading animation injected here via JS -->
 	<template id="loading-template">
 		<video id="loading-animation" autoplay loop muted playsinline>
+			<!-- Video source set dynamically -->
 			Your browser does not support the video tag.
 		</video>
 	</template>
-
-	<!-- App logic entry point -->
+	
+	<!-- Unified JS entry point -->
 	<script type="module" src="../js/index.js"></script>
 </body>
 </html>

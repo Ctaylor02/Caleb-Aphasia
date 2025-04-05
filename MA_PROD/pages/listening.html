@@ -10,15 +10,15 @@
 <html lang="en">
 <head>
 	<title>myAphasia - Listening</title>
-
+	
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-	<!-- External icon library -->
+	<!-- External icon library (Font Awesome) -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-	<!-- App styles & assets -->
+	<!-- App stylesheet and asset links -->
 	<link rel="stylesheet" href="../css/style.css">
 	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
@@ -26,10 +26,10 @@
 </head>
 
 <body>
-	<!-- App Header -->
+	<!-- Header with app logo and account icon -->
 	<header>
 		<a href="/pages/home.html">
-			<!-- Responsive logo (dark/light modes) -->
+			<!-- Responsive logo based on color scheme -->
 			<picture>
 				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
 				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
@@ -37,29 +37,35 @@
 			</picture>
 		</a>
 
-		<!-- Navigation icons -->
 		<div class="header-icons-container">
+			<!-- training icon -->
 			<a href="/pages/training.html" class="header-icon">
 				<i class="fas fa-clipboard-list"></i>
 			</a>
+
+			<!-- listening icon -->
 			<a href="/pages/listening.html" class="header-icon">
 				<i class="fas fa-microphone-lines"></i>
 			</a>
+
+			<!-- prompting icon -->
 			<a href="/pages/prompting.html" class="header-icon">
 				<i class="fas fa-comment-dots"></i>
 			</a>
+
+			<!-- account icon -->
 			<a href="/pages/account.html" class="header-icon">
 				<i class="fas fa-user-circle"></i>
 			</a>
 		</div>
 	</header>
 
-	<!-- Speech recognition module content will appear here -->
+	<!-- Primary container for listening UI (microphone, output, etc.) -->
 	<section id="listening-section">
 		<h1>Listening Module</h1>
 	</section>
 
-	<!-- Main JS controller (module auto-imports correct view) -->
+	<!-- Main JavaScript module entry point -->
 	<script type="module" src="../js/index.js"></script>
 </body>
 </html>
