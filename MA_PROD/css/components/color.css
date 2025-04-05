@@ -1,50 +1,53 @@
-/*
-Full file path: css/components/color.css
-Description: Defines color variables for light and dark themes using CSS custom properties in the :root selector.
-Author: Samuel Petrarca
-Date: 03/31/2025
-*/
+/* =============================================================================
+  File: color.css
+  Path: css/components/color.css
+  Description: Defines CSS variables for light and dark color themes.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
 /* =====================================================
-	BASE ELEMENT SELECTORS
+   BASE ELEMENT SELECTORS
    ===================================================== */
 
-/* Light mode color variables
-	- :root defines global variables accessible throughout all CSS.
-	- Each variable represents a color used for backgrounds, borders, text, etc.
-	Returns: Establishes a consistent, themeable color palette.
-*/
+/**
+ * Light Mode Theme
+ * - :root defines global variables accessible throughout all CSS.
+ * - Each variable represents a color used for backgrounds, borders, text, etc.
+ */
 :root {
-	--background-color:		#F0F4F8;   /* Light gray-blue background */
-	--surface-color:		#FFFFFF;   /* White card/surface */
-	--primary-color:		#0E50A8;   /* Bold blue for header text */
-	--primary-color:		#0E50A8;   /* Bold blue for buttons, links, accents */
+	--background-color:     #F0F4F8;   /* Light gray-blue background */
+	--surface-color:        #FFFFFF;   /* White card/surface */
+	--primary-text-color:   #0E50A8;   /* Bold blue for header text */
+	--primary-color:        #0E50A8;   /* Soft light blue for buttons, links, accents */
 	--secondary-color:      #B27A2F;   /* Deep orange-brown for highlights */
-	--accent-color:			#FFCC80;   /* Light peach/orange for highlights */
-	--border-color:			#607D8B;   /* Muted blue-gray for borders */
-	--hover-color:			#0D47A1;   /* Darker blue for hover states */
-	--muted-text-color:		#000000;   /* Default text (black) */
-	--disabled-bg-color:	#E0E0E0;   /* Light gray for disabled backgrounds */
-	--disabled-text-color:	#B0BEC5;   /* Soft gray-blue for disabled text */
+	--accent-color:         #FFCC80;   /* Light peach/orange for highlights */
+	--border-color:         #607D8B;   /* Muted blue-gray for borders */
+	--hover-color:          #0D47A1;   /* Darker blue for hover states */
+	--muted-text-color:     #000000;   /* Default text (black) */
+	--button-text-color:    #FFFFFF;   /* Button text (white) */
+	--disabled-bg-color:    #E0E0E0;   /* Light gray for disabled backgrounds */
+	--disabled-text-color:  #B0BEC5;   /* Soft gray-blue for disabled text */
 }
 
-/* Dark mode overrides using media query
-	- Re-defines the same variables using darker colors and brighter accents.
-	- Automatically applied based on user OS/browser preference.
-	Returns: Enables automatic dark theme support with consistent variable names.
-*/
+/**
+ * Dark Mode Overrides
+ * - Uses media query to reassign the same tokens.
+ * - Automatically applies based on system theme.
+ */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--background-color:		#121212;   /* Dark background */
-		--surface-color:		#1E1E1E;   /* Dark surface/card background */
-		--primary-text-color:	#64B5F6;   /* Soft light blue for header text */
-		--primary-color:		#0E50A8;   /* Bold blue for buttons, links, accents */
+		--background-color:     #121212;   /* Dark background */
+		--surface-color:        #1E1E1E;   /* Dark surface/card background */
+		--primary-text-color:   #64B5F6;   /* Soft light blue for header text */
+		--primary-color:        #0E50A8;   /* Bold blue for buttons, links, accents */
 		--secondary-color:      #B27A2F;   /* Deep orange-brown for highlights */
-		--accent-color:			#FFCC80;   /* Light peach/orange for highlights */
-		--border-color:			#546E7A;   /* Slate blue-gray border */
-		--hover-color:			#90CAF9;   /* Brighter blue for hover */
-		--muted-text-color:		#FFFFFF;   /* White text */
-		--disabled-bg-color:	#333333;   /* Dark gray for disabled backgrounds */
-		--disabled-text-color:	#616161;   /* Medium gray for disabled text */
+		--accent-color:         #FFCC80;   /* Light peach/orange for highlights */
+		--border-color:         #546E7A;   /* Slate blue-gray border */
+		--hover-color:          #90CAF9;   /* Brighter blue for hover */
+		--muted-text-color:     #FFFFFF;   /* White text */
+		--button-text-color:    #FFFFFF;   /* Button text (white) */
+		--disabled-bg-color:    #333333;   /* Dark gray for disabled backgrounds */
+		--disabled-text-color:  #616161;   /* Medium gray for disabled text */
 	}
 }

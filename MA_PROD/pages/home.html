@@ -1,24 +1,24 @@
-<!--
-	File: pages/home.html
-	Description: Home page for the app, displaying the main menu, logo, account icon, and loading template. 
-	             Connects to the main JavaScript entry point and defers module visibility to JS logic.
-	Author: Samuel Petrarca
-	Date: 03/31/2025
--->
+<!-- =============================================================================
+  File: home.html
+  Path: pages/home.html
+  Description: Home screen interface linking to other modules.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= -->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 	<title>myAphasia - Home</title>
-	
+
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-	<!-- External icon library (Font Awesome) -->
+	<!-- External icon library -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-	<!-- App stylesheet and asset links -->
+	<!-- App styles & meta -->
 	<link rel="stylesheet" href="../css/style.css">
 	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
@@ -26,47 +26,41 @@
 </head>
 
 <body class="home-page">
+	<!-- App logo (dark variant always shown on home) -->
 	<a href="/pages/home.html" class="home-logo">
-		<!-- Always use dark mode logo on home screen -->
 		<picture>
 			<img src="../assets/images/logo-dark.png" alt="myAphasia Logo" class="logo">
 		</picture>
 	</a>
 
+	<!-- Main menu icons -->
 	<div class="home-icons-container">
-		<!-- training icon -->
 		<a href="/pages/training.html" class="home-icon">
 			<i class="fas fa-clipboard-list icon-left"></i>User Profile
 		</a>
-
-		<!-- listening icon -->
 		<a href="/pages/listening.html" class="home-icon">
 			<i class="fas fa-microphone-lines icon-left"></i>Start Conversation
 		</a>
-
-		<!-- prompting icon -->
 		<a href="/pages/prompting.html" class="home-icon">
 			<i class="fas fa-comment-dots icon-left"></i>Generate Prompts
 		</a>
-
-		<!-- account icon -->
 		<a href="/pages/account.html" class="home-icon">
-			<i class="fas fa-user-circle icon-left"></i> Log In
+			<i class="fas fa-user-circle icon-left"></i>Log In
 		</a>
 	</div>
-	
-	<!-- Area where the loading animation gets injected -->
+
+	<!-- Dynamic loading animation injection target -->
 	<div id="loading-section"></div>
 
-	<!-- Template for loading animation (set dynamically via JavaScript) -->
+	<!-- Reusable template for loading spinner (injected via JS) -->
 	<template id="loading-template">
 		<video id="loading-animation" autoplay loop muted playsinline>
-			<!-- Sources will be set dynamically via JS -->
+			<!-- Source set dynamically -->
 			Your browser does not support the video tag.
 		</video>
 	</template>
 
-	<!-- Main JavaScript entry point (ES Module) -->
+	<!-- Main app logic (JS modules auto-imported by index.js) -->
 	<script type="module" src="../js/index.js"></script>
 </body>
 </html>

@@ -1,24 +1,28 @@
-/**
- * File: js/forms/training/views/ageGroupView.js
- * Description: Handles age group selection with submission returning to the training menu.
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
+/* =============================================================================
+  File: ageGroupView.js
+  Path: js/forms/training/views/ageGroupView.js
+  Description: Displays age group options and handles selected value return.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
-// Import shared state to store selected age group
 import state from '../../../utils/state.js';
-
-// Import utility function for showing and hiding DOM elements
 import * as dom from '../../../utils/dom.js';
 
 /**
- * Initializes and renders the age group selection view.
- * Adds a submit and cancel button to return to the menu after submission.
+ * Renders the age group selection UI and saves the user's choice to global state.
+ * Includes submit and cancel actions to return to the main training menu.
  */
 export function createAgeGroupView() {
 	const ageGroupSection = document.getElementById("training-age-group-section");
+	if (!ageGroupSection) {
+		console.error("Missing #training-age-group-section — cannot render age group view.");
+		return;
+	}
 
-	// Populate UI with age group options and buttons with icons
+	// -------------------------
+	// View HTML template
+	// -------------------------
 	ageGroupSection.innerHTML = `
 		<h2>Select your age group</h2>
 		<button class="category-button" data-age="Child">🧒 Child</button>
@@ -39,8 +43,11 @@ export function createAgeGroupView() {
 
 	let selectedAgeGroup = state.ageGroup;
 
+	// -------------------------
+	// Preselect existing value
+	// -------------------------
 	const ageButtons = ageGroupSection.querySelectorAll("button[data-age]");
-	// Pre-populate by marking the button matching state.age as selected
+
 	if (selectedAgeGroup) {
 		ageButtons.forEach(button => {
 			if (button.dataset.age === selectedAgeGroup) {
@@ -48,7 +55,10 @@ export function createAgeGroupView() {
 			}
 		});
 	}
-	
+
+	// -------------------------
+	// Toggle selection state
+	// -------------------------
 	ageButtons.forEach(button => {
 		button.onclick = () => {
 			ageButtons.forEach(btn => btn.classList.remove('selected'));
@@ -57,6 +67,9 @@ export function createAgeGroupView() {
 		};
 	});
 
+	// -------------------------
+	// Submission & cancellation
+	// -------------------------
 	const submitAgeGroupButton = document.getElementById("training-submit-age-group");
 	const cancelAgeGroupButton = document.getElementById("training-cancel-age-group");
 
@@ -72,6 +85,9 @@ export function createAgeGroupView() {
 		returnToMenu();
 	};
 
+	/**
+	 * Returns to the main training menu and hides this view.
+	 */
 	function returnToMenu() {
 		dom.hide(ageGroupSection);
 		dom.show(document.getElementById("training-start-section"));

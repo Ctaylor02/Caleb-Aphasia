@@ -1,25 +1,19 @@
-/**
- * File: js/forms/prompting/views/promptingView.js
- * Description: Initializes the prompting flow and binds event listeners for the prompting module UI.
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
+/* =============================================================================
+  File: promptingView.js
+  Path: js/forms/prompting/views/promptingView.js
+  Description: Main controller for the prompting UI; initializes data input and category flow.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
-// Import function to generate category buttons dynamically
 import { createCategories } from './categoriesView.js';
-
-// Import shared app state
 import state from '../../../utils/state.js';
-
-// Import DOM transition utilities for the prompting UI
 import * as dom from '../utils/dom.js';
 
 /**
  * Ensures the given callback runs after the DOM has loaded.
- * If the DOM is already ready, runs the callback immediately.
- * 
+ *
  * @param {Function} callback - The function to execute once the DOM is ready.
- * @returns {void}
  */
 function ready(callback) {
 	if (document.readyState !== "loading") {
@@ -29,48 +23,49 @@ function ready(callback) {
 	}
 }
 
-// Main execution once DOM is ready
+// -------------------------------------------
+// Main initialization logic for Prompting UI
+// -------------------------------------------
 ready(() => {
 	console.log('state.cachedTrainingData: ' + state.cachedTrainingData);
 
+	// SETUP: Prompting start button
 	const startButton = document.getElementById('prompting-start-button');
 
 	if (startButton) {
 		dom.show(startButton);
-
 		startButton.addEventListener('click', () => {
-			// Show the next phase of the prompting UI
+			// Transition to phase where training + convo fields are shown
 			dom.promptingStartPhase();
 		});
 	} else {
 		console.error("prompting-start-button button not found");
 	}
 
-	// Pre-fill the training input field with cached training data, if any
+	// SETUP: Pre-fill form fields from cached state (if returning user)
 	document.getElementById('training-input').value = state.cachedTrainingData;
-	// Pre-fill the conversation input field with cached conversation data, if any
 	document.getElementById('conversation-input').value = state.cachedConversation;
 
+	// SETUP: Submit handler to begin category generation
 	const submitButton = document.getElementById('prompting-submit-button');
 
 	if (submitButton) {
 		submitButton.addEventListener('click', async () => {
-			// Limit conversation input to the last 512 characters
+			// Limit convo to last 512 chars and cache it
 			const convoInput = document
 				.getElementById('conversation-input')
 				.value
 				.slice(-512);
-			
 			state.cachedConversation = convoInput;
 
+			// Cache training data
 			const trainingInput = document.getElementById('training-input').value;
-
 			state.cachedTrainingData = trainingInput;
 
-			// Begin category selection phase
+			// Begin category selection process
 			await createCategories('', 'N');
 
-			// Hide details phase, return to start screen
+			// Transition UI back to category screen
 			dom.hide(document.getElementById("details-phase"));
 			dom.show(document.getElementById("prompting-start-phase"));
 		});

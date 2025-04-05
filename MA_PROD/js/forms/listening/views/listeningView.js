@@ -1,21 +1,17 @@
-/**
- * File: js/listeningView.js
- * Description: Sets up the microphone UI and integrates with the Web Speech API
- *              to handle real-time voice transcription and display.
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
+/* =============================================================================
+  File: listeningView.js
+  Path: js/forms/listening/views/listeningView.js
+  Description: Microphone interface using Web Speech API to display real-time transcription.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
-// Import shared app state
 import state from '../../../utils/state.js';
 
 /**
- * Helper function that ensures the provided callback is executed
- * once the DOM is fully loaded. If the DOM is already ready, the
- * callback runs immediately.
- * 
+ * Ensures a callback runs after the DOM is fully loaded.
+ *
  * @param {Function} callback - Function to execute once DOM is ready
- * @returns {void}
  */
 function ready(callback) {
 	if (document.readyState !== "loading") {
@@ -25,7 +21,13 @@ function ready(callback) {
 	}
 }
 
-// Helper functions for fade animations
+/**
+ * Fades out the given element over a specified duration, then runs a callback.
+ *
+ * @param {HTMLElement} element - Element to fade out
+ * @param {number} duration - Duration in ms
+ * @param {Function} [callback] - Optional function to run after fade completes
+ */
 function fadeOut(element, duration, callback) {
 	element.style.transition = `opacity ${duration}ms`;
 	element.style.opacity = 0;
@@ -34,72 +36,75 @@ function fadeOut(element, duration, callback) {
 	}, duration);
 }
 
+/**
+ * Fades in the given element over a specified duration.
+ *
+ * @param {HTMLElement} element - Element to fade in
+ * @param {number} duration - Duration in ms
+ */
 function fadeIn(element, duration) {
 	element.style.transition = `opacity ${duration}ms`;
 	element.style.opacity = 1;
 }
 
-// Main application logic
+// ---------------------------
+// Main Microphone Flow Logic
+// ---------------------------
 ready(() => {
-	// Get the listening section
 	const listeningSection = document.getElementById('listening-section');
 	if (!listeningSection) {
 		console.error("listening-section element not found");
 		return;
 	}
 
-	// Ensure initial opacity is set
+	// Initialize section appearance
 	listeningSection.style.opacity = 1;
-	// Center the content of the listening section
 	listeningSection.style.textAlign = 'center';
 
-	// Create a container for the microphone icon (for pulsing animation)
+	// Create mic icon container and icon
 	const micContainer = document.createElement('div');
 	micContainer.className = 'mic-container';
 	micContainer.style.display = 'inline-block';
 	micContainer.style.position = 'relative';
 
-	// Create the microphone icon element
 	const micButton = document.createElement('i');
-	micButton.className = 'fas fa-microphone-lines'; // Font Awesome microphone icon
+	micButton.className = 'fas fa-microphone-lines';
 	micButton.style.fontSize = '100px';
 	micButton.style.cursor = 'pointer';
 	micButton.style.margin = '20px';
 
-	// Append the mic icon to its container and then to the section
 	micContainer.appendChild(micButton);
 	listeningSection.appendChild(micContainer);
 
-	// Create a paragraph element to display the last three transcribed words
+	// Create transcript display area
 	const displayEl = document.createElement('p');
 	displayEl.style.fontSize = '1.5rem';
 	displayEl.style.fontFamily = 'Open Sans, sans-serif';
 	displayEl.style.opacity = 1;
 	listeningSection.appendChild(displayEl);
 
-	// Check for browser support for the Web Speech API
+	// ---------------------------
+	// Speech Recognition Setup
+	// ---------------------------
 	const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 	if (!SpeechRecognition) {
 		alert('Sorry, your browser does not support Speech Recognition.');
 		return;
 	}
 
-	// Initialize the Speech Recognition API
 	const recognition = new SpeechRecognition();
-	recognition.continuous = true;		// Keep listening continuously
-	recognition.interimResults = true;	// Capture real-time, partial results
-	recognition.lang = 'en-US';			// Language: English (US)
+	recognition.continuous = true;
+	recognition.interimResults = true;
+	recognition.lang = 'en-US';
 
-	let isRecording = false;			// Track whether we're currently recording
-	let fullTranscript = '';			// Accumulates finalized transcript
-	let currentTranscript = '';			// Combined transcript (final + interim)
+	let isRecording = false;
+	let fullTranscript = '';
+	let currentTranscript = '';
 
 	/**
-	 * Updates the display element to show the last three words
-	 * of the current transcript with a fade-out then fade-in effect.
-	 * 
-	 * @param {string} transcript - The full or partial transcript from recognition
-	 * @returns {void}
+	 * Updates the display to show the last 3 words using fade animation.
+	 *
+	 * @param {string} transcript - Live or final transcript string
 	 */
 	function updateDisplay(transcript) {
 		const words = transcript.trim().split(/\s+/);
@@ -111,7 +116,6 @@ ready(() => {
 		});
 	}
 
-	// Handle speech recognition results
 	recognition.onresult = (event) => {
 		let interimTranscript = '';
 		for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -122,21 +126,19 @@ ready(() => {
 			}
 		}
 		currentTranscript = fullTranscript + interimTranscript;
-		// Show both final and interim text updates using fade transitions
 		updateDisplay(currentTranscript);
 	};
 
-	// Log any speech recognition errors to the console
 	recognition.onerror = (event) => {
 		console.error('Speech recognition error:', event.error);
 	};
 
-	// When recognition ends (after stop), update the UI with the final transcript.
 	recognition.onend = () => {
 		console.log('Final Transcript:', currentTranscript.trim());
 		const conversation = currentTranscript.trim().slice(-512);
 		state.cachedConversation = conversation;
 		console.log('cachedConversation: ', state.cachedConversation);
+
 		fadeOut(listeningSection, 500, () => {
 			listeningSection.innerHTML = `
 				<h3>${conversation}</h3>
@@ -144,27 +146,24 @@ ready(() => {
 					<i class="fas fa-comment-dots icon-left"></i> Generate Prompts
 				</button>
 			`;
-			// Ensure new content starts hidden
 			listeningSection.style.opacity = 0;
 			fadeIn(listeningSection, 500);
 		});
 	};
 
-	// Toggle recording state when the microphone container is clicked
+	// ---------------------------
+	// Mic Button Interaction
+	// ---------------------------
 	micContainer.addEventListener('click', () => {
 		if (!isRecording) {
-			// Start recording
 			fullTranscript = '';
 			currentTranscript = '';
 			recognition.start();
 			isRecording = true;
-			// Add the active class to trigger pulsing animation
 			micContainer.classList.add('active');
 		} else {
-			// Stop recording
 			recognition.stop();
 			isRecording = false;
-			// Remove the active class to stop pulsing animation
 			micContainer.classList.remove('active');
 		}
 	});

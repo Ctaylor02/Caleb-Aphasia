@@ -1,18 +1,17 @@
-/**
- * File: js/utils/state.js
- * Description: Global state management using sessionStorage with automatic JSON handling
- *              and namespacing via a prefix. Provides getters and setters for all application state fields.
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
+/* =============================================================================
+  File: state.js
+  Path: js/utils/state.js
+  Description: Holds global state object for caching training data and conversation context.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
 // Prefix applied to all keys stored in sessionStorage
 const storageKeyPrefix = 'myAphasia_';
 
 /**
- * This `state` object provides a centralized interface for reading from
- * and writing to sessionStorage using clean property accessors.
- * It automatically parses/stores JSON where needed and falls back to safe defaults.
+ * Centralized app state proxy, backed by sessionStorage.
+ * Reads and writes structured prompt/training data using simple JS properties.
  */
 const state = {
 	// === Prompting Data ===
@@ -91,8 +90,10 @@ const state = {
 		sessionStorage.setItem(storageKeyPrefix + 'ageGroup', value);
 	},
 
-	// Optional catch-all object for full family data structure.
-	// Use the "family" property to store spouse, kids, pets, and otherFamily.
+	/**
+	 * Family data (spouse, kids, pets, otherFamily) is grouped under a single object
+	 * for storage efficiency and easier bulk serialization.
+	 */
 	get family() {
 		const value = sessionStorage.getItem(storageKeyPrefix + 'family');
 		return value ? JSON.parse(value) : {};
@@ -100,8 +101,6 @@ const state = {
 	set family(value) {
 		sessionStorage.setItem(storageKeyPrefix + 'family', JSON.stringify(value));
 	},
-
-	// Additional getters and setters that map to the family object
 
 	get spouse() {
 		return this.family.spouse || { type: "None", title: "", name: "" };

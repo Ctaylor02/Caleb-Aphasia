@@ -1,8 +1,31 @@
-// js/index.js - Unified entry point for all pages.
-// This script detects which page is currently loaded based on the URL and then dynamically imports
-// and initializes the corresponding module (homeView, promptingView, or trainingView).
+/* =============================================================================
+  File: index.js
+  Path: js/index.js
+  Description: Main JavaScript entry point; triggers initial module imports 
+               based on the current page path.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
-document.addEventListener('DOMContentLoaded', () => {
+/**
+ * Ensures the given callback runs after the DOM is fully loaded.
+ * If DOM is already ready, runs the callback immediately.
+ *
+ * @param {Function} callback - Function to run after DOMContentLoaded
+ */
+function ready(callback) {
+	if (document.readyState !== "loading") {
+		callback(); // DOM is already ready
+	} else {
+		document.addEventListener("DOMContentLoaded", callback); // Wait until ready
+	}
+}
+
+/**
+ * Dynamically loads the appropriate view module based on the current page URL.
+ * Matches partial paths to known view types and defers loading via import().
+ */
+ready(() => {
 	const path = window.location.pathname;
 
 	if (path.includes('training.html')) {
@@ -36,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
 			.catch(err => console.error('Failed to load home module:', err));
 
 	} else {
-
+		// Catch-all for any unexpected page routing
 		console.warn('No module matched the current page.');
 
 	}

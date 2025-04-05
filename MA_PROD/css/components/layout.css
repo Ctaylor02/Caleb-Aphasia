@@ -1,9 +1,10 @@
-/*
-Full file path: css/components/layout.css
-Description: Contains styling for layout elements such as header, footer, sections, containers, and global resets.
-Author: Samuel Petrarca
-Date: 03/31/2025
-*/
+/* =============================================================================
+  File: layout.css
+  Path: css/components/layout.css
+  Description: Base layout rules for header, containers, and page flow.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
 /* =====================================================
 	BASE ELEMENT SELECTORS
@@ -200,7 +201,7 @@ footer {
 */
 .icon-left {
 	margin-right: 0.5em;
-	color: var(--muted-text-color) !important;
+	color: var(--button-text-color) !important;
 }
 
 /* Heading wrapper for centered headings
@@ -346,7 +347,7 @@ footer {
 */
 .home-icon:hover {
 	background: var(--accent-color);
-	color: var(--muted-text-color);
+	color: var(--button-text-color);
 	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 	transform: scale(1.03);
 }

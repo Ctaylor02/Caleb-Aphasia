@@ -1,24 +1,24 @@
-<!--
-	File: pages/prompting.html
-	Description: Prompting page where the user enters details (training data and conversation), 
-	             selects categories and subcategories, and receives sentence prompts.
-	Author: Samuel Petrarca
-	Date: 03/31/2025
--->
+<!-- =============================================================================
+  File: prompting.html
+  Path: pages/prompting.html
+  Description: Prompting module UI for generating conversation topics.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= -->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 	<title>myAphasia - Prompting</title>
-	
+
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-	<!-- External icon library (Font Awesome) -->
+	<!-- External icon library -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-	<!-- App stylesheet and asset links -->
+	<!-- App styles & assets -->
 	<link rel="stylesheet" href="../css/style.css">
 	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
@@ -26,10 +26,9 @@
 </head>
 
 <body>
-	<!-- Header with logo and account access -->
+	<!-- App Header -->
 	<header>
 		<a href="/pages/home.html">
-			<!-- Responsive logo switching based on color scheme -->
 			<picture>
 				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
 				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
@@ -38,29 +37,22 @@
 		</a>
 
 		<div class="header-icons-container">
-			<!-- training icon -->
 			<a href="/pages/training.html" class="header-icon">
 				<i class="fas fa-clipboard-list"></i>
 			</a>
-
-			<!-- listening icon -->
 			<a href="/pages/listening.html" class="header-icon">
 				<i class="fas fa-microphone-lines"></i>
 			</a>
-
-			<!-- prompting icon -->
 			<a href="/pages/prompting.html" class="header-icon">
 				<i class="fas fa-comment-dots"></i>
 			</a>
-
-			<!-- account icon -->
 			<a href="/pages/account.html" class="header-icon">
 				<i class="fas fa-user-circle"></i>
 			</a>
 		</div>
 	</header>
 
-	<!-- Prompting Start Section (phase control + form inputs) -->
+	<!-- Start Phase Section -->
 	<section id="prompting-start-section">
 		<h1>Enter Details</h1>
 
@@ -72,7 +64,7 @@
 			</button>
 		</div>
 
-		<!-- Text input area for training and conversation data -->
+		<!-- Conversation + training input -->
 		<div id="details-phase" class="hidden">
 			<label for="training-input">Training Data:</label>
 			<textarea id="training-input" placeholder="Enter training data..." rows="3"></textarea>
@@ -86,7 +78,7 @@
 		</div>
 	</section>
 
-	<!-- Categories Section (populated after submitting) -->
+	<!-- AI-Generated Category Options -->
 	<section id="category-section" class="hidden">
 		<div id="category-heading">
 			<h1>Categories</h1>
@@ -94,7 +86,7 @@
 		<div id="categories"></div>
 	</section>
 
-	<!-- Subcategories Section (shown after category selection) -->
+	<!-- Subcategories -->
 	<section id="subcategory-section" class="hidden">
 		<div id="subcategory-heading">
 			<h1 id="subcategory-title">Subcategories</h1>
@@ -102,7 +94,7 @@
 		<div id="subcategories"></div>
 	</section>
 
-	<!-- Final Prompts Section (displays generated prompts) -->
+	<!-- Final Prompt Options -->
 	<section id="final-prompts-section" class="hidden">
 		<div id="final-prompts-heading">
 			<h1 id="final-prompts-title">Prompts</h1>
@@ -110,15 +102,15 @@
 		<div id="final-prompts"></div>
 	</section>
 
-	<!-- Loading animation injected here via JS -->
+	<!-- Template for loading animation -->
 	<template id="loading-template">
 		<video id="loading-animation" autoplay loop muted playsinline>
-			<!-- Video source set dynamically -->
+			<!-- Source is added via JavaScript -->
 			Your browser does not support the video tag.
 		</video>
 	</template>
 
-	<!-- Main JavaScript entry point -->
+	<!-- JS logic loaded via ES module -->
 	<script type="module" src="../js/index.js"></script>
 </body>
 </html>

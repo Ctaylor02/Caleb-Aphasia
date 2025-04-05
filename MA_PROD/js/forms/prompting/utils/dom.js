@@ -1,24 +1,24 @@
-/**
- * File: js/forms/prompting/utils/dom.js
- * Description: Provides DOM manipulation and view transition logic for each phase of the prompting module UI. (a little more intense than the global dom.js)
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
- 
- // Import original DOM utilities
+/* =============================================================================
+  File: dom.js
+  Path: js/forms/prompting/utils/dom.js
+  Description: Extends base dom.js for the prompting module.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
+
+// Import base DOM utilities from global utils
 import { show, hide, enable, disable } from '../../../utils/dom.js';
 
-// Re-export original DOM utilities so they can be used from this dom
+// Re-export base DOM functions so other modules can import them from here
 export * from '../../../utils/dom.js';
 
 /**
- * Controls visibility of the prompting module's UI sections based on input flags.
- * 
- * @param {string} promptingStart - 'Y' to show the prompting start section, otherwise hides it.
- * @param {string} category - 'Y' to show the category section, otherwise hides it.
- * @param {string} subcategory - 'Y' to show the subcategory section, otherwise hides it.
- * @param {string} finalPrompts - 'Y' to show the final prompts section, otherwise hides it.
- * @returns {void}
+ * Shows or hides each section of the prompting UI based on provided flags.
+ *
+ * @param {string} start - 'Y' to show the prompting-start section
+ * @param {string} category - 'Y' to show the category selection section
+ * @param {string} subcategory - 'Y' to show the subcategory selection section
+ * @param {string} finalPrompts - 'Y' to show the final prompts section
  */
 export function showSections(start, category, subcategory, finalPrompts) {
 	if (start.toUpperCase() === 'Y') {
@@ -26,19 +26,19 @@ export function showSections(start, category, subcategory, finalPrompts) {
 	} else {
 		hide(document.getElementById("prompting-start-section"));
 	}
-		
+
 	if (category.toUpperCase() === 'Y') {
 		show(document.getElementById("category-section"));
 	} else {
 		hide(document.getElementById("category-section"));
 	}
-		
+
 	if (subcategory.toUpperCase() === 'Y') {
 		show(document.getElementById("subcategory-section"));
 	} else {
 		hide(document.getElementById("subcategory-section"));
 	}
-		
+
 	if (finalPrompts.toUpperCase() === 'Y') {
 		show(document.getElementById("final-prompts-section"));
 	} else {
@@ -47,47 +47,39 @@ export function showSections(start, category, subcategory, finalPrompts) {
 }
 
 /**
- * Transitions the UI from the start phase to the details phase of prompting.
- * Enables the submit button and hides the initial phase container.
- * 
- * @returns {void}
+ * Transitions from the initial start phase to the details input phase.
+ * Also enables the submit button and hides the intro container.
  */
 export function promptingStartPhase() {
 	showSections('Y', 'N', 'N', 'N');
 
 	enable(document.getElementById('prompting-submit-button'));
 	hide(document.getElementById("prompting-start-phase"));
-	show(document.getElementById("details-phase"));;
+	show(document.getElementById("details-phase"));
 }
 
 /**
- * Transitions the UI to the category selection phase.
- * 
- * @returns {void}
+ * Displays the category selection phase only.
  */
 export function categoryPhase() {
 	showSections('N', 'Y', 'N', 'N');
 }
 
 /**
- * Transitions the UI to the subcategory selection phase.
- * 
- * @returns {void}
+ * Displays the subcategory selection phase only.
  */
 export function subcategoryPhase() {
 	showSections('N', 'N', 'Y', 'N');
 }
 
 /**
- * Transitions the UI to the final prompt display phase.
- * Disables category selection buttons and the submit button.
- * 
- * @returns {void}
+ * Displays the final prompts UI and disables prior controls.
+ * Prevents further category selection or prompt regeneration.
  */
 export function finalPromptPhase() {
 	showSections('N', 'N', 'N', 'Y');
 
-	// Disable all category buttons to prevent further input
+	// Lock category buttons and disable submit
 	document.querySelectorAll("#categories button").forEach(btn => disable(btn));
 	disable(document.getElementById('prompting-submit-button'));
 }

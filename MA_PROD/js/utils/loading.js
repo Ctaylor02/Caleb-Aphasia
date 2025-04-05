@@ -1,68 +1,64 @@
-/**
- * File: js/utils/loading.js
- * Description: Provides utilities to display and remove a loading animation and message
- *              based on the user's device type (mobile or desktop).
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
+/* =============================================================================
+  File: loading.js
+  Path: js/utils/loading.js
+  Description: Utility for injecting and hiding loading spinner elements across views.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
 /**
- * Detects whether the current user agent is a mobile device.
+ * Detects whether the current device is likely a mobile platform.
  * 
- * @returns {boolean} True if the user agent matches known mobile devices, otherwise false.
+ * @returns {boolean} True if on mobile, otherwise false.
  */
 export function isMobile() {
 	return /Mobi|Android|iPhone|iPad|iPod|webOS|BlackBerry|Windows Phone/i.test(navigator.userAgent);
 }
 
 /**
- * Displays a loading animation (GIF for mobile, video for desktop)
- * and an accompanying "LOADING..." message in the specified container.
+ * Renders a loading animation and message inside the target container.
+ * Uses a GIF on mobile and a muted, looping video on desktop.
  * 
- * @param {string} targetSelector - CSS selector string for the container element to display loading in.
+ * @param {string} targetSelector - CSS selector for the target container.
  * @returns {void}
  */
 export function showLoadingIn(targetSelector) {
-	// Remove existing animation if it already exists
+	// Remove any previous loaders
 	hideLoading();
 
 	const container = document.querySelector(targetSelector);
-
 	if (!container) {
 		console.error(`Container "${targetSelector}" not found.`);
 		return;
 	}
 
-	// Create the "LOADING..." text element
+	// Create loading text element
 	const p = document.createElement('p');
 	p.id = 'loading-text';
 	p.textContent = 'L O A D I N G . . .';
 
 	if (isMobile()) {
-		// Use an animated GIF for mobile devices
+		// Mobile: show animated GIF
 		const img = document.createElement('img');
 		img.id = 'loading-animation';
 		img.src = '/assets/images/loading.gif';
 		img.alt = '';
-
-		// Optionally disable interactions for the image
 		img.draggable = false;
 		img.style.pointerEvents = 'none';
 
 		container.appendChild(img);
 		container.appendChild(p);
 	} else {
-		// Use a looping video for desktop devices
+		// Desktop: show looping .webm video
 		const video = document.createElement('video');
 		video.id = 'loading-animation';
 		video.loop = true;
 		video.autoplay = true;
 		video.muted = true;
-		video.playsInline = true; // Enables inline playback on mobile Safari
-		video.disablePictureInPicture = true; // Disable picture-in-picture
-		video.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback'); // Remove unwanted controls
-		// Ensure controls are not visible
+		video.playsInline = true;
 		video.controls = false;
+		video.disablePictureInPicture = true;
+		video.setAttribute('controlsList', 'nodownload nofullscreen noremoteplayback');
 
 		const source = document.createElement('source');
 		source.src = '/assets/images/loading.webm';
@@ -72,15 +68,15 @@ export function showLoadingIn(targetSelector) {
 		container.appendChild(video);
 		container.appendChild(p);
 
-		// Ensure autoplay doesn't throw an error (e.g., browser blocking autoplay)
+		// Ensure autoplay works on all desktop browsers
 		video.play().catch(err => {
-			console.error("Error playing video:", err);
+			console.error("Error playing loading video:", err);
 		});
 	}
 }
 
 /**
- * Removes the loading animation and loading text from the DOM, if present.
+ * Removes loading animation and text from the DOM, if present.
  * 
  * @returns {void}
  */

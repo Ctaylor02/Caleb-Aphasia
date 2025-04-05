@@ -1,35 +1,27 @@
-/**
- * File: js/forms/prompting/views/finalPromptsView.js
- * Description: Generates and displays final sentence prompts based on selected subcategory and user data,
- *              including speech synthesis, back button handling, and regeneration.
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
+/* =============================================================================
+  File: finalPromptsView.js
+  Path: js/forms/prompting/views/finalPromptsView.js
+  Description: Renders final AI-generated prompts and handles regeneration or backtracking.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
-// Import the language model API call utility
 import { callAPI } from '../../../api/languageModelAPI.js';
-
-// Import DOM transition helpers for UI phase switching
 import * as dom from '../utils/dom.js';
-
-// Import app-wide state for cached inputs
 import state from '../../../utils/state.js';
-
-// Import loading spinner UI helpers
 import { showLoadingIn, hideLoading } from '../../../utils/loading.js';
-
-// Import subcategory view for back navigation
-import { createSubcategories } from './subcategoriesView.js'
+import { createSubcategories } from './subcategoriesView.js';
 
 /**
- * Generates and displays final sentence prompts using the selected category and subcategory,
- * updating the UI and attaching playback and regeneration behavior.
- * 
- * @param {string} exclude - Comma-delimited list of prompt phrases to exclude from results.
+ * Generates and displays final sentence prompts using the selected category and subcategory.
+ * Adds TTS playback, back navigation, and regeneration logic with exclusion tracking.
+ *
+ * @param {string} exclude - Comma-delimited list of prompt phrases to avoid.
  * @returns {Promise<void>}
  */
 export async function createFinalPrompts(exclude) {
 	showLoadingIn('#final-prompts-section');
+	dom.finalPromptPhase();
 
 	const category = state.cachedOriginalCategory;
 	const subcategory = state.cachedSubcategory;
@@ -41,9 +33,9 @@ export async function createFinalPrompts(exclude) {
 
 	document.getElementById('final-prompts-title').textContent = subcategory + ' Prompts';
 
-	dom.finalPromptPhase();
-
-	// Back Button Logic
+	// -------------------------
+	// Heading & Back Button
+	// -------------------------
 	const finalPromptHeadingDiv = document.getElementById("final-prompts-heading");
 	finalPromptHeadingDiv.innerHTML = "";
 
@@ -66,7 +58,9 @@ export async function createFinalPrompts(exclude) {
 	headingWrapper.appendChild(title);
 	finalPromptHeadingDiv.appendChild(headingWrapper);
 
-	// Construct the final prompt string sent to the language model
+	// -------------------------
+	// Construct model prompt
+	// -------------------------
 	let finalPrompt =
 		`SELECTED CATEGORY: '${category}'\n` +
 		`SELECTED SUBCATEGORY: '${subcategory}'\n` +
@@ -85,12 +79,11 @@ export async function createFinalPrompts(exclude) {
 		`✅ OUTPUT ONLY the four comma-delimited sentence openings, exactly as instructed.`;
 
 	if (exclude) {
-		finalPrompt += ` DO NOT USE THE FOLLOWING AS PROMPTS: ${exclude}`;
+		finalPrompt += `\nDO NOT USE THE FOLLOWING AS PROMPTS: ${exclude}`;
 	}
 
 	const finalResponse = await callAPI(finalPrompt);
 
-	// Gracefully exit if the response is undefined due to abort
 	if (!finalResponse) {
 		console.warn("API call aborted — exiting early.");
 		return;
@@ -102,6 +95,9 @@ export async function createFinalPrompts(exclude) {
 		.slice(0, 4)
 		.map(p => formatAphasiaPrompt(p.trim()));
 
+	// -------------------------
+	// Render prompts with TTS playback
+	// -------------------------
 	try {
 		prompts.forEach((prompt) => {
 			const container = document.createElement("div");
@@ -133,10 +129,11 @@ export async function createFinalPrompts(exclude) {
 		hideLoading();
 	}
 
+	// -------------------------
 	// Regenerate Button Logic
+	// -------------------------
 	const regenerateButton = document.createElement("button");
 	regenerateButton.className = "regenerate-button";
-
 	regenerateButton.innerHTML =
 		`<i class="fas fa-rotate-right icon-left" style="margin-right: 8px;"></i>Regenerate Prompts`;
 
@@ -154,11 +151,12 @@ export async function createFinalPrompts(exclude) {
 }
 
 /**
- * Cleans and formats a raw sentence into a properly truncated aphasia-friendly prompt.
- * Ensures it ends at the first occurrence of a "to be" phrase.
- * 
- * @param {string} sentence - The sentence to format.
- * @returns {string} - The cleaned and truncated prompt.
+ * Formats an AI-generated phrase to be aphasia-friendly by:
+ * - Trimming to the first valid "to be" verb (e.g., "is", "was")
+ * - Ensuring consistent trailing ellipsis
+ *
+ * @param {string} sentence - The raw AI output string
+ * @returns {string} - The cleaned + truncated version with ellipsis
  */
 export function formatAphasiaPrompt(sentence) {
 	const keywords = [
@@ -180,14 +178,12 @@ export function formatAphasiaPrompt(sentence) {
 		if (index !== -1) {
 			const end = index + keyword.length;
 
-			// Track the earliest match
 			if (promptEnd === -1 || end < promptEnd) {
 				promptEnd = end;
 			}
 		}
 	}
 
-	// Return trimmed sentence with ellipsis
 	if (promptEnd !== -1) {
 		return sentence.substring(0, promptEnd).trim() + "...";
 	} else if (sentence.endsWith("...")) {

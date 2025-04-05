@@ -1,14 +1,13 @@
-/**
- * File: js/forms/training/views/trainingView.js
- * Description: Implements the central menu-based training view allowing users to select and edit profile sections in any order.
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
+/* =============================================================================
+  File: trainingView.js
+  Path: js/forms/training/views/trainingView.js
+  Description: Guides user through form-driven training module to capture profile data.
+  Author: Samuel Petrarca
+  Created: 2025-04-04
+============================================================================= */
 
-// Import utility function for showing and hiding DOM elements
 import * as dom from '../../../utils/dom.js';
 
-// Import view creation functions
 import { createNameView } from './nameView.js';
 import { createGenderView } from './genderView.js';
 import { createAgeGroupView } from './ageGroupView.js';
@@ -18,8 +17,9 @@ import { createProfessionView } from './professionView.js';
 import { finalProfileView } from './finalProfileView.js';
 
 /**
- * Runs callback after DOM readiness.
- * @param {Function} callback
+ * Executes callback after the DOM is fully ready.
+ *
+ * @param {Function} callback - Function to execute after DOMContentLoaded
  */
 function ready(callback) {
 	if (document.readyState !== "loading") {
@@ -30,10 +30,15 @@ function ready(callback) {
 }
 
 /**
- * Initializes the training menu view with navigation buttons.
+ * Initializes the training menu view and attaches navigation button listeners.
+ * Each button launches a form-based subview for capturing a specific profile field.
  */
 function initTrainingMenu() {
 	const startSection = document.getElementById("training-start-section");
+	if (!startSection) {
+		console.error("Missing #training-start-section — cannot initialize training menu.");
+		return;
+	}
 
 	startSection.innerHTML = `
 		<h1>Edit Your Profile</h1>
@@ -62,7 +67,7 @@ function initTrainingMenu() {
 
 	dom.show(startSection);
 
-	// Attach event listeners to each button
+	// Attach subview entry points
 	document.getElementById("training-edit-name").onclick = () => openView(createNameView);
 	document.getElementById("training-edit-gender").onclick = () => openView(createGenderView);
 	document.getElementById("training-edit-age-group").onclick = () => openView(createAgeGroupView);
@@ -73,9 +78,10 @@ function initTrainingMenu() {
 }
 
 /**
- * Opens a selected view and hides the menu temporarily.
- * Each view should re-display the menu on submit.
- * @param {Function} viewCreator - Function to initialize the selected view.
+ * Hides the main menu and loads the given subview.
+ * Each subview is responsible for showing the menu again after submit.
+ *
+ * @param {Function} viewCreator - View module function to initialize
  */
 function openView(viewCreator) {
 	const startSection = document.getElementById("training-start-section");
@@ -83,7 +89,9 @@ function openView(viewCreator) {
 	viewCreator();
 }
 
-// Initialize training menu when DOM is ready
+// -------------------------
+// Entry point on DOM ready
+// -------------------------
 ready(() => {
 	console.log("Training menu DOM loaded");
 	initTrainingMenu();

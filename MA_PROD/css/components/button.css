@@ -1,9 +1,10 @@
-/*
-Full file path: css/components/button.css
-Description: Contains styling for buttons and button containers, including base button styles and class-based overrides.
-Author: Samuel Petrarca
-Date: 03/31/2025
-*/
+/* =============================================================================
+  File: button.css
+  Path: css/components/button.css
+  Description: Styles for standard, form, menu, and stateful buttons.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
 /* =====================================================
 	BASE ELEMENT SELECTORS
@@ -23,7 +24,7 @@ button {
 	- padding: 12px provides inner spacing.
 	- margin-top: 20px adds spacing above the button.
 	- background-color: applies the primary color.
-	- color: sets the text color to the muted text color.
+	- color: sets the text color to the button text color.
 	- border: none removes the default border.
 	- border-radius: 6px rounds the corners.
 	- cursor: pointer indicates the element is clickable.
@@ -40,7 +41,7 @@ button {
 	padding: 12px;
 	margin-top: 20px;
 	background-color: var(--primary-color);
-	color: var(--muted-text-color);
+	color: var(--button-text-color);
 	border: none;
 	border-radius: 6px;
 	cursor: pointer;
@@ -167,7 +168,7 @@ button.selected:hover {
 
 /* Hover states for category, menu, and form buttons
 	- background-color changes to hover color.
-	- text color updates to muted text color.
+	- text color updates to button text color.
 	- Applies a slight upward transform.
 	Returns: Enhances interactivity for these buttons.
 */
@@ -176,7 +177,7 @@ button.selected:hover {
 .menu-button:hover,
 .menu-button-negative:hover {
 	background-color: var(--hover-color);
-	color: var(--muted-text-color);
+	color: var(--button-text-color);
 	transform: translateY(-2px);
 }
 

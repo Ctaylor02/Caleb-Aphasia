@@ -1,23 +1,24 @@
-<!--
-	File: pages/training.html
-	Description: Training page for the app. Displays the training flow to gather user profile information (name, gender, age, etc.).
-	Author: Samuel Petrarca
-	Date: 04/04/2025
--->
+<!-- =============================================================================
+  File: training.html
+  Path: pages/training.html
+  Description: Training module UI for collecting user profile info.
+  Author: Samuel Petrarca
+  Created: 2025-04-04
+============================================================================= -->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
 	<title>myAphasia - Training</title>
-	
+
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-	<!-- External icon library (Font Awesome) -->
+	<!-- External icon library -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-	<!-- App stylesheet and asset links -->
+	<!-- App stylesheet and assets -->
 	<link rel="stylesheet" href="../css/style.css">
 	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
@@ -25,11 +26,10 @@
 </head>
 
 <body>
-	<!-- Header with logo and account access -->
+	<!-- App Header -->
 	<header>
-		<a href="/pages/home.html"> <!-- Logo that links to the home page -->
+		<a href="/pages/home.html">
 			<picture>
-				<!-- Logo source swaps for light/dark themes -->
 				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
 				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
 				<img src="../assets/images/logo-light.png" alt="myAphasia Logo" class="logo">
@@ -37,34 +37,25 @@
 		</a>
 
 		<div class="header-icons-container">
-			<!-- training icon -->
 			<a href="/pages/training.html" class="header-icon">
 				<i class="fas fa-clipboard-list"></i>
 			</a>
-
-			<!-- listening icon -->
 			<a href="/pages/listening.html" class="header-icon">
 				<i class="fas fa-microphone-lines"></i>
 			</a>
-
-			<!-- prompting icon -->
 			<a href="/pages/prompting.html" class="header-icon">
 				<i class="fas fa-comment-dots"></i>
 			</a>
-
-			<!-- account icon -->
 			<a href="/pages/account.html" class="header-icon">
 				<i class="fas fa-user-circle"></i>
 			</a>
 		</div>
 	</header>
 
-	<!-- Central training menu section -->
-	<section id="training-start-section">
-		<!-- Menu buttons injected by trainingView.js -->
-	</section>
+	<!-- Main training menu (injected via JS) -->
+	<section id="training-start-section"></section>
 
-	<!-- Individual profile editing sections (initially hidden, shown via JS) -->
+	<!-- Profile editing sections (all hidden by default) -->
 	<section id="training-name-section" class="hidden"></section>
 	<section id="training-gender-section" class="hidden"></section>
 	<section id="training-age-group-section" class="hidden"></section>
@@ -73,14 +64,14 @@
 	<section id="training-profession-section" class="hidden"></section>
 	<section id="training-final-section" class="hidden"></section>
 
-	<!-- Loading animation template injected here via JS -->
+	<!-- Loading animation template -->
 	<template id="training-loading-template">
 		<video id="training-loading-animation" autoplay loop muted playsinline>
 			Your browser does not support the video tag.
 		</video>
 	</template>
 
-	<!-- Unified JS entry point -->
+	<!-- App logic entry point -->
 	<script type="module" src="../js/index.js"></script>
 </body>
 </html>

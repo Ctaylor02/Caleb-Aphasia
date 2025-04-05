@@ -1,12 +1,14 @@
-/**
- * File: js/utils/dom.js
- * Description: Utility functions for showing and hiding DOM elements.
- * Author: Samuel Petrarca
- * Date: 04/04/2025
- */
+/* =============================================================================
+  File: dom.js
+  Path: js/utils/dom.js
+  Description: Global DOM manipulation helpers: show, hide, enable, disable, and toggle.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
 /**
  * Hides a DOM element by adding the "hidden" class.
+ * Requires `.hidden { display: none; }` in CSS.
  * 
  * @param {HTMLElement} element - The element to hide.
  * @returns {void}
@@ -34,6 +36,7 @@ export function show(element) {
  *
  * @param {HTMLElement} element - The DOM element to toggle.
  * @param {boolean} condition - If true, element is shown; if false, element is hidden.
+ * @returns {void}
  */
 export function toggle(element, condition) {
 	if (condition) {
@@ -44,8 +47,7 @@ export function toggle(element, condition) {
 }
 
 /**
- * Disables a DOM element by setting its "disabled" property to true
- * and adding a "disabled" class for styling (optional).
+ * Disables a DOM element, preventing interaction and optionally changing appearance.
  * 
  * @param {HTMLElement} element - The element to disable.
  * @returns {void}
@@ -57,8 +59,7 @@ export function disable(element) {
 }
 
 /**
- * Enables a DOM element by setting its "disabled" property to false
- * and removing the "disabled" class.
+ * Enables a DOM element for interaction.
  * 
  * @param {HTMLElement} element - The element to enable.
  * @returns {void}

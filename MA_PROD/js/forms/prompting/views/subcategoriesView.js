@@ -1,54 +1,42 @@
-/**
- * File: js/forms/prompting/views/subcategoriesView.js
- * Description: Handles fetching and displaying subcategories based on a selected category,
- *              including UI transitions, text-to-speech, and regeneration logic.
- * Author: Samuel Petrarca
- * Date: 03/31/2025
- */
+/* =============================================================================
+  File: subcategoriesView.js
+  Path: js/forms/prompting/views/subcategoriesView.js
+  Description: Handles subcategory prompt generation and subcategory selection with voice preview.
+  Author: Samuel Petrarca
+  Created: 2025-03-31
+============================================================================= */
 
-// Import API utility to communicate with the language model
 import { callAPI } from '../../../api/languageModelAPI.js';
-
-// Import DOM view transition helpers
 import * as dom from '../utils/dom.js';
-
-// Import shared state object for storing session data
 import state from '../../../utils/state.js';
-
-// Import loading spinner controls
 import { showLoadingIn, hideLoading } from '../../../utils/loading.js';
-
-// Import category and final prompt view loaders
 import { createCategories } from './categoriesView.js';
 import { createFinalPrompts } from './finalPromptsView.js';
 
 /**
- * Fetches and displays subcategories for a selected category, including UI,
- * speech synthesis, back navigation, and regeneration functionality.
- * 
- * @param {string} exclude - Comma-delimited subcategories to exclude from results.
- * @param {string} cacheFlag - 'Y' to use cached subcategories, 'N' to fetch new ones.
- * @returns {Promise<void>}
+ * Fetches subcategories for a selected category and renders interactive buttons.
+ * Supports speech playback, back navigation, and regeneration with exclusions.
+ *
+ * @param {string} exclude - Comma-delimited subcategories to avoid
+ * @param {string} cacheFlag - 'Y' to reuse cached subcategories, 'N' to regenerate
  */
 export async function createSubcategories(exclude, cacheFlag) {
 	showLoadingIn('#subcategory-section');
+	dom.subcategoryPhase();
 
 	const trainingData = state.cachedTrainingData;
 	const conversation = state.cachedConversation;
 	const originalCategory = state.cachedOriginalCategory;
-
 	state.cachedSubcatExclude = exclude;
 
 	const subcategoriesDiv = document.getElementById("subcategories");
 	subcategoriesDiv.innerHTML = "";
-
-	// Set subcategory header
 	document.getElementById('subcategory-title').textContent =
 		originalCategory + ' Subcategories';
 
-	dom.subcategoryPhase();
-
-	// Back Button Logic
+	// -------------------------
+	// Heading & Back Button
+	// -------------------------
 	const subcategoryHeadingDiv = document.getElementById("subcategory-heading");
 	subcategoryHeadingDiv.innerHTML = "";
 
@@ -60,7 +48,7 @@ export async function createSubcategories(exclude, cacheFlag) {
 	subcategoryBackButton.innerHTML = `<i class="fas fa-arrow-left"></i>`;
 
 	subcategoryBackButton.addEventListener("click", () => {
-		createCategories(state.cachedExclude, 'Y'); // Return to category view
+		createCategories(state.cachedExclude, 'Y');
 	});
 
 	const heading = document.createElement("h1");
@@ -71,7 +59,9 @@ export async function createSubcategories(exclude, cacheFlag) {
 	headingWrapper.appendChild(heading);
 	subcategoryHeadingDiv.appendChild(headingWrapper);
 
-	// Construct the subcategory prompt
+	// -------------------------
+	// Build prompt for language model
+	// -------------------------
 	let subcategoryPrompt =
 		`SELECTED CATEGORY: '${originalCategory}'\n` +
 		`Patient info: ${trainingData}\n` +
@@ -94,14 +84,15 @@ export async function createSubcategories(exclude, cacheFlag) {
 
 	let subcategories = [];
 
-	// Use cached data if flag is set
+	// -------------------------
+	// Cache vs API call
+	// -------------------------
 	if (state.cachedSubcategories.length > 0 && cacheFlag.toUpperCase() === 'Y') {
 		subcategories = state.cachedSubcategories;
 
 	} else {
 		const subcategoryResponse = await callAPI(subcategoryPrompt);
 
-		// Exit early if user aborted the request
 		if (!subcategoryResponse) {
 			console.warn("API call aborted — exiting early.");
 			return;
@@ -113,33 +104,31 @@ export async function createSubcategories(exclude, cacheFlag) {
 		if (lines.length > 1) {
 			const lastLine = lines[lines.length - 1];
 			const emojiRegex = /[\p{Emoji}\p{Extended_Pictographic}]/u;
-
 			if (!emojiRegex.test(lastLine)) {
 				lines.pop();
 			}
 		}
 
 		let subcategoryString = lines.join('\n');
-		
+
 		// If there are no commas and only new lines, replace newlines with commas and remove colons
 		if (subcategoryString.indexOf(',') === -1) {
 			subcategoryString = subcategoryString.replace(/\n/g, ',').replace(/:/g, '');
 		}
-		
+
 		// Normalize and format model output
 		subcategoryString = subcategoryString
-			.replace(/\s+/g, ' ') // Collapse all whitespace
+			.replace(/\s+/g, ' ')
 			.trim()
 			.replace(
 				/(\w+),\s*([\p{Emoji}\p{Extended_Pictographic}]+)/gu,
 				'$1 $2,'
 			) // Ensure commas follow emoji
 			.replace(/\s*,\s*/g, ','); // Trim space around commas
-			
+
 		// Remove any character that is not alphabetic, a comma, a space, or an emoji
 		const formattedResponse = subcategoryString.replace(/[^A-Za-z,\p{Emoji}\p{Extended_Pictographic}\u200D\uFE0F ]/gu, '');
 
-		// Take first 4 subcategories, capitalize them
 		subcategories = formattedResponse
 			.split(",")
 			.slice(0, 4)
@@ -148,6 +137,9 @@ export async function createSubcategories(exclude, cacheFlag) {
 		state.cachedSubcategories = subcategories;
 	}
 
+	// -------------------------
+	// Render subcategory buttons with TTS
+	// -------------------------
 	try {
 		subcategories.forEach((subcategory) => {
 			const container = document.createElement("div");
@@ -159,8 +151,6 @@ export async function createSubcategories(exclude, cacheFlag) {
 
 			playButton.addEventListener("click", (e) => {
 				e.stopPropagation();
-
-				// Remove emoji characters before speaking
 				speechSynthesis.cancel();
 
 				const cleanSubcategory = subcategory.replace(
@@ -187,7 +177,6 @@ export async function createSubcategories(exclude, cacheFlag) {
 			container.appendChild(subcategoryButton);
 			subcategoriesDiv.appendChild(container);
 		});
-
 	} catch (error) {
 		console.error("Error loading subcategories:", error);
 
@@ -195,10 +184,11 @@ export async function createSubcategories(exclude, cacheFlag) {
 		hideLoading();
 	}
 
+	// -------------------------
 	// Regenerate Button Logic
+	// -------------------------
 	const regenerateButton = document.createElement("button");
 	regenerateButton.className = "regenerate-button";
-
 	regenerateButton.innerHTML = `
 		<i class="fas fa-rotate-right" style="margin-right: 8px;"></i>
 		Regenerate Subcategories
@@ -206,17 +196,13 @@ export async function createSubcategories(exclude, cacheFlag) {
 
 	regenerateButton.addEventListener("click", () => {
 		let oldExclude = exclude ? exclude.split(",").map(s => s.trim()) : [];
-
-		oldExclude = oldExclude.slice(-12); // Limit to 12 exclusions for token efficiency
-
+		oldExclude = oldExclude.slice(-12);
 		const newExclude = [...oldExclude, ...subcategories].join(", ");
-
 		createSubcategories(newExclude, 'N');
 	});
 
 	const regenerateContainer = document.createElement("div");
 	regenerateContainer.className = "play-container";
-
 	regenerateContainer.appendChild(regenerateButton);
 	subcategoriesDiv.appendChild(regenerateContainer);
 }
