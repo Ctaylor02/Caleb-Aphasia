@@ -68,6 +68,14 @@ export function createProfessionView() {
 		}
 		if (selectedCategory && selectedSubCategory) break;
 	}
+	
+	// Get rid of nulls for custom checks later
+	if (!selectedCategory) {
+		selectedCategory = selectedFinalChoice ? 'Custom' : null;
+	}
+	if (!selectedSubCategory && selectedCategory === 'Custom') {
+		selectedSubCategory = 'Custom';
+	}
 
 	// Mapping for top-level category emojis.
 	const topLevelEmojis = {
@@ -186,7 +194,7 @@ export function createProfessionView() {
 				<button class="category-button${selectedCategory && !professionData[selectedCategory] ? ' selected' : ''}" data-category="Custom">🛠️ Custom</button>
 			</div>
 			<div id="training-custom-category" class="${selectedCategory && !professionData[selectedCategory] ? '' : 'hidden'}">
-				<input id="training-custom-category-input" placeholder="Enter custom category" value="${selectedCategory && !professionData[selectedCategory] ? selectedChoice : ''}">
+				<input type="text" id="training-custom-category-input" placeholder="Enter custom profession..." value="${selectedCategory && !professionData[selectedCategory] ? selectedChoice : ''}">
 				<button id="training-submit-custom-category" class="menu-button">Next</button>
 			</div>
 		`;
@@ -230,7 +238,7 @@ export function createProfessionView() {
 				<button class="category-button${selectedSubCategory && !subCategories[selectedSubCategory] ? ' selected' : ''}" data-subcategory="Custom">🛠️ Custom</button>
 			</div>
 			<div id="training-custom-subcategory" class="${selectedSubCategory && !subCategories[selectedSubCategory] ? '' : 'hidden'}">
-				<input id="training-custom-subcategory-input" placeholder="Enter custom sub-category" value="${selectedSubCategory && !subCategories[selectedSubCategory] ? selectedChoice : ''}">
+				<input type="text" id="training-custom-subcategory-input" placeholder="Enter custom profession..." value="${selectedSubCategory && !subCategories[selectedSubCategory] ? selectedChoice : ''}">
 				<button id="training-submit-custom-subcategory" class="menu-button">Next</button>
 			</div>
 		`;
@@ -273,7 +281,7 @@ export function createProfessionView() {
 				<button class="category-button${selectedChoice && !choices.includes(selectedChoice) ? ' selected' : ''}" data-choice="Custom">🛠️ Custom</button>
 			</div>
 			<div id="training-custom-choice" class="${selectedChoice && !choices.includes(selectedChoice) ? '' : 'hidden'}">
-				<input id="training-custom-choice-input" placeholder="Enter custom profession" value="${selectedChoice && !choices.includes(selectedChoice) ? selectedChoice : ''}">
+				<input type="text" id="training-custom-choice-input" placeholder="Enter custom profession..." value="${selectedChoice && !choices.includes(selectedChoice) ? selectedChoice : ''}">
 			</div>
 			<div>
 				<button id="training-submit-profession" class="menu-button-negative">
