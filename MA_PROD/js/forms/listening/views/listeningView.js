@@ -140,11 +140,8 @@ ready(() => {
 		fadeOut(listeningSection, 500, () => {
 			listeningSection.innerHTML = `
 				<h3>${conversation}</h3>
-				<button class="menu-button" onclick="location.href='/pages/training.html'">
-					<i class="fas fa-clipboard-list icon-left"></i> Go to training module
-				</button>
 				<button class="menu-button" onclick="location.href='/pages/prompting.html'">
-					<i class="fas fa-comment-dots icon-left"></i> Go to prompting module
+					<i class="fas fa-comment-dots icon-left"></i> Generate Prompts
 				</button>
 			`;
 			// Ensure new content starts hidden

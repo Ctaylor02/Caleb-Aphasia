@@ -36,7 +36,7 @@ function initTrainingMenu() {
 	const startSection = document.getElementById("training-start-section");
 
 	startSection.innerHTML = `
-		<h2>Edit Your Profile</h2>
+		<h1>Edit Your Profile</h1>
 		<button id="training-edit-name" class="menu-button">
 			<i class="fas fa-user-edit icon-left"></i> Edit Name
 		</button>

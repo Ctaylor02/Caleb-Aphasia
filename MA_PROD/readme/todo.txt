@@ -1,13 +1,5 @@
-Home:
-	-Make this into a true welcome screen
-	-do not include header on this screen
-
 Training:
 	-Hobby & Profession custom options need to display on category & subcategory phases as well.
-
-UI:
-	-Remove navigation buttons from forms.
-	
 	
 ***Once the above is done, go through every file, re-document, analyze, and see if you can improve modularity & simplicity.***
 - Document the entire flow of the program from a developer and a user standpoint.
