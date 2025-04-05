@@ -22,7 +22,6 @@ This document provides everything a future developer needs to understand, modify
 - **Structure**: Feature-based folders (e.g., `training`, `prompting`)
 - **Suffixes**:
   - `View.js`: Renders or controls UI for a specific phase or form
-  - `utils.js`: Shared utilities across modules
   - API/state logic: Located in `/api` or `/utils`
 
 ### ✅ DOM IDs and Sections
