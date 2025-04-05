@@ -81,7 +81,7 @@ export async function createCategories(exclude, cacheFlag) {
 		`✅ OUTPUT ONLY the four comma-delimited categories, exactly as instructed.`;
 
 	if (exclude) {
-		categoryPrompt += ` DO NOT USE THE FOLLOWING CATEGORIES: ${exclude}`;
+		categoryPrompt += `\nDO NOT USE THE FOLLOWING CATEGORIES: ${exclude}`;
 	}
 
 	const categoriesDiv = document.getElementById("categories");

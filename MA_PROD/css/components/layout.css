@@ -108,6 +108,15 @@ footer {
 /* =====================================================
 	CLASS-BASED LAYOUT STYLES
    ===================================================== */
+   
+  body.home-page {
+	background-image: url('../../assets/images/home_backsplash.png');
+	background-size: cover;			/* Stretch to cover entire screen */
+	background-position: center;	/* Center it */
+	background-repeat: no-repeat;	/* No tiling */
+	background-attachment: fixed;	/* Optional: Keep it static while scrolling */
+}
+
 
 /* Logo styling within the header
 	- Sets the logo height to 80% of the header.
@@ -191,6 +200,7 @@ footer {
 */
 .icon-left {
 	margin-right: 0.5em;
+	color: var(--muted-text-color) !important;
 }
 
 /* Heading wrapper for centered headings
@@ -283,6 +293,83 @@ footer {
 	display: flex;
 	flex-direction: column;
 }
+
+/* === BEGIN: Home Icon Mobile Enhancements (Scoped to .home-icon) === */
+
+/* Center the logo at the top of the home page */
+.home-logo {
+	display: block;						/* Make it a block so it respects margins */
+	width: 100%;
+	text-align: center !important;					/* Center inline content like <picture> */
+	margin-top: 5vh;
+	margin-bottom: 3vh;
+	pointer-events: auto;
+}
+
+/* Logo image takes up 75% of full page width */
+.home-logo .logo {
+	width: min(75%, 500px);
+	height: auto;
+	display: inline-block;				/* Needed for centering within text-align: center */
+	filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 1));
+}
+
+/* Stack icons vertically below the logo */
+.home-icons-container {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 25px;
+	width: 100%;
+	align-items: stretch;
+}
+
+/* Style icons to be centered and visible */
+.home-icons-container .home-icon {
+	font-size: 2rem;
+	text-decoration: none;
+	display: flex;
+	align-items: center;
+	justify-content: flex-start;
+	width: 100%;
+	padding: 12px 16px;
+	background: #00000080;
+	border: 1px solid var(--border-color);
+	border-radius: 8px;
+	transition: background-color 0.2s, color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+/* Hover state for header icon
+	- Changes color to the hover color.
+	- Applies a slight scaling effect.
+	Returns: Enhances interactivity for header icons.
+*/
+.home-icon:hover {
+	background: var(--accent-color);
+	color: var(--muted-text-color);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+	transform: scale(1.03);
+}
+
+.home-icon:active {
+	transform: scale(0.97);
+}
+
+.home-icon i {
+	filter: drop-shadow(2px 4px 6px rgba(0, 0, 0, 0.5)); /* for icons */
+}
+
+.home-icon span,
+.home-icon {
+	text-shadow: 2px 4px 6px rgba(0, 0, 0, 0.5); /* for text */
+}
+
+@media (prefers-color-scheme: dark) {
+	.home-icon:hover {
+		color: #000000;
+	}
+}
+/* === END: Home Icon Mobile Enhancements === */
 
 /* =====================================================
 	ID-BASED LAYOUT STYLES

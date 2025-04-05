@@ -9,77 +9,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+	<title>myAphasia - Home</title>
+	
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>myAphasia - Home</title>
+	<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-	<!-- External font & icon library -->
+	<!-- External icon library (Font Awesome) -->
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-	<!-- App stylesheet and local assets -->
+	<!-- App stylesheet and asset links -->
 	<link rel="stylesheet" href="../css/style.css">
 	<link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 	<link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
 	<link rel="manifest" href="../lib/manifest.json">
 </head>
 
-<body>
-	<!-- Header includes logo and account icon -->
-	<header>
-		<a href="/pages/home.html">
-			<!-- Logo switches between light/dark mode -->
-			<picture>
-				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
-				<source srcset="../assets/images/logo-light.png" media="(prefers-color-scheme: light)">
-				<img src="../assets/images/logo-light.png" alt="myAphasia Logo" class="logo">
-			</picture>
+<body class="home-page">
+	<a href="/pages/home.html" class="home-logo">
+		<!-- Always use dark mode logo on home screen -->
+		<picture>
+			<img src="../assets/images/logo-dark.png" alt="myAphasia Logo" class="logo">
+		</picture>
+	</a>
+
+	<div class="home-icons-container">
+		<!-- training icon -->
+		<a href="/pages/training.html" class="home-icon">
+			<i class="fas fa-clipboard-list icon-left"></i>User Profile
 		</a>
 
-		<div class="header-icons-container">
-			<!-- training icon -->
-			<a href="/pages/training.html" class="header-icon">
-				<i class="fas fa-clipboard-list"></i>
-			</a>
+		<!-- listening icon -->
+		<a href="/pages/listening.html" class="home-icon">
+			<i class="fas fa-microphone-lines icon-left"></i>Start Conversation
+		</a>
 
-			<!-- listening icon -->
-			<a href="/pages/listening.html" class="header-icon">
-				<i class="fas fa-microphone-lines"></i>
-			</a>
+		<!-- prompting icon -->
+		<a href="/pages/prompting.html" class="home-icon">
+			<i class="fas fa-comment-dots icon-left"></i>Generate Prompts
+		</a>
 
-			<!-- prompting icon -->
-			<a href="/pages/prompting.html" class="header-icon">
-				<i class="fas fa-comment-dots"></i>
-			</a>
-
-			<!-- account icon -->
-			<a href="/pages/account.html" class="header-icon">
-				<i class="fas fa-user-circle"></i>
-			</a>
-		</div>
-	</header>
-
-	<!-- Main Menu buttons: training, listening, prompting -->
-	<section id="main-menu-section" style="display: none;">
-		<h1 id="main-menu-heading">Main Menu</h1>
-		<h2 id="main-menu-error"></h2>
-
-		<button id="training-module-button" class="menu-button" aria-label="User Profile Setup">
-			<i class="fas fa-clipboard-list icon-left"></i> User Profile Setup
-		</button>
-
-		<button id="listening-module-button" class="menu-button" aria-label="Begin Conversation">
-			<i class="fas fa-microphone-lines icon-left"></i> Begin Conversation
-		</button>
-
-		<button id="prompting-module-button" class="menu-button" aria-label="Go To Prompting Module">
-			<i class="fas fa-comment-dots icon-left"></i> Go To Prompting Module
-		</button>
-
-		<button id="account-module-button" class="menu-button" aria-label="Log In">
+		<!-- account icon -->
+		<a href="/pages/account.html" class="home-icon">
 			<i class="fas fa-user-circle icon-left"></i> Log In
-		</button>
-	</section>
-
+		</a>
+	</div>
+	
 	<!-- Area where the loading animation gets injected -->
 	<div id="loading-section"></div>
 

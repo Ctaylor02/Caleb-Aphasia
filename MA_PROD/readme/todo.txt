@@ -2,6 +2,9 @@ Home:
 	-Make this into a true welcome screen
 	-do not include header on this screen
 
+Training:
+	-Hobby & Profession custom options need to display on category & subcategory phases as well.
+
 UI:
 	-Remove navigation buttons from forms.
 	

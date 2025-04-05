@@ -23,17 +23,17 @@ document.addEventListener('DOMContentLoaded', () => {
 			.then(() => console.log('Prompting module initialized.'))
 			.catch(err => console.error('Failed to load prompting module:', err));
 
+	} else if (path.includes('account.html')) {
+
+		import('./forms/account/views/accountView.js')
+			.then(() => console.log('Account module initialized.'))
+			.catch(err => console.error('Failed to load account module:', err));
+
 	} else if (path.includes('home.html') || path === '/' || path === '') {
 
 		import('./forms/home/views/homeView.js')
 			.then(() => console.log('Home module initialized.'))
 			.catch(err => console.error('Failed to load home module:', err));
-
-	} else if (path.includes('account.html') || path === '/' || path === '') {
-
-		import('./forms/account/views/accountView.js')
-			.then(() => console.log('Account module initialized.'))
-			.catch(err => console.error('Failed to load account module:', err));
 
 	} else {
 

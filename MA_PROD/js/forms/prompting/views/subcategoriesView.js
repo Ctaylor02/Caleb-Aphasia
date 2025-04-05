@@ -89,7 +89,7 @@ export async function createSubcategories(exclude, cacheFlag) {
 		`✅ OUTPUT ONLY the four comma-delimited subcategories, exactly as instructed.`;
 
 	if (exclude) {
-		subcategoryPrompt += ` DO NOT USE THE FOLLOWING SUBCATEGORIES: ${exclude}`;
+		subcategoryPrompt += `\nDO NOT USE THE FOLLOWING SUBCATEGORIES: ${exclude}`;
 	}
 
 	let subcategories = [];
