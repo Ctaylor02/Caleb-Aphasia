@@ -18,14 +18,15 @@
 :root {
 	--background-color:     #F0F4F8;   /* Light gray-blue background */
 	--surface-color:        #FFFFFF;   /* White card/surface */
-	--primary-text-color:   #0E50A8;   /* Bold blue for header text */
-	--primary-color:        #0E50A8;   /* Soft light blue for buttons, links, accents */
+	--primary-color:        #0E50A8;   /* Bold blue for buttons, links, accents */
 	--secondary-color:      #B27A2F;   /* Deep orange-brown for highlights */
 	--accent-color:         #FFCC80;   /* Light peach/orange for highlights */
 	--border-color:         #607D8B;   /* Muted blue-gray for borders */
 	--hover-color:          #0D47A1;   /* Darker blue for hover states */
+	--primary-text-color:   #0E50A8;   /* Bold blue for header text */
 	--muted-text-color:     #000000;   /* Default text (black) */
 	--button-text-color:    #FFFFFF;   /* Button text (white) */
+	--home-text-color:   	#64B5F6;   	/* Soft light blue for header text */
 	--disabled-bg-color:    #E0E0E0;   /* Light gray for disabled backgrounds */
 	--disabled-text-color:  #B0BEC5;   /* Soft gray-blue for disabled text */
 }
@@ -39,14 +40,15 @@
 	:root {
 		--background-color:     #121212;   /* Dark background */
 		--surface-color:        #1E1E1E;   /* Dark surface/card background */
-		--primary-text-color:   #64B5F6;   /* Soft light blue for header text */
 		--primary-color:        #0E50A8;   /* Bold blue for buttons, links, accents */
 		--secondary-color:      #B27A2F;   /* Deep orange-brown for highlights */
 		--accent-color:         #FFCC80;   /* Light peach/orange for highlights */
 		--border-color:         #546E7A;   /* Slate blue-gray border */
 		--hover-color:          #90CAF9;   /* Brighter blue for hover */
+		--primary-text-color:   #64B5F6;   /* Soft light blue for header text */
 		--muted-text-color:     #FFFFFF;   /* White text */
 		--button-text-color:    #FFFFFF;   /* Button text (white) */
+		--home-text-color:  	#64B5F6;   /* Soft light blue for home page text */
 		--disabled-bg-color:    #333333;   /* Dark gray for disabled backgrounds */
 		--disabled-text-color:  #616161;   /* Medium gray for disabled text */
 	}

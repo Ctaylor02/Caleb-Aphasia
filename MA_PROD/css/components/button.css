@@ -123,6 +123,7 @@ button.selected:hover {
 	padding: 10px 15px;
 	background-color: var(--surface-color);
 	border: 1px solid var(--border-color);
+	color: var(--muted-text-color) !important; /* Category and form buttons do not have a background so they need muted-text-color */
 }
 
 /* Form button override
@@ -140,6 +141,19 @@ button.selected:hover {
 	width: auto;
 	max-width: 100%;
 	margin: 4px;
+	color: var(--muted-text-color) !important; /* Category and form buttons do not have a background so they need muted-text-color */
+}
+/* Hover states for category, menu, and form buttons
+	- background-color changes to hover color.
+	- text color updates to button text color.
+	- Applies a slight upward transform.
+	Returns: Enhances interactivity for these buttons.
+*/
+.category-button:hover,
+.form-button:hover {
+	background-color: var(--hover-color);
+	transform: translateY(-2px);
+	color: var(--muted-text-color) !important; /* Category and form buttons do not have a background so they need muted-text-color */
 }
 
 /* Menu button override
@@ -166,14 +180,6 @@ button.selected:hover {
 	border: 1px solid var(--border-color);
 }
 
-/* Hover states for category, menu, and form buttons
-	- background-color changes to hover color.
-	- text color updates to button text color.
-	- Applies a slight upward transform.
-	Returns: Enhances interactivity for these buttons.
-*/
-.category-button:hover,
-.form-button:hover,
 .menu-button:hover,
 .menu-button-negative:hover {
 	background-color: var(--hover-color);

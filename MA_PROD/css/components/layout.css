@@ -347,7 +347,7 @@ footer {
 */
 .home-icon:hover {
 	background: var(--accent-color);
-	color: var(--button-text-color);
+	color: #FFFFFF !important;
 	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 	transform: scale(1.03);
 }
@@ -363,13 +363,9 @@ footer {
 .home-icon span,
 .home-icon {
 	text-shadow: 2px 4px 6px rgba(0, 0, 0, 0.5); /* for text */
+	color: var(--home-text-color) !important;
 }
 
-@media (prefers-color-scheme: dark) {
-	.home-icon:hover {
-		color: #000000;
-	}
-}
 /* === END: Home Icon Mobile Enhancements === */
 
 /* =====================================================
@@ -411,7 +407,7 @@ footer {
 	margin-top: 0px;
 	font-size: 1rem;
 	font-weight: 700;
-	color: var(--primary-color);
+	color: var(--primary-text-color);
 }
 
 /* Container headings styling for categories and prompts
