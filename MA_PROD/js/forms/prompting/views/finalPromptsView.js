@@ -70,9 +70,9 @@ export async function createFinalPrompts(exclude) {
 		`The SUBCATEGORY is the MOST important — focus on that.\n` +
 		`Each sentence must:\n` +
 		`- Start with a short phrase the patient might say (max 4 words)\n` +
-		`- End with 'was...', 'is...', or 'will be...'\n` +
-		`- Be simple and readable at a 3rd grade level\n` +
-		`EXAMPLE OUTPUT for 'big game': The best scorer was,My favorite play was,A cool moment was,This reminded me of\n` +
+		`- End with a linking verb: 'is', 'are', 'was', 'were', 'been', 'will', 'of'\n` +
+		`- Be simple and readable\n` +
+		`EXAMPLE OUTPUT for 'big game': The best scorer is,My favorite plays were,A cool moment was,This reminds me of\n` +
 		`⚠️ REQUIRED OUTPUT FORMAT: sentence start, sentence start, sentence start, sentence start\n` +
 		`❌ DO NOT add quotes, bullets, newlines, or any explanation.\n` +
 		`🚫 DO NOT include a note, model thoughts, or disclaimers.\n` +
@@ -160,14 +160,13 @@ export async function createFinalPrompts(exclude) {
  */
 export function formatAphasiaPrompt(sentence) {
 	const keywords = [
-		" was",
 		" is",
-		" will be",
-		" were",
 		" are",
-		" have been",
-		" has been",
-		" had been"
+		" was",
+		" were",
+		" been",
+		" will",
+		" of"
 	];
 
 	let promptEnd = -1;
