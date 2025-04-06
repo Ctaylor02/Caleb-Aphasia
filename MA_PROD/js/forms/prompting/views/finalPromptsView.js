@@ -70,6 +70,7 @@ export async function createFinalPrompts(exclude) {
 		`The SUBCATEGORY is the MOST important — focus on that.\n` +
 		`Each sentence must:\n` +
 		`- Start with a short phrase the patient might say (max 4 words)\n` +
+		// Eventually I want to just tell it to end with a verb or preposition, but phi4 is still stupid. AI will catch up very soon and this much wrangling will be unnecessary
 		`- End with a linking verb: 'is', 'are', 'was', 'were', 'been', 'will', 'of'\n` +
 		`- Be simple and readable\n` +
 		`EXAMPLE OUTPUT for 'big game': The best scorer is,My favorite plays were,A cool moment was,This reminds me of\n` +
@@ -160,13 +161,15 @@ export async function createFinalPrompts(exclude) {
  */
 export function formatAphasiaPrompt(sentence) {
 	const keywords = [
-		" is",
-		" are",
-		" was",
-		" were",
-		" been",
-		" will",
-		" of"
+		" is ",
+		" are ",
+		" was ",
+		" were ",
+		" been ",
+		" will ",
+		" of ",
+		" for ",
+		" with "
 	];
 
 	let promptEnd = -1;
@@ -178,7 +181,7 @@ export function formatAphasiaPrompt(sentence) {
 			const end = index + keyword.length;
 
 			if (promptEnd === -1 || end < promptEnd) {
-				promptEnd = end;
+				promptEnd = end - 1;
 			}
 		}
 	}

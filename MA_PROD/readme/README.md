@@ -82,6 +82,7 @@ These are **planned for future implementation**:
 - [ ] Continuous learning from user corrections
 - [ ] Integration with EHR or telehealth platforms
 - [ ] Rework the API to eliminate unnecessary AI prompting to allow better scalability
+- [ ] Get a better AI model that doesn't require so much wrangling
 
 See [`PLANNING.md`](./PLANNING.md) for more.
 
