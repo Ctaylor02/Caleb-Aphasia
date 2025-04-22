@@ -57,7 +57,7 @@
 
 2. **Open in Android Studio**
 
-   Go to `File > Open`, then select the project directory.
+   Go to `File > Open`, then select the ANDROID_PROD directory.
 
 3. **Sync Gradle**
 
