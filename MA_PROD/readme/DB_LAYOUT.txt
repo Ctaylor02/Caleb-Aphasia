@@ -1,0 +1,19 @@
+users (collection)
+  └── {Authenticated User UID} (document)
+        ├── username: string
+        ├── fname: string
+        ├── lname: string
+        ├── age: number
+        ├── gender: sting
+        ├── career: string
+        ├── interests (subcollection)
+        │     └── {Random Base62 20-Character String} (document)
+        │           ├── title: string
+        │           └── desc: string
+        └── family (subcollection)
+              └── {Random Base62 20-Character String} (document)
+                    ├── name: string
+                    ├── relationship: string
+                    ├── gender: string
+                    └── desc: string
+                    
