@@ -34,6 +34,13 @@
 	</a>
 
 	<div class="home-icons-container">
+		<!-- TEMPORARY -->
+		<button id="syncUserBtn">Sync User</button>
+		<button id="importUserBtn">Import User</button>
+		<button id="syncFamilyBtn">Sync Family</button>
+		<button id="importFamilyBtn">Import Family</button> 
+
+		
 		<!-- training icon -->
 		<a href="/pages/training.html" class="home-icon">
 			<i class="fas fa-clipboard-list icon-left"></i>User Profile
@@ -68,5 +75,18 @@
 
 	<!-- Main JavaScript entry point (ES Module) -->
 	<script type="module" src="../js/index.js"></script>
+	<script type="module">
+		import { requireAuth } from '../js/firebase/firebaseLogin.js';
+		import { syncUser, importUser, syncFamily, importFamily } from '../js/firebase/firestoreFunctions.js';
+
+		// Wait for auth check
+		await requireAuth();
+
+		// Now DOM is safe to manipulate
+		document.getElementById('syncUserBtn').addEventListener('click', syncUser);
+		document.getElementById('importUserBtn').addEventListener('click', importUser);
+		document.getElementById('syncFamilyBtn').addEventListener('click', syncFamily);
+		document.getElementById('importFamilyBtn').addEventListener('click', importFamily);
+	</script>
 </body>
 </html>

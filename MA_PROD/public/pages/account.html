@@ -63,7 +63,7 @@
 	<!-- Initial account start screen -->
 	<section id="account-section">
 		<h1>Log In</h1>
-
+		<button id="google-login-button">Sign in with Google</button>
 		<!-- Username input field -->
 		<div class="form-group">
 			<label for="username">Username</label>
@@ -89,7 +89,10 @@
 		</video>
 	</template>
 	
-	<!-- Unified JS entry point -->
+	<script type="module">
+		import { loginPopupInit } from '../js/firebase/firebaseLogin.js';
+		loginPopupInit();
+	</script>
 	<script type="module" src="../js/index.js"></script>
 </body>
 </html>

@@ -83,5 +83,9 @@
 
 	<!-- Unified JS entry point -->
 	<script type="module" src="../js/index.js"></script>
+	<script type="module">
+		import { requireAuth } from '../js/firebase/firebaseLogin.js';
+		requireAuth();
+	</script>
 </body>
 </html>
