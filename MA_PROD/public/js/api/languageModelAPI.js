@@ -36,7 +36,7 @@ export async function callAPI(prompt) {
 	if (loadingAnimation) loadingAnimation.style.display = "block";
 
 	try {
-		const payload = { prompt }; // GPT API doesn’t need a “model” field here
+		const payload = { prompt }; 
 
 		const response = await fetch(API_URL, {
 			method: "POST",
@@ -56,7 +56,7 @@ export async function callAPI(prompt) {
 		console.log("Prompt:", prompt);
 		console.log("Response:", data.output);
 
-		return data.output; // matches backend JSON { output: ... }
+		return data.output; 
 
 	} catch (err) {
 		if (err.name === "AbortError") {
