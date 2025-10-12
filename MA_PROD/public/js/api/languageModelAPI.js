@@ -1,14 +1,14 @@
 /* =============================================================================
   File: languageModelAPI.js
   Path: js/api/languageModelAPI.js
-  Description: Handles API calls to the local phi4 language model via proxy,
+  Description: Handles API calls to the GPT-3.5 language model via proxy,
                including abort logic and UI loading feedback.
-  Author: Samuel Petrarca
-  Created: 2025-03-31
+  Author: Caleb Taylor (modified from Samuel Petrarca)
+  Updated: 2025-10-06
 ============================================================================= */
 
-// API endpoint for the language model server
-export const API_URL = "/api/generate";
+// API endpoint for the local proxy server
+export const API_URL = "http://localhost:3001/api/generate";
 
 // Track the current AbortController globally to cancel in-flight requests
 let currentController = null;
@@ -21,7 +21,7 @@ let currentController = null;
  * @returns {Promise<string | undefined>} - AI response or undefined on failure/abort
  */
 export async function callAPI(prompt) {
-	// Abort the previous request if it's still in progress
+	// Abort any previous request still in progress
 	if (currentController) {
 		currentController.abort();
 	}
@@ -32,23 +32,19 @@ export async function callAPI(prompt) {
 
 	const loadingAnimation = document.getElementById("loading-animation");
 
-	// Display loading animation while waiting for the API response
+	// Show loading animation while waiting for response
 	if (loadingAnimation) loadingAnimation.style.display = "block";
 
 	try {
-		const payload = {
-			model: "phi4",		// Specify the model being used (phi-4 via Ollama)
-			prompt,				// User-provided prompt string
-			stream: false		// Disable streaming responses (use full string return)
-		};
+		const payload = { prompt }; 
 
 		const response = await fetch(API_URL, {
 			method: "POST",
 			headers: {
-				"Content-Type": "application/json; charset=utf-8"
+				"Content-Type": "application/json; charset=utf-8",
 			},
 			body: JSON.stringify(payload),
-			signal
+			signal,
 		});
 
 		if (!response.ok) {
@@ -57,19 +53,19 @@ export async function callAPI(prompt) {
 
 		const data = await response.json();
 
-		console.log("Prompt: " + prompt);
-		console.log("Response: " + data.response);
+		console.log("Prompt:", prompt);
+		console.log("Response:", data.output);
 
-		return data.response;
+		return data.output; 
 
 	} catch (err) {
 		if (err.name === "AbortError") {
 			console.warn("Previous request aborted");
 		} else {
-			console.error(err);
+			console.error("API call failed:", err);
 		}
 	} finally {
-		// Always hide loading animation after response or failure
+		// Hide loading animation after completion
 		if (loadingAnimation) {
 			loadingAnimation.style.display = "none";
 		}
