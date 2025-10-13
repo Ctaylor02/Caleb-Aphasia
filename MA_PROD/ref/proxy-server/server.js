@@ -1,41 +1,47 @@
+require('dotenv').config(); // Load .env variables
 const express = require('express');
+const cors = require('cors');
+const OpenAI = require('openai');
+
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-// Middleware to parse JSON bodies
+// === Middleware ===
 app.use(express.json());
+app.use(cors());
 
-// Add CORS headers to every response
-app.use((req, res, next) => {
-  res.header("Access-Control-Allow-Origin", "*"); // Allow all origins; adjust as needed
-  res.header("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.header("Access-Control-Allow-Headers", "Content-Type, Authorization");
-  // Handle preflight requests
-  if (req.method === 'OPTIONS') {
-    return res.sendStatus(200);
-  }
-  next();
+// === Initialize OpenAI client ===
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY, // from your .env file
 });
 
-// Proxy endpoint for Ollama's API
+// === Endpoint: Generate text using GPT-3.5 ===
 app.post('/api/generate', async (req, res) => {
   try {
-    // Forward the request to the actual API endpoint.
-    const apiResponse = await fetch('http://localhost:11434/api/generate', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(req.body)
+    const { prompt } = req.body;
+
+    if (!prompt) {
+      return res.status(400).json({ error: 'Missing prompt text.' });
+    }
+
+    const completion = await openai.chat.completions.create({
+      model: 'gpt-3.5-turbo',
+      messages: [
+        { role: 'system', content: 'You are a helpful assistant for a language therapy application.' },
+        { role: 'user', content: prompt },
+      ],
     });
 
-    // Read and forward the JSON response.
-    const data = await apiResponse.json();
-    res.json(data);
+    const output = completion.choices[0].message.content;
+    res.json({ output });
+
   } catch (error) {
-    console.error("Proxy error:", error);
-    res.status(500).json({ error: 'Internal Server Error' });
+    console.error('OpenAI API Error:', error);
+    res.status(500).json({ error: 'Internal Server Error', details: error.message });
   }
 });
 
+// === Start server ===
 app.listen(PORT, () => {
-  console.log(`Proxy server is listening on port ${PORT}`);
+  console.log(`Proxy server is running on port ${PORT}`);
 });

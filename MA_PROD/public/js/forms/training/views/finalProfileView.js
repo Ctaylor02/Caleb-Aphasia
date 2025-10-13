@@ -1,11 +1,3 @@
-/* =============================================================================
-  File: finalProfileView.js
-  Path: js/forms/training/views/finalProfileView.js
-  Description: Assembles user training data and sends request to generate summary paragraph.
-  Author: Samuel Petrarca
-  Created: 2025-03-31
-============================================================================= */
-
 import { callAPI } from '../../../api/languageModelAPI.js';
 import * as dom from '../../../utils/dom.js';
 import { showLoadingIn, hideLoading } from '../../../utils/loading.js';
@@ -52,6 +44,11 @@ export async function finalProfileView() {
 
 	if (state.hobby) summaryLines.push(`Hobby: ${state.hobby}`);
 	if (state.profession) summaryLines.push(`Profession: ${state.profession}`);
+
+	// Include the interests array if present
+	if (state.interests?.length > 0) {
+		summaryLines.push(`Interests: ${state.interests.join(', ')}`);
+	}
 
 	const summary = summaryLines.join('\n');
 	console.log("Final User Profile:\n", summary);
@@ -100,9 +97,6 @@ export async function finalProfileView() {
 		returnToMenu();
 	};
 
-	/**
-	 * Returns to the main training menu and hides final section.
-	 */
 	function returnToMenu() {
 		dom.hide(finalSection);
 		dom.show(document.getElementById("training-start-section"));
