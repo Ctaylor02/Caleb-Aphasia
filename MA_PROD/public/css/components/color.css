@@ -15,7 +15,7 @@
  * - :root defines global variables accessible throughout all CSS.
  * - Each variable represents a color used for backgrounds, borders, text, etc.
  */
-:root {
+ :root {
 	--background-color:     #F0F4F8;   /* Light gray-blue background */
 	--surface-color:        #FFFFFF;   /* White card/surface */
 	--primary-color:        #0E50A8;   /* Bold blue for buttons, links, accents */
