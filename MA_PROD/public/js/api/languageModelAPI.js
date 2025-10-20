@@ -8,7 +8,7 @@
 ============================================================================= */
 
 // Replace with your deployed Vercel endpoint
-export const API_URL = "https://aphasia-backend-fc3pr9fwa-calebs-projects-ce424aef.vercel.app/api/generate";
+export const API_URL = "https://aphasia-backend.vercel.app/api/generate";
 
 // Track the current AbortController globally to cancel in-flight requests
 let currentController = null;
