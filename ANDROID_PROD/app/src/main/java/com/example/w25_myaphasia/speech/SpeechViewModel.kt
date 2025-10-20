@@ -16,7 +16,7 @@ import androidx.core.app.ActivityCompat
 
 class SpeechViewModel(application: Application? = null) : AndroidViewModel(application ?: Application()) {
 
-    private val ACCESS_KEY = "LWsuMDkCFxyrcdcv7BDsi2bGZfvOdck6lzzQzJnaTfnsbxCqF0TSKA=="
+    private val ACCESS_KEY = "f4zuIPj1qq9mHYG4KQ02hoGEZOQC96PO7N/8P/oP10MhDbFdg5/WOQ=="
     private val MODEL_PATH = "file:///android_asset/cheetah_params.pv"
     private var cheetah: Cheetah? = null
     private var isRecording = false

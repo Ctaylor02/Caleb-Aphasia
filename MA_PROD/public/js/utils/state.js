@@ -3,7 +3,7 @@
   Path: js/utils/state.js
   Description: Holds global state object for caching training data and conversation context.
   Author: Samuel Petrarca
-  Created: 2025-03-31
+  Updated: 2025-10-12 by Caleb Taylor — Added interests array support
 ============================================================================= */
 
 // Prefix applied to all keys stored in sessionStorage
@@ -150,6 +150,16 @@ const state = {
 	},
 	set profession(value) {
 		sessionStorage.setItem(storageKeyPrefix + 'profession', value);
+	},
+
+	// === New Feature: User Interests ===
+	// Stores an array of user-defined interests (e.g., ["gardening", "music"])
+	get interests() {
+		const value = sessionStorage.getItem(storageKeyPrefix + 'interests');
+		return value ? JSON.parse(value) : [];
+	},
+	set interests(value) {
+		sessionStorage.setItem(storageKeyPrefix + 'interests', JSON.stringify(value));
 	}
 };
 

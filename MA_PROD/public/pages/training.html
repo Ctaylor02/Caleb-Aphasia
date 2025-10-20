@@ -28,7 +28,7 @@
 <body>
 	<!-- Header with logo and account access -->
 	<header>
-		<a href="/pages/home.html"> <!-- Logo that links to the home page -->
+		<a href="home.html"> <!-- Logo that links to the home page -->
 			<picture>
 				<!-- Logo source swaps for light/dark themes -->
 				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
@@ -39,22 +39,22 @@
 
 		<div class="header-icons-container">
 			<!-- training icon -->
-			<a href="/pages/training.html" class="header-icon">
+			<a href="training.html" class="header-icon">
 				<i class="fas fa-clipboard-list"></i>
 			</a>
 
 			<!-- listening icon -->
-			<a href="/pages/listening.html" class="header-icon">
+			<a href="listening.html" class="header-icon">
 				<i class="fas fa-microphone-lines"></i>
 			</a>
 
 			<!-- prompting icon -->
-			<a href="/pages/prompting.html" class="header-icon">
+			<a href="prompting.html" class="header-icon">
 				<i class="fas fa-comment-dots"></i>
 			</a>
 
 			<!-- account icon -->
-			<a href="/pages/account.html" class="header-icon">
+			<a href="account.html" class="header-icon">
 				<i class="fas fa-user-circle"></i>
 			</a>
 		</div>
@@ -73,6 +73,8 @@
 	<section id="training-hobby-section" class="hidden"></section>
 	<section id="training-profession-section" class="hidden"></section>
 	<section id="training-final-section" class="hidden"></section>
+	<section id="training-interests-section" class="hidden"></section>
+
 
 	<!-- Loading animation template injected here via JS -->
 	<template id="training-loading-template">
@@ -83,5 +85,9 @@
 
 	<!-- Unified JS entry point -->
 	<script type="module" src="../js/index.js"></script>
+	<script type="module">
+		import { requireAuth } from '../js/firebase/firebaseLogin.js';
+		requireAuth();
+	</script>
 </body>
 </html>

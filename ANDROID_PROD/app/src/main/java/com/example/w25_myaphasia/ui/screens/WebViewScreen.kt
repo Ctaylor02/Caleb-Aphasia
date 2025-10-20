@@ -87,7 +87,7 @@ fun WebViewScreen(navController: NavController, themeViewModel: ThemeViewModel) 
                             layoutAlgorithm = WebSettings.LayoutAlgorithm.TEXT_AUTOSIZING
                         }
 
-                        loadUrl("https://myaphasia.com/")
+                        loadUrl("https://aphasiaapp-78c08.web.app")
                     }
                 },
                 modifier = Modifier

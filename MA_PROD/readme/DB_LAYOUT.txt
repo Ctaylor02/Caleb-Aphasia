@@ -1,0 +1,21 @@
+Here is the layout of the FireStore NoSQL database layout, this is how user information will be inserted and organized.
+There is a rule in place to ensure that the authenticated UID matches the queried document title.
+
+Users (collection)
+  └── {Authenticated User UID} (document)
+        ├── username: string
+        ├── fname: string
+        ├── lname: string
+        ├── age: number
+        ├── gender: sting
+        ├── career: string
+        ├── Interests (subcollection)
+        │     └── {Random Base62 20-Character String} (document)
+        │           ├── title: string
+        │           └── desc: string
+        └── Family (subcollection)
+              └── {Random Base62 20-Character String} (document)
+                    ├── name: string
+                    ├── relationship: string
+                    ├── gender: string
+                    └── desc: string

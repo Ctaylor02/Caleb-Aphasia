@@ -28,7 +28,7 @@
 <body>
 	<!-- Header with logo and account access -->
 	<header>
-		<a href="/pages/home.html"> <!-- Logo that links to the home page -->
+		<a href="home.html"> <!-- Logo that links to the home page -->
 			<picture>
 				<!-- Logo source swaps for light/dark themes -->
 				<source srcset="../assets/images/logo-dark.png" media="(prefers-color-scheme: dark)">
@@ -39,22 +39,22 @@
 
 		<div class="header-icons-container">
 			<!-- training icon -->
-			<a href="/pages/training.html" class="header-icon">
+			<a href="training.html" class="header-icon">
 				<i class="fas fa-clipboard-list"></i>
 			</a>
 
 			<!-- listening icon -->
-			<a href="/pages/listening.html" class="header-icon">
+			<a href="listening.html" class="header-icon">
 				<i class="fas fa-microphone-lines"></i>
 			</a>
 
 			<!-- prompting icon -->
-			<a href="/pages/prompting.html" class="header-icon">
+			<a href="prompting.html" class="header-icon">
 				<i class="fas fa-comment-dots"></i>
 			</a>
 
 			<!-- account icon -->
-			<a href="/pages/account.html" class="header-icon">
+			<a href="account.html" class="header-icon">
 				<i class="fas fa-user-circle"></i>
 			</a>
 		</div>
@@ -63,7 +63,7 @@
 	<!-- Initial account start screen -->
 	<section id="account-section">
 		<h1>Log In</h1>
-
+		<button id="google-login-button">Sign in with Google</button>
 		<!-- Username input field -->
 		<div class="form-group">
 			<label for="username">Username</label>
@@ -89,7 +89,10 @@
 		</video>
 	</template>
 	
-	<!-- Unified JS entry point -->
+	<script type="module">
+		import { loginPopupInit } from '../js/firebase/firebaseLogin.js';
+		loginPopupInit();
+	</script>
 	<script type="module" src="../js/index.js"></script>
 </body>
 </html>
